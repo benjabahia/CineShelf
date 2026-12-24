@@ -188,12 +188,13 @@ export class TmdbClient {
 
   constructor(options: TmdbOptions) {
     this.o = {
-      baseUrl: 'https://api.themoviedb.org/3',
       fetch: (...args) => fetch(...args),
       language: 'pt-BR',
       region: 'BR',
       retryDelayMs: 1200,
       ...options,
+      // Depois do spread: o build passa `undefined` quando não há endereço próprio.
+      baseUrl: options.baseUrl ?? 'https://api.themoviedb.org/3',
     };
   }
 

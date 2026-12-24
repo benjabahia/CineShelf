@@ -78,3 +78,17 @@ test('erros têm causa clara; 429 é repetido uma vez', async () => {
   assert.deepEqual(await client(flaky.fetch).search('x'), []);
   await assert.rejects(client(mock(() => [429, {}]).fetch).search('x'), kind('rate-limit'));
 });
+
+test('sem endereço configurado no build, usa o TMDB oficial', async () => {
+  let called = '';
+  const client = new TmdbClient({
+    credential: () => 'token',
+    baseUrl: undefined,
+    fetch: async (url) => {
+      called = String(url);
+      return new Response('{}');
+    },
+  });
+  await client.validate();
+  assert.ok(called.startsWith('https://api.themoviedb.org/3/configuration?'), called);
+});

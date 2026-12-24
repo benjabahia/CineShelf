@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IconButton } from './controls';
 import { color, GUTTER, space, type } from './theme';
+import { SheetToaster } from './toaster';
 
 export function useClose(): () => void {
   const router = useRouter();
@@ -14,12 +15,15 @@ export function SheetHeader({ title }: { title: string }) {
   const { top } = useSafeAreaInsets();
   const close = useClose();
   return (
-    <View style={[styles.header, { paddingTop: Math.max(top, 14) + 4 }]}>
-      <Text style={[type.h1, { flex: 1 }]} numberOfLines={1} adjustsFontSizeToFit accessibilityRole="header">
-        {title}
-      </Text>
-      <IconButton icon="close" label="Fechar" onPress={close} />
-    </View>
+    <>
+      <View style={[styles.header, { paddingTop: Math.max(top, 14) + 4 }]}>
+        <Text style={[type.h1, { flex: 1 }]} numberOfLines={1} adjustsFontSizeToFit accessibilityRole="header">
+          {title}
+        </Text>
+        <IconButton icon="close" label="Fechar" onPress={close} />
+      </View>
+      <SheetToaster />
+    </>
   );
 }
 

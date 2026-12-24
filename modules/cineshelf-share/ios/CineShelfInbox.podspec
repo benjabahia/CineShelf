@@ -1,5 +1,6 @@
 Pod::Spec.new do |s|
-  s.name           = 'CineShelfShare'
+  # Precisa ser diferente do nome da extensão (targets/share): os dois viram módulos Swift.
+  s.name           = 'CineShelfInbox'
   s.version        = '1.0.0'
   s.summary        = 'Caixa de entrada das partilhas recebidas pela Share Extension.'
   s.author         = 'CineShelf'

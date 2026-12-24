@@ -13,13 +13,14 @@ Situação em 24/12/2026. Só está em "Verificado" o que foi executado de fato.
 | Duas contas: entrar por convite, receber em tempo real, funções, remoção | `npm run test:supabase`, em um Supabase local completo |
 | Telas e fluxos, em larguras de 320, 393, 430 e 820 px | Navegador, com o TMDB simulado (`npm run mock`) |
 | Fluxo a dois pela interface: convite, título aparece para a outra pessoa, "assistido" continua individual | Dois navegadores e o Supabase local |
+| TMDB real: identificação, detalhes de filme e série, recomendações e streaming no Brasil | `npm run test:tmdb`, com uma chave própria |
 | Projeto do iPhone gerado com a extensão embutida, App Group e esquema `cineshelf://` | `npx expo prebuild -p ios` |
 | APK de produção do Android compilado (arm64), com o alvo de compartilhamento no manifesto e assinatura válida | `gradlew assembleRelease` em Linux e inspeção do APK. **Não foi aberto em nenhum aparelho** |
 | Sintaxe dos três arquivos Swift, e a montagem e leitura do Reel compartilhado | Compilador Swift 6.2 em Linux, com o acesso ao App Group substituído. As partes que usam UIKit não foram compiladas |
 
 ## Não verificado
 
-Não havia Mac, iPhone, celular Android nem chave do TMDB no ambiente de desenvolvimento.
+Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 
 | O quê | Como verificar |
 | --- | --- |
@@ -27,11 +28,10 @@ Não havia Mac, iPhone, celular Android nem chave do TMDB no ambiente de desenvo
 | Extensão recebendo um link no iOS | Roteiro do iPhone, abaixo |
 | O que o Instagram realmente envia ao compartilhar um Reel | Roteiro do iPhone |
 | App Group com Apple ID gratuito pelo Sideloadly | Roteiro do iPhone, passo 3. O caminho principal não depende dele: o link viaja na própria URL que abre o app |
-| Respostas reais do TMDB | `$env:TMDB_TOKEN='...'; npm run test:tmdb` |
 | App rodando em um celular Android, inclusive receber um compartilhamento | Roteiro do Android |
 | Supabase na nuvem | [SUPABASE.md](SUPABASE.md) e o roteiro a dois |
 | Exportar e importar backup pela folha do sistema | Ajustes → Exportar, e depois Importar o arquivo |
-| Workflows do GitHub | Rodam pela primeira vez depois da publicação |
+| Workflows **iPhone (.ipa)** e **Android (.apk)** | Actions → Run workflow. O de **Testes** já rodou e passou |
 
 ## Roteiro do iPhone
 

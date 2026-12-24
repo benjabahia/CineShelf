@@ -1,0 +1,82 @@
+# Gera um .ipa sem conta paga da Apple. Quem assina é o seu Apple ID, no Sideloadly.
+# Actions > iPhone (.ipa) > Run workflow. Em repositório público, é gratuito.
+#
+# Não coloque EXPO_PUBLIC_TMDB_TOKEN aqui: o arquivo gerado em um repositório público
+# pode ser baixado por qualquer pessoa com conta no GitHub. Digite a chave no app.
+name: iPhone (.ipa)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx expo prebuild --platform ios --no-install
+      - run: pod install
+        working-directory: ios
+      - name: Compilar
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build -workspace CineShelf.xcworkspace -scheme CineShelf -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO | tee xcodebuild.log | grep -E '^(/.*(error|warning: unre)|\*\*|error)' || true
+          grep -q 'BUILD SUCCEEDED' xcodebuild.log
+      - name: Conferir a Share Extension
+        working-directory: ios/build/Build/Products/Release-iphoneos
+        run: |
+          PLIST=CineShelf.app/PlugIns/CineShelfShare.appex/Info.plist
+          test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw $PLIST)" = com.apple.share-services
+          test "$(plutil -extract NSExtension.NSExtensionPrincipalClass raw $PLIST)" = CineShelfShare.ShareViewController
+          test "$(plutil -extract CineShelfAppGroup raw $PLIST)" = "$(plutil -extract CineShelfAppGroup raw CineShelf.app/Info.plist)"
+      - name: Empacotar
+        working-directory: ios/build/Build/Products/Release-iphoneos
+        # Assinatura ad hoc só para gravar os entitlements (App Group), que o Sideloadly lê ao reassinar.
+        run: |
+          IOS="$GITHUB_WORKSPACE/ios"
+          find CineShelf.app/Frameworks -maxdepth 1 -mindepth 1 -exec codesign -f -s - {} \; 2>/dev/null || true
+          codesign -f -s - --entitlements "$IOS/.targets/CineShelfShare/generated.entitlements" CineShelf.app/PlugIns/CineShelfShare.appex
+          codesign -f -s - --entitlements "$IOS/CineShelf/CineShelf.entitlements" CineShelf.app
+          mkdir Payload && mv CineShelf.app Payload/ && zip -qry "$GITHUB_WORKSPACE/CineShelf.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: CineShelf-ipa, path: CineShelf.ipa, retention-days: 14 }
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: log-xcodebuild, path: ios/xcodebuild.log, retention-days: 7 }
+
+  simulador:
+    # Abre o app no simulador, inclusive pelo endereço usado pela Share Extension, e guarda capturas.
+    # A segunda pode mostrar o aviso do iOS "Abrir com CineShelf?", que só existe nesse tipo de teste.
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx expo prebuild --platform ios --no-install
+      - run: pod install
+        working-directory: ios
+      - name: Compilar para o simulador
+        working-directory: ios
+        run: |
+          xcodebuild build -quiet -workspace CineShelf.xcworkspace -scheme CineShelf -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=NO
+      - name: Abrir e capturar
+        run: |
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID"
+          xcrun simctl install "$ID" ios/build/Build/Products/Release-iphonesimulator/CineShelf.app
+          mkdir capturas
+          xcrun simctl launch "$ID" com.cineshelf.app && sleep 15 && xcrun simctl io "$ID" screenshot capturas/1-inicio.png
+          xcrun simctl terminate "$ID" com.cineshelf.app
+          xcrun simctl openurl "$ID" 'cineshelf://share?id=ci-1&url=https%3A%2F%2Fwww.instagram.com%2Freel%2Fabc%2F' && sleep 12
+          xcrun simctl io "$ID" screenshot capturas/2-compartilhado.png
+      - uses: actions/upload-artifact@v4
+        with: { name: capturas-simulador, path: capturas, retention-days: 14 }

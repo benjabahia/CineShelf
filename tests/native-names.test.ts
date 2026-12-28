@@ -11,3 +11,8 @@ test('o módulo nativo e a Share Extension têm nomes diferentes no Xcode', () =
   assert.equal(file, `${pod}.podspec`);
   assert.notEqual(pod, extension);
 });
+
+test('a leitura de imagem é a mesma na extensão e no app', () => {
+  const read = (path: string) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(read('targets/share/MediaText.swift'), read('modules/cineshelf-share/ios/MediaText.swift'));
+});

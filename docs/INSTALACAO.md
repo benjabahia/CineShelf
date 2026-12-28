@@ -19,13 +19,24 @@ A Apple só permite compilar apps de iPhone no macOS. Este projeto usa um Mac gr
    - Você pode usar um Apple ID secundário.
 4. No iPhone: **Ajustes → Geral → VPN e Gerenciamento de Dispositivo** → confie no seu Apple ID.
 5. No iPhone: **Ajustes → Privacidade e Segurança → Modo de Desenvolvedor** → ative e reinicie.
-6. Abra o CineShelf e salve a chave do TMDB em **Ajustes**.
+6. Abra o CineShelf e salve a chave do TMDB em **Ajustes**. Crie-a de graça em https://www.themoviedb.org/settings/api.
+7. Opcional: em **Ajustes → Ouvir os vídeos**, toque em **Baixar modelo de voz** (60 MB, no Wi-Fi).
+8. Ao receber o primeiro Reel, o app pede permissão para avisos. Ela é opcional: sem ela, os resultados aparecem dentro do app.
 
 ### Ativar no Instagram
 
 1. Em um Reel, toque em **Compartilhar** e depois em **Compartilhar em…** (ou **Mais**), para abrir a folha do iOS.
 2. Deslize a fileira de apps até o fim e toque em **Mais**.
 3. Em **Editar**, adicione o **CineShelf** aos favoritos. É só na primeira vez.
+
+### Usar no dia a dia
+
+O Instagram costuma mandar só o link, e o app não consegue ver o vídeo a partir dele. Para a identificação ser automática:
+
+1. Pause o Reel quando o nome do filme aparecer, ou abra a legenda.
+2. Tire um print, toque na miniatura e em **Compartilhar → CineShelf**.
+
+Para guardar também o endereço, compartilhe primeiro o Reel com o CineShelf e, na tela que abrir, toque em **Print ou vídeo** e escolha o print. Se o nome só é falado, faça uma gravação de tela com som e escolha o vídeo do mesmo jeito.
 
 ### Limites do Apple ID gratuito
 
@@ -36,6 +47,30 @@ A Apple só permite compilar apps de iPhone no macOS. Este projeto usa um Mac gr
 ### Instalar no iPhone de outra pessoa
 
 Repita a instalação conectando o iPhone dela, de preferência com o Apple ID dela. Com um único Apple ID gratuito, o limite é de 3 aparelhos.
+
+### Comparação das formas de instalar
+
+| Forma | Custo | Precisa de Mac | Validade | Aparelhos |
+| --- | --- | --- | --- | --- |
+| **Sideloadly** com Apple ID gratuito | Zero | Não | 7 dias, renovável | 3 por Apple ID |
+| **Xcode** com Apple ID gratuito | Zero | Sim | 7 dias, renovável | 3 por Apple ID |
+| **Ad Hoc** | US$ 99 por ano | Para assinar | 1 ano | 100 de cada tipo, cadastrados um a um |
+| **TestFlight** | US$ 99 por ano | Para enviar | 90 dias por versão | Até 10 mil convidados |
+
+### Quando algo não funciona
+
+| Problema | O que fazer |
+| --- | --- |
+| "Desenvolvedor não confiável" | Passo 4 da instalação |
+| O app fecha ao abrir, ou "não está mais disponível" | Os 7 dias acabaram. Instale de novo por cima, com o mesmo Apple ID |
+| CineShelf não aparece ao compartilhar | Toque em **Mais** no fim da fileira. Se não estiver lá, a extensão foi removida ao instalar: refaça o passo 3 |
+| O Sideloadly fala em App Group ou em permissões | Continue. Link e print não dependem do App Group; o vídeo compartilhado perde só a transcrição. Nesse caso, escolha o vídeo por **Print ou vídeo** |
+| "Só o link" em todos os Reels | É o que o Instagram envia. Use um print |
+| O áudio não é ouvido | Baixe o modelo de voz em **Ajustes** |
+| Nenhum aviso | iPhone: **Ajustes → Notificações → CineShelf**. Com o app na tela, o resultado aparece nele, sem aviso |
+| Fica em "Aguardando processamento" | Sem internet ou sem chave do TMDB. O motivo aparece em **Recebidos** |
+
+**Registros.** Dentro do app, **Ajustes → Ver pendentes e histórico** mostra etapas, métodos e erros de cada Reel. Se o app fecha sozinho: **Ajustes do iPhone → Privacidade e Segurança → Análise e Melhorias → Dados de Análise**, arquivos que começam com `CineShelf`. Com um Mac, use o app **Console**. Se a compilação falhar no GitHub, baixe **log-xcodebuild** na página da execução.
 
 ### Caminhos pagos
 

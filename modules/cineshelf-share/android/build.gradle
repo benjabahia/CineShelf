@@ -13,3 +13,8 @@ android {
     versionName '1.0.0'
   }
 }
+
+dependencies {
+  // Modelo latino embutido no APK: funciona sem internet e sem baixar nada pelo Google Play.
+  implementation 'com.google.mlkit:text-recognition:16.0.1'
+}

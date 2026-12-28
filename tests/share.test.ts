@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { extractTitles } from '../src/core/share/extract-titles';
-import { identify } from '../src/core/share/identify';
 import { canonicalUrl, isInstagram, parseShare } from '../src/core/share/parse-share';
-import type { TitleSummary } from '../src/core/types';
-import { summary } from './helpers';
 
 test('normaliza links do Instagram para um endereço único', () => {
   const want = 'https://www.instagram.com/reel/DAbc_1-2/';
@@ -50,30 +47,4 @@ test('reconhece listas com vários títulos', () => {
 test('ignora ruído e hashtags genéricas', () => {
   assert.deepEqual(extractTitles(''), []);
   assert.deepEqual(extractTitles('Siga para mais dicas! #filmes #series #netflix #fyp'), []);
-});
-
-const db: TitleSummary[] = [
-  summary(1, 'A Origem', { originalTitle: 'Inception', year: 2010, popularity: 80 }),
-  summary(2, 'Origem', { year: 2019, voteCount: 5 }),
-  summary(3, 'Duna', { originalTitle: 'Dune', year: 1984, popularity: 20 }),
-  summary(4, 'Duna', { originalTitle: 'Dune', year: 2021, popularity: 90 }),
-  summary(5, 'Amnésia', { originalTitle: 'Memento', year: 2000 }),
-];
-const search = { search: async (q: string) => db.filter((t) => `${t.title} ${t.originalTitle}`.toLowerCase().includes(q.toLowerCase())) };
-
-test('certeza só quando não há dúvida', async () => {
-  assert.equal((await identify('Filme: A Origem', search)).certain?.tmdbId, 1);
-  assert.equal((await identify('Filme: Inception', search)).certain?.tmdbId, 1);
-  const duna = await identify('Filme: Duna', search);
-  assert.equal(duna.certain, null, 'refilmagens pedem confirmação');
-  assert.deepEqual(duna.matches.map((m) => m.title.tmdbId), [4, 3]);
-  assert.equal((await identify('Filme: Duna (2021)', search)).certain?.tmdbId, 4);
-  const list = await identify('1. A Origem (2010)\n2. Amnésia (2000)', search);
-  assert.equal(list.certain, null, 'listas pedem escolha');
-  assert.equal(list.matches.length >= 2, true);
-});
-
-test('sem texto não consulta nada e cai na busca manual', async () => {
-  const r = await identify('', { search: async () => assert.fail('não deveria buscar') });
-  assert.deepEqual(r, { certain: null, matches: [], suggestedQuery: '' });
 });

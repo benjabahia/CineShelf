@@ -27,6 +27,7 @@ const STOP_LINE =
 
 const LABEL =
   /(?:^|[\s•·|\-–—])(nome d[oa] (?:filme|s[eé]rie)|nome|t[ií]tulo|filme|s[eé]rie|movie|film|series|tv show|title)\s*[:：]\s*([^\n|•]+)/gi;
+const AFTER_LABEL = /(?<=\p{L}{3}|\d{4}\)?)[.!?]\s+|,\s+(?=(?:com|d[oae]|dirigid|estrelad|que|uma?|with|by|from|starring)\b)|\s+com\s+(?=\p{Lu})/u;
 const EMOJI_LINE = /^\s*(?:🎬|🎥|📽️?|🍿|🎞️?|📺)\s*(.+)$/gmu;
 const QUOTED = /[“"«‘]([^“”"«»‘’\n]{2,70})[”"»’]/g;
 const WITH_YEAR = /([\p{Lu}\p{N}][^\n()[\]:;!?"“”•|]{0,70}?)\s*[([]\s*((?:19|20)\d{2})\s*[)\]]/gu;
@@ -92,7 +93,8 @@ export function extractTitles(text: string, limit = 6): Candidate[] {
     }
   };
 
-  for (const m of text.matchAll(LABEL)) add(m[2]!, 0.95, mediaHint(m[1]!));
+  // "Filme: Duna, com Fulano. Assista!" termina no nome, não no fim da linha.
+  for (const m of text.matchAll(LABEL)) add(m[2]!.split(AFTER_LABEL)[0]!, 0.95, mediaHint(m[1]!));
   for (const m of text.matchAll(WITH_YEAR)) {
     const last = m[1]!.split(/\s[-–—]\s|:\s|\d\s*[.)]\s+/).pop()!;
     add(last, 0.9, null, Number(m[2]));

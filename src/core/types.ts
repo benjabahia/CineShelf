@@ -101,13 +101,53 @@ export interface Library {
 
 export type LinkStatus = 'pending' | 'linked' | 'dismissed';
 
+/**
+ * Onde a partilha está na fila. text, ocr, speech e tmdb só aparecem enquanto
+ * a etapa roda de verdade; os demais são estados de espera ou de chegada.
+ */
+export type LinkPhase = 'queued' | 'text' | 'ocr' | 'speech' | 'tmdb' | 'review' | 'unknown' | 'failed' | 'done';
+
+/** Etapas que de fato contribuíram ou foram executadas. */
+export type LinkMethod = 'link' | 'text' | 'ocr' | 'speech' | 'context' | 'learned' | 'manual';
+
+export interface SharedMedia {
+  uri: string;
+  kind: 'image' | 'video';
+}
+
+export interface Suggestion {
+  title: TitleSummary;
+  level: 'high' | 'medium' | 'low';
+  /** Citado só como comparação. */
+  incidental: boolean;
+  reasons: string[];
+}
+
 export interface SharedLink {
   id: string;
   url: string | null;
   text: string;
   status: LinkStatus;
+  /** Primeiro título associado. Um Reel com vários títulos tem todos em titleKeys. */
   titleKey: TitleKey | null;
+  titleKeys: TitleKey[];
   receivedAt: number;
+  phase: LinkPhase;
+  attempts: number;
+  /** Só tenta de novo a partir deste instante. */
+  nextTryAt: number;
+  error: string | null;
+  methods: LinkMethod[];
+  /** Veio como lista: os títulos muito prováveis já aparecem marcados. */
+  isList: boolean;
+  suggestions: Suggestion[];
+  media: SharedMedia | null;
+  /** Texto lido na imagem ou no vídeo. null = não houve leitura. */
+  ocr: string | null;
+  /** Transcrição. null = não houve; "" = áudio sem fala. */
+  speech: string | null;
+  /** Biblioteca ativa na hora da partilha. */
+  libraryId: string;
 }
 
 export const PERSONAL_LIBRARY = 'personal';

@@ -45,6 +45,11 @@ const config: ExpoConfig = {
       'expo-splash-screen',
       { backgroundColor: '#0B0B0D', image: './assets/images/splash.png', imageWidth: 120 },
     ],
+    // Precisa vir antes de expo-notifications: o último registrado roda primeiro.
+    './plugins/with-local-notifications',
+    ['expo-notifications', { color: '#F6F0E4' }],
+    // O seletor do sistema não exige permissão para a galeria inteira.
+    ['expo-image-picker', { cameraPermission: false, microphonePermission: false }],
     '@bacons/apple-targets',
     ['./plugins/with-app-group', { appGroup }],
   ],

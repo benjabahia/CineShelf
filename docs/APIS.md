@@ -13,6 +13,7 @@ Nenhum deles cobra pelo uso deste projeto. Condições conferidas em dezembro de
 | `/search/multi` | Busca e identificação |
 | `/movie/{id}`, `/tv/{id}` com `credits,keywords,images,watch/providers` | Tudo da ficha em uma chamada |
 | `/movie/{id}/recommendations`, `/tv/{id}/recommendations`, `/discover/*` | Recomendações |
+| `/search/person`, `/person/{id}/combined_credits`, `/search/keyword` | Identificar pelo contexto |
 | `/configuration` | Conferir a chave |
 
 Os dados são renovados a cada 7 dias, ou a cada 24 horas quando a ficha é aberta. Se o TMDB responder "muitas requisições", o app espera e tenta uma vez mais.
@@ -20,6 +21,14 @@ Os dados são renovados a cada 7 dias, ou a cada 24 horas quando a ficha é aber
 ## Streaming (JustWatch via TMDB)
 
 O app mostra apenas o que o TMDB informa para o Brasil, com a data da consulta. Sem dados, diz que não há plataforma informada. Alguns serviços, como o Globoplay, podem ter cobertura parcial.
+
+## Whisper (opcional)
+
+O modelo de voz é baixado uma vez, a pedido, de https://huggingface.co/ggerganov/whisper.cpp, sem conta. Depois disso a transcrição não usa a internet. Licença MIT.
+
+## Leitura de imagem
+
+Vision, no iPhone, e [ML Kit](https://developers.google.com/ml-kit/vision/text-recognition/v2), no Android. Gratuitos e no aparelho. O ML Kit pode enviar ao Google [métricas de uso](https://developers.google.com/ml-kit/android-data-disclosure), sem as imagens.
 
 ## Supabase (opcional)
 
@@ -35,4 +44,4 @@ Desde junho de 2026 a Meta oferece o [oEmbed sem token](https://developers.faceb
 
 ## Inteligência artificial
 
-Nenhuma. A identificação usa expressões regulares e semelhança de texto.
+Nenhuma IA generativa e nenhum serviço de IA na nuvem. A transcrição e a leitura de imagem usam modelos que rodam no aparelho; a escolha do título segue regras fixas.

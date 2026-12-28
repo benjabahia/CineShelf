@@ -6,6 +6,7 @@ import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-n
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { genresOf, lengthLabel, type Section } from '@/core/library-view';
+import { phaseLabel } from '@/core/identify/messages';
 import { imageUrl } from '@/core/tmdb/client';
 import type { ShelfItem } from '@/core/types';
 import { useApp } from '@/state/hooks';
@@ -20,7 +21,7 @@ export default function Home() {
   const router = useRouter();
   const { width, height } = useWindowDimensions();
   const { top, bottom } = useSafeAreaInsets();
-  const { items, pending, hasTmdbKey } = useApp();
+  const { items, pending, working, hasTmdbKey } = useApp();
 
   const posterWidth = Math.min(150, Math.round(width * 0.33));
   const unwatched = items.filter((i) => !i.state.watched);
@@ -52,11 +53,19 @@ export default function Home() {
             onPress={() => router.push('/settings')}
           />
         )}
+        {working.length > 0 && (
+          <Notice
+            icon="film-outline"
+            title={working.length === 1 ? 'Identificando 1 Reel' : `Identificando ${working.length} Reels`}
+            text={working[0]!.error ?? `${phaseLabel(working[0]!)}…`}
+            onPress={() => router.push('/history')}
+          />
+        )}
         {pending.length > 0 && (
           <Notice
             icon="film-outline"
-            title={pending.length === 1 ? '1 Reel esperando um título' : `${pending.length} Reels esperando um título`}
-            text="Toque para dizer qual é o filme ou a série."
+            title={pending.length === 1 ? '1 Reel esperando você' : `${pending.length} Reels esperando você`}
+            text="Toque para confirmar ou buscar o título."
             onPress={() => router.push('/history')}
           />
         )}

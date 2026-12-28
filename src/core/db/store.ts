@@ -3,15 +3,18 @@ import {
   PERSONAL_LIBRARY,
   isTitle,
   type Library,
+  type LinkPhase,
   type LinkStatus,
   type PersonalState,
   type Role,
   type SharedLink,
+  type SharedMedia,
   type ShelfItem,
   type Title,
   type TitleKey,
 } from '../types';
-import { transaction, type Db } from './db';
+import type { Correction } from '../identify/learning';
+import { transaction, type Db, type SqlValue } from './db';
 import { migrate } from './schema';
 
 interface ItemRow {
@@ -38,7 +41,31 @@ interface LinkRow {
   status: LinkStatus;
   title_key: TitleKey | null;
   received_at: number;
+  phase: LinkPhase;
+  attempts: number;
+  next_try_at: number;
+  error: string | null;
+  methods: string;
+  is_list: number;
+  suggestions: string;
+  media: string | null;
+  ocr: string | null;
+  speech: string | null;
+  library_id: string;
 }
+
+export interface NewLink {
+  id: string;
+  url: string | null;
+  text: string;
+  media?: SharedMedia | null;
+  ocr?: string | null;
+  libraryId?: string;
+}
+
+export type LinkPatch = Partial<
+  Pick<SharedLink, 'phase' | 'nextTryAt' | 'attempts' | 'error' | 'text' | 'methods' | 'isList' | 'suggestions' | 'media' | 'ocr' | 'speech'>
+>;
 
 export interface DirtyItem {
   libraryId: string;
@@ -65,7 +92,8 @@ export interface Backup {
   titles: Title[];
   items: { key: TitleKey; addedAt: number; reelUrl: string | null }[];
   states: (PersonalState & { key: TitleKey })[];
-  links: SharedLink[];
+  /** Arquivos com uma única chave (versão anterior do app) continuam aceitos. */
+  links: (Pick<SharedLink, 'id' | 'url' | 'text' | 'status' | 'titleKey' | 'receivedAt'> & Partial<Pick<SharedLink, 'titleKeys' | 'methods'>>)[];
 }
 
 const toState = (r: StateRow): PersonalState => ({
@@ -75,13 +103,25 @@ const toState = (r: StateRow): PersonalState => ({
   rating: r.rating,
 });
 
-const toLink = (r: LinkRow): SharedLink => ({
+const toLink = (r: LinkRow, titleKeys: TitleKey[]): SharedLink => ({
   id: r.id,
   url: r.url,
   text: r.text,
   status: r.status,
   titleKey: r.title_key,
+  titleKeys,
   receivedAt: r.received_at,
+  phase: r.phase,
+  attempts: r.attempts,
+  nextTryAt: r.next_try_at,
+  error: r.error,
+  methods: JSON.parse(r.methods) as SharedLink['methods'],
+  isList: r.is_list === 1,
+  suggestions: JSON.parse(r.suggestions) as SharedLink['suggestions'],
+  media: r.media ? (JSON.parse(r.media) as SharedMedia) : null,
+  ocr: r.ocr,
+  speech: r.speech,
+  libraryId: r.library_id,
 });
 
 /** Único ponto de leitura e escrita dos dados locais. */
@@ -271,17 +311,25 @@ export class Store {
   // ----------------------------------------------------- links recebidos
 
   /** Idempotente por id: a mesma partilha pode chegar pela URL e pela caixa de entrada. */
-  async recordLink(link: { id: string; url: string | null; text: string }, now = Date.now()): Promise<SharedLink> {
+  async recordLink(link: NewLink, now = Date.now()): Promise<SharedLink> {
     await this.db.run(
-      `INSERT OR IGNORE INTO links (id, url, text, status, received_at) VALUES (?, ?, ?, 'pending', ?)`,
-      [link.id, link.url, link.text, now],
+      `INSERT OR IGNORE INTO links (id, url, text, status, received_at, media, ocr, library_id) VALUES (?, ?, ?, 'pending', ?, ?, ?, ?)`,
+      [link.id, link.url, link.text, now, link.media ? JSON.stringify(link.media) : null, link.ocr ?? null, link.libraryId ?? PERSONAL_LIBRARY],
     );
     return (await this.link(link.id))!;
   }
 
+  private async toLinks(rows: LinkRow[]): Promise<SharedLink[]> {
+    const keys = new Map<string, TitleKey[]>();
+    for (const r of await this.db.all<{ link_id: string; title_key: TitleKey }>('SELECT link_id, title_key FROM link_titles ORDER BY rowid')) {
+      keys.set(r.link_id, [...(keys.get(r.link_id) ?? []), r.title_key]);
+    }
+    return rows.map((r) => toLink(r, keys.get(r.id) ?? []));
+  }
+
   async link(id: string): Promise<SharedLink | null> {
-    const [row] = await this.db.all<LinkRow>('SELECT * FROM links WHERE id = ?', [id]);
-    return row ? toLink(row) : null;
+    const rows = await this.db.all<LinkRow>('SELECT * FROM links WHERE id = ?', [id]);
+    return (await this.toLinks(rows))[0] ?? null;
   }
 
   async links(status?: LinkStatus): Promise<SharedLink[]> {
@@ -289,32 +337,135 @@ export class Store {
       `SELECT * FROM links ${status ? 'WHERE status = ?' : ''} ORDER BY received_at DESC`,
       status ? [status] : [],
     );
-    return rows.map(toLink);
+    return this.toLinks(rows);
   }
 
   async linksFor(key: TitleKey): Promise<SharedLink[]> {
     const rows = await this.db.all<LinkRow>(
-      'SELECT * FROM links WHERE title_key = ? AND url IS NOT NULL ORDER BY received_at DESC',
+      `SELECT l.* FROM links l JOIN link_titles t ON t.link_id = l.id
+        WHERE t.title_key = ? AND l.url IS NOT NULL ORDER BY l.received_at DESC`,
       [key],
     );
-    return rows.map(toLink);
+    return this.toLinks(rows);
   }
 
-  /** Título já associado antes ao mesmo Reel, se houver. */
-  async titleForUrl(url: string): Promise<TitleKey | null> {
-    const [row] = await this.db.all<{ title_key: TitleKey }>(
-      `SELECT title_key FROM links WHERE url = ? AND status = 'linked' ORDER BY received_at DESC LIMIT 1`,
+  /** Títulos já associados antes ao mesmo Reel. */
+  async titlesForUrl(url: string): Promise<TitleKey[]> {
+    const [row] = await this.db.all<{ id: string }>(
+      `SELECT id FROM links WHERE url = ? AND status = 'linked' ORDER BY received_at DESC LIMIT 1`,
       [url],
     );
-    return row?.title_key ?? null;
+    return row ? ((await this.link(row.id))?.titleKeys ?? []) : [];
   }
 
-  async resolveLink(id: string, status: LinkStatus, key: TitleKey | null = null): Promise<void> {
-    await this.db.run('UPDATE links SET status = ?, title_key = ? WHERE id = ?', [status, key, id]);
+  /** Encerra (ou reabre) uma partilha e grava os títulos dela de uma vez. */
+  async resolveLink(id: string, status: LinkStatus, keys: TitleKey[] = []): Promise<void> {
+    await transaction(this.db, async () => {
+      await this.db.run('UPDATE links SET status = ?, title_key = ?, phase = ?, error = NULL WHERE id = ?', [
+        status,
+        keys[0] ?? null,
+        status === 'pending' ? 'review' : 'done',
+        id,
+      ]);
+      await this.db.run('DELETE FROM link_titles WHERE link_id = ?', [id]);
+      for (const key of keys) {
+        await this.db.run('INSERT OR IGNORE INTO link_titles (link_id, title_key) SELECT id, ? FROM links WHERE id = ?', [key, id]);
+      }
+    });
   }
 
   async deleteLink(id: string): Promise<void> {
-    await this.db.run('DELETE FROM links WHERE id = ?', [id]);
+    await transaction(this.db, async () => {
+      await this.db.run('DELETE FROM link_titles WHERE link_id = ?', [id]);
+      await this.db.run('DELETE FROM links WHERE id = ?', [id]);
+    });
+  }
+
+  // ------------------------------------------------- fila de identificação
+
+  async updateLink(id: string, patch: LinkPatch): Promise<void> {
+    const columns: Record<string, SqlValue> = {};
+    if (patch.phase !== undefined) columns.phase = patch.phase;
+    if (patch.nextTryAt !== undefined) columns.next_try_at = patch.nextTryAt;
+    if (patch.attempts !== undefined) columns.attempts = patch.attempts;
+    if (patch.error !== undefined) columns.error = patch.error;
+    if (patch.text !== undefined) columns.text = patch.text;
+    if (patch.methods !== undefined) columns.methods = JSON.stringify(patch.methods);
+    if (patch.isList !== undefined) columns.is_list = patch.isList ? 1 : 0;
+    if (patch.suggestions !== undefined) columns.suggestions = JSON.stringify(patch.suggestions);
+    if (patch.media !== undefined) columns.media = patch.media && JSON.stringify(patch.media);
+    if (patch.ocr !== undefined) columns.ocr = patch.ocr;
+    if (patch.speech !== undefined) columns.speech = patch.speech;
+    const names = Object.keys(columns);
+    if (!names.length) return;
+    await this.db.run(`UPDATE links SET ${names.map((n) => `${n} = ?`).join(', ')} WHERE id = ?`, [...Object.values(columns), id]);
+  }
+
+  /** Reserva a próxima partilha da fila. A condição na escrita impede que ela seja processada duas vezes. */
+  async claimLink(now = Date.now()): Promise<SharedLink | null> {
+    for (;;) {
+      const [row] = await this.db.all<{ id: string }>(
+        `SELECT id FROM links WHERE status = 'pending' AND phase = 'queued' AND next_try_at <= ? ORDER BY received_at LIMIT 1`,
+        [now],
+      );
+      if (!row) return null;
+      const changed = await this.db.run(
+        `UPDATE links SET phase = 'text', attempts = attempts + 1, error = NULL WHERE id = ? AND phase = 'queued' AND status = 'pending'`,
+        [row.id],
+      );
+      if (changed) return this.link(row.id);
+    }
+  }
+
+  async nextTryAt(): Promise<number | null> {
+    const [row] = await this.db.all<{ at: number | null }>(
+      `SELECT MIN(next_try_at) AS at FROM links WHERE status = 'pending' AND phase = 'queued'`,
+    );
+    return row?.at ?? null;
+  }
+
+  /** O app foi encerrado no meio de um processamento: devolve à fila, ou desiste se isso se repete. */
+  async recoverLinks(maxAttempts: number): Promise<void> {
+    const running = `status = 'pending' AND phase IN ('text', 'ocr', 'speech', 'tmdb')`;
+    await this.db.run(`UPDATE links SET phase = 'failed', error = 'O app foi fechado durante a análise.' WHERE ${running} AND attempts >= ?`, [maxAttempts]);
+    await this.db.run(`UPDATE links SET phase = 'queued', next_try_at = 0 WHERE ${running}`);
+  }
+
+  /** Antecipa o que estava esperando internet ou chave. */
+  async wakeLinks(): Promise<void> {
+    await this.db.run(`UPDATE links SET next_try_at = 0 WHERE status = 'pending' AND phase = 'queued'`);
+  }
+
+  // ------------------------------------------------------------- correções
+
+  async addCorrection(c: Correction): Promise<void> {
+    await this.db.run(
+      'INSERT OR REPLACE INTO corrections (id, link_id, text, kind, wrong_key, wrong_title, right_title, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [c.id, c.linkId, c.text.slice(0, 4000), c.kind, c.wrongKey, c.wrongTitle, JSON.stringify(c.right), c.createdAt],
+    );
+  }
+
+  async corrections(): Promise<Correction[]> {
+    const rows = await this.db.all<{
+      id: string; link_id: string; text: string; kind: Correction['kind'];
+      wrong_key: TitleKey | null; wrong_title: string | null; right_title: string; created_at: number;
+    }>('SELECT * FROM corrections ORDER BY created_at DESC');
+    return rows.map((r) => ({
+      id: r.id,
+      linkId: r.link_id,
+      text: r.text,
+      kind: r.kind,
+      wrongKey: r.wrong_key,
+      wrongTitle: r.wrong_title,
+      right: JSON.parse(r.right_title) as Correction['right'],
+      createdAt: r.created_at,
+    }));
+  }
+
+  /** Sem id, apaga todas. */
+  async deleteCorrections(id?: string): Promise<void> {
+    if (id) await this.db.run('DELETE FROM corrections WHERE id = ?', [id]);
+    else await this.db.run('DELETE FROM corrections');
   }
 
   // --------------------------------------------------------- configurações
@@ -392,7 +543,10 @@ export class Store {
       titles: items.map((i) => i.title),
       items: items.map((i) => ({ key: i.title.key, addedAt: i.addedAt, reelUrl: i.reelUrl })),
       states: states.map((s) => ({ key: s.title_key, ...toState(s) })),
-      links: await this.links(),
+      // Mídia, transcrições e correções ficam só no aparelho.
+      links: (await this.links()).map(({ id, url, text, status, titleKey, titleKeys, receivedAt, methods }) => ({
+        id, url, text, status, titleKey, titleKeys, receivedAt, methods,
+      })),
     };
   }
 
@@ -416,8 +570,10 @@ export class Store {
     }
     for (const { key, ...state } of states) await this.setState(key, state);
     for (const l of links) {
-      await this.recordLink(l, l.receivedAt);
-      await this.resolveLink(l.id, l.status, l.titleKey);
+      if (await this.link(l.id)) continue;
+      await this.recordLink({ id: l.id, url: l.url, text: l.text }, l.receivedAt);
+      await this.resolveLink(l.id, l.status, l.titleKeys ?? (l.titleKey ? [l.titleKey] : []));
+      await this.updateLink(l.id, { methods: l.methods ?? [], ...(l.status === 'pending' && { phase: 'unknown' as const }) });
     }
     return added;
   }

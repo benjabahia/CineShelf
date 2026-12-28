@@ -8,6 +8,8 @@
 | **Share Extension própria** em `targets/share` | Bibliotecas prontas passam o conteúdo só pelo App Group. Ferramentas de sideload podem renomear esse grupo ao reassinar. | `expo-share-intent`, `expo-share-extension` |
 | **SQLite local** como fonte da verdade | Funciona sem internet e sem conta. | Banco remoto como principal |
 | **Supabase** só para compartilhar | SQL com regras de acesso por linha, tempo real e código aberto. O plano gratuito não pede cartão. | Firebase: regras fora do SQL e mais difícil de testar localmente |
+| **Whisper, Vision e ML Kit no aparelho** | Gratuitos, funcionam sem internet e não enviam áudio nem imagem a ninguém. | APIs de transcrição e de IA: cobram por uso. Reconhecimento de fala da Apple: não existe no Android |
+| **Só avisos locais** | Um Apple ID gratuito não assina push. `plugins/with-local-notifications.js` retira esse direito do projeto. | Push remoto: exige conta paga e servidor |
 | **Recomendação no aparelho** | Sem custo e sem enviar seus gostos a ninguém. | APIs de IA |
 
 ## Caminho de um Reel
@@ -15,14 +17,17 @@
 ```
 Instagram ─► folha de compartilhamento
               │
-   iOS        ├─► ShareViewController.swift ─┬─► cineshelf://share?id&url&text ─► app
+   iOS        ├─► ShareViewController.swift ─┬─► cineshelf://share?id&url&text&ocr ─► app
               │                              └─► App Group (cópia de segurança) ─► app, na próxima abertura
    Android    └─► ShareReceiverActivity.kt ────► cineshelf://share?id&text ─────► app
                                                         │
-app/share.tsx ─► grava o link no SQLite ─► procura o título no texto ─► TMDB ─► estante
+app.receiveShare ─► grava no SQLite ─► fila de identificação ─► TMDB ─► estante
+                                                        │
+                                      app/share.tsx acompanha e recebe decisões
 ```
 
 - O link é gravado **antes** de qualquer consulta. Sem internet, ele espera na lista de pendentes.
+- Imagem: a extensão do iPhone lê o texto ali mesmo, sem depender do App Group. Vídeo: segue pelo App Group; sem ele, a extensão lê 6 quadros e o áudio não é ouvido.
 - `id` identifica a partilha: se ela chegar pelos dois caminhos do iOS, conta uma vez só.
 - A Apple não documenta que Share Extensions possam abrir o app. A técnica usada é a mesma de bibliotecas conhecidas. Se um iOS futuro a bloquear, o Reel continua guardado no App Group e aparece ao abrir o app.
 
@@ -35,18 +40,19 @@ app/share.tsx ─► grava o link no SQLite ─► procura o título no texto �
 | `src/state` | Estado da interface (`app.ts` coordena tudo) |
 | `src/ui`, `src/app` | Componentes e telas (rotas do Expo Router) |
 | `targets/share` | Share Extension do iOS |
-| `modules/cineshelf-share` | Leitura do App Group (iOS) e `Activity` de recebimento (Android) |
-| `plugins` | Informa o App Group ao projeto Xcode |
+| `src/core/identify` | Identificação, fila e aprendizado |
+| `modules/cineshelf-share` | Caixa de entrada, OCR e extração de áudio, em Swift e Kotlin |
+| `plugins` | Informa o App Group ao projeto Xcode e retira o direito de push |
 | `supabase/migrations` | Tabelas e regras de acesso |
-| `scripts` | TMDB de mentira para desenvolvimento |
+| `scripts` | TMDB de mentira, calibração e comparação de modelos de voz |
 
 `ios/` e `android/` são gerados por `npx expo prebuild` e não vão para o Git.
 
 ## Identificação
 
-`extract-titles.ts` procura padrões comuns: `Filme: X`, `X (2014)`, aspas, linhas com 🎬, listas numeradas e hashtags. Cada padrão tem um peso. `identify.ts` compara os candidatos com a busca do TMDB por semelhança do nome, ano e tipo.
+Explicada em [IDENTIFICACAO.md](IDENTIFICACAO.md). `MediaText.swift` existe em dois lugares, porque a extensão e o app são alvos separados no Xcode; um teste garante que as cópias são iguais.
 
-O app só adiciona sozinho quando existe **uma** obra com pontuação alta e folga sobre a segunda. Refilmagens com o mesmo nome e listas sempre pedem confirmação.
+Tabelas da identificação: `links` (cada partilha, com fase, tentativas, erro e textos lidos), `link_titles` (um Reel pode ter vários títulos) e `corrections`. Bancos da versão anterior são migrados ao abrir o app.
 
 ## Recomendações
 
@@ -68,4 +74,5 @@ O app só adiciona sozinho quando existe **uma** obra com pontuação alta e fol
 - Sua estante pessoal não vai para a nuvem. Use **Ajustes → Exportar** antes de trocar de aparelho.
 - Assistido, favorito e nota valem para o título: são os mesmos na estante pessoal e nas compartilhadas do mesmo aparelho.
 - Contas "só com o nome" se perdem se o app for apagado.
-- O tempo real funciona com o app aberto. Fechado, ele sincroniza ao abrir. Não há notificações push, que exigem conta paga da Apple.
+- O tempo real funciona com o app aberto. Fechado, ele sincroniza ao abrir. Não há push; os avisos são gerados no próprio aparelho.
+- Transcrições, prints e correções não vão para o backup nem para as bibliotecas compartilhadas.

@@ -1,12 +1,13 @@
 import { BricolageGrotesque_600SemiBold } from '@expo-google-fonts/bricolage-grotesque/600SemiBold';
 import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
 import { useFonts } from 'expo-font';
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, router, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { AppState, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { onNotificationOpen } from '@/services/notify';
 import { app } from '@/state/app';
 import { useApp } from '@/state/hooks';
 import { Button, Empty } from '@/ui/controls';
@@ -43,6 +44,12 @@ export default function RootLayout() {
   useEffect(() => {
     if (visible) void SplashScreen.hideAsync();
   }, [visible]);
+
+  useEffect(() => {
+    // As rotas só existem depois que a estante abre.
+    if (visible && ready) return onNotificationOpen((id) => router.push({ pathname: '/share', params: { id } }));
+    return undefined;
+  }, [visible, ready]);
 
   if (!visible) return <View style={{ flex: 1, backgroundColor: color.bg }} />;
   if (fatal) {

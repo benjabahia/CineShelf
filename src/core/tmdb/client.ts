@@ -1,7 +1,9 @@
+import type { Evidence } from '../identify/score';
 import {
   makeKey,
   type CastMember,
   type MediaType,
+  type Named,
   type Provider,
   type ProviderKind,
   type Providers,
@@ -82,6 +84,7 @@ interface RawDetails extends RawSummary {
   credits?: { cast?: RawPerson[]; crew?: RawPerson[] };
   keywords?: { keywords?: { id: number; name: string }[]; results?: { id: number; name: string }[] };
   images?: { posters?: RawImage[] };
+  alternative_titles?: { titles?: { title: string }[]; results?: { title: string }[] };
   'watch/providers'?: { results?: Record<string, RawRegion> };
 }
 
@@ -245,6 +248,35 @@ export class TmdbClient {
       include_image_language: 'pt,en,null',
     });
     return toTitle(raw, mediaType, this.o.region, now);
+  }
+
+  /** Dados para conferir uma hipótese de identificação. */
+  async evidence(mediaType: MediaType, id: number): Promise<Evidence> {
+    const raw = await this.get<RawDetails>(`/${mediaType}/${id}`, { append_to_response: 'credits,keywords,alternative_titles' });
+    return {
+      overview: raw.overview ?? '',
+      keywords: (raw.keywords?.keywords ?? raw.keywords?.results ?? []).map((k) => k.name),
+      cast: (raw.credits?.cast ?? []).slice(0, 40).map((p) => ({ name: p.name, character: p.character ?? '' })),
+      crew: [...(raw.credits?.crew ?? []).filter((p) => p.job === 'Director'), ...(raw.created_by ?? [])].map((p) => p.name),
+      otherTitles: (raw.alternative_titles?.titles ?? raw.alternative_titles?.results ?? []).map((t) => t.title),
+    };
+  }
+
+  async searchPeople(name: string): Promise<(Named & { popularity: number })[]> {
+    const raw = await this.get<{ results?: { id: number; name: string; popularity?: number }[] }>('/search/person', { query: name, include_adult: 'false' });
+    return (raw.results ?? []).map((p) => ({ id: p.id, name: p.name, popularity: p.popularity ?? 0 }));
+  }
+
+  async searchKeywords(name: string): Promise<Named[]> {
+    const raw = await this.get<{ results?: Named[] }>('/search/keyword', { query: name });
+    return (raw.results ?? []).map(named);
+  }
+
+  /** Obras em que a pessoa atuou, dirigiu ou criou. */
+  async personTitles(personId: number): Promise<TitleSummary[]> {
+    const raw = await this.get<{ cast?: RawSummary[]; crew?: (RawSummary & { job?: string })[] }>(`/person/${personId}/combined_credits`);
+    const crew = (raw.crew ?? []).filter((c) => c.job === 'Director' || c.job === 'Creator');
+    return [...(raw.cast ?? []), ...crew].map((r) => toSummary(r)).filter((t): t is TitleSummary => t !== null);
   }
 
   recommendations(mediaType: MediaType, id: number): Promise<TitleSummary[]> {

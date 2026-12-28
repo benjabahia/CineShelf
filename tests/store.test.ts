@@ -83,9 +83,9 @@ test('histórico de links é idempotente e reconhece o mesmo Reel', async () => 
   await s.recordLink({ id: 'a', url: 'u', text: 't' }, 1);
   await s.recordLink({ id: 'a', url: 'u', text: 't' }, 2);
   assert.equal((await s.links('pending')).length, 1);
-  assert.equal(await s.titleForUrl('u'), null);
-  await s.resolveLink('a', 'linked', 'movie:1');
-  assert.equal(await s.titleForUrl('u'), 'movie:1');
+  assert.deepEqual(await s.titlesForUrl('u'), []);
+  await s.resolveLink('a', 'linked', ['movie:1']);
+  assert.deepEqual(await s.titlesForUrl('u'), ['movie:1']);
   assert.equal((await s.linksFor('movie:1')).length, 1);
 });
 

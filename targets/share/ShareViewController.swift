@@ -23,8 +23,8 @@ final class ShareViewController: UIViewController {
   @MainActor
   private func receive() async {
     let payload = await readPayload()
-    guard payload.url != nil || payload.text != nil else {
-      await finish("Este conteúdo não tem link nem texto.", after: 1.8)
+    guard !payload.isEmpty else {
+      await finish("Não encontrei link, texto ou imagem legível neste conteúdo.", after: 2.2)
       return
     }
     let stored = ShareInbox.save(payload, groups: appGroups())
@@ -54,6 +54,14 @@ final class ShareViewController: UIViewController {
           } else if let data = value as? Data {
             payload.url = String(data: data, encoding: .utf8)
           }
+        } else if provider.hasItemConformingToTypeIdentifier(UTType.movie.identifier) {
+          await readVideo(provider, into: &payload)
+        } else if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+          message.text = "Lendo a imagem…"
+          if let data = await loadData(provider, UTType.image.identifier) {
+            let lines = await Task.detached { (try? MediaText.readImage(data: data)) ?? [] }.value
+            payload.ocr = lines.joined(separator: "\n")
+          }
         } else if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
           let value = await load(provider, UTType.plainText.identifier)
           if let text = value as? String {
@@ -72,7 +80,44 @@ final class ShareViewController: UIViewController {
       .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
       .filter { !$0.isEmpty && seen.insert($0).inserted }
     if !unique.isEmpty { payload.text = unique.joined(separator: "\n") }
+    if payload.ocr?.isEmpty == true, payload.url == nil, payload.text == nil { payload.ocr = nil }
     return payload
+  }
+
+  /// Com App Group, o vídeo segue inteiro para o app. Sem ele, só o texto da tela é lido aqui.
+  @MainActor
+  private func readVideo(_ provider: NSItemProvider, into payload: inout SharedPayload) async {
+    message.text = "Preparando o vídeo…"
+    let id = payload.id
+    let groups = appGroups()
+    let (name, copy): (String?, URL?) = await withCheckedContinuation { continuation in
+      // O arquivo só existe dentro deste bloco, por isso é copiado antes de sair.
+      _ = provider.loadFileRepresentation(forTypeIdentifier: UTType.movie.identifier) { url, _ in
+        guard let url else { return continuation.resume(returning: (nil, nil)) }
+        if let name = ShareInbox.store(video: url, id: id, groups: groups) {
+          return continuation.resume(returning: (name, nil))
+        }
+        let target = FileManager.default.temporaryDirectory.appendingPathComponent("\(id).\(url.pathExtension)")
+        let copied = (try? FileManager.default.copyItem(at: url, to: target)) != nil
+        continuation.resume(returning: (nil, copied ? target : nil))
+      }
+    }
+    payload.media = name
+    if let copy {
+      let lines = await Task.detached { (try? await MediaText.readVideo(at: copy, limit: 6)) ?? [] }.value
+      payload.ocr = lines.joined(separator: "\n")
+      try? FileManager.default.removeItem(at: copy)
+    }
+  }
+
+  @MainActor
+  private func loadData(_ provider: NSItemProvider, _ type: String) async -> Data? {
+    let data: Data? = await withCheckedContinuation { continuation in
+      _ = provider.loadDataRepresentation(forTypeIdentifier: type) { data, _ in continuation.resume(returning: data) }
+    }
+    if let data { return data }
+    // A tela de captura do iOS entrega a imagem já aberta, sem arquivo.
+    return (await load(provider, type) as? UIImage)?.pngData()
   }
 
   @MainActor

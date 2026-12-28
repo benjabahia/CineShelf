@@ -1,7 +1,10 @@
 import { randomUUID } from 'expo-crypto';
 import { Store } from '@/core/db/store';
 import { recommend, type Recommendation } from '@/core/recommend/engine';
-import { identify, type Identification } from '@/core/share/identify';
+import type { PopularTitle } from '@/core/identify/clues';
+import { contextOverlap, type Correction, type CorrectionKind } from '@/core/identify/learning';
+import { isWorking, resultMessage } from '@/core/identify/messages';
+import { IdentificationQueue, type QueueResult } from '@/core/identify/queue';
 import { parseShare } from '@/core/share/parse-share';
 import { syncAll } from '@/core/sync/engine';
 import type { Invite } from '@/core/sync/invite';
@@ -12,14 +15,19 @@ import {
   type Library,
   type PersonalState,
   type SharedLink,
+  type SharedMedia,
   type ShelfItem,
   type Title,
   type TitleKey,
+  type TitleSummary,
 } from '@/core/types';
 import { AccountService, type Account, type Server } from '@/services/account';
 import { BUILD_CONFIG } from '@/services/config';
 import { openAppDatabase } from '@/services/database';
-import { drainInbox } from '../../modules/cineshelf-share';
+import { cleanMedia, mediaReader } from '@/services/media';
+import { notify, prepareNotifications } from '@/services/notify';
+import { drainInbox, nativeShare } from '../../modules/cineshelf-share';
+import { toast } from './toast';
 
 const DAY = 86_400_000;
 const REFRESH_AFTER = 7 * DAY;
@@ -30,7 +38,12 @@ export interface Snapshot {
   libraries: Library[];
   libraryId: string;
   items: ShelfItem[];
+  links: SharedLink[];
+  /** Esperam uma decisão da pessoa. */
   pending: SharedLink[];
+  /** Na fila ou em análise. */
+  working: SharedLink[];
+  corrections: Correction[];
   hasTmdbKey: boolean;
   syncConfigured: boolean;
   account: Account | null;
@@ -39,7 +52,8 @@ export interface Snapshot {
   lastSync: number | null;
 }
 
-type AddOptions = { libraryId?: string; link?: SharedLink | null };
+type AddOptions = { libraryId?: string };
+const POPULAR_FOR = 30 * DAY;
 
 /** Orquestra banco, TMDB e sincronização. A interface só lê `snapshot` e chama métodos. */
 class CineShelf {
@@ -49,7 +63,10 @@ class CineShelf {
     libraries: [],
     libraryId: PERSONAL_LIBRARY,
     items: [],
+    links: [],
     pending: [],
+    working: [],
+    corrections: [],
     hasTmdbKey: false,
     syncConfigured: false,
     account: null,
@@ -69,6 +86,10 @@ class CineShelf {
   private syncTimer: ReturnType<typeof setTimeout> | undefined;
   private unsubscribeRemote: (() => void) | null = null;
   private watchedLibraries = '';
+  private popularList: Promise<PopularTitle[]> | null = null;
+  /** Partilha aberta na tela: ela mesma mostra o resultado, sem aviso repetido. */
+  private viewing: string | null = null;
+  private queue!: IdentificationQueue;
 
   subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
@@ -99,11 +120,24 @@ class CineShelf {
     this.account = new AccountService(this.store, await this.savedServer());
     await this.account.restore().catch(() => undefined);
     const libraryId = (await this.store.setting('library')) ?? PERSONAL_LIBRARY;
-    await this.receiveInbox();
+    this.queue = new IdentificationQueue({
+      store: this.store,
+      catalog: this.tmdb,
+      media: mediaReader,
+      popular: () => this.popular(),
+      save: (keys, link) => this.saveFromLink(keys, link),
+      onChange: () => this.reload(),
+      onResult: (result) => this.announce(result),
+      onBusy: (busy) => void (busy ? nativeShare?.beginWork() : nativeShare?.endWork())?.catch(() => undefined),
+    });
+    await this.queue.recover();
+    await this.receiveInbox(libraryId);
     await this.reload({ libraryId });
     this.set({ ready: true, fatal: null });
     this.syncSoon(0);
     void this.refreshStale();
+    void cleanMedia(this.snapshot.links).catch(() => undefined);
+    this.identifySoon();
   }
 
   private async savedServer(): Promise<Server | null> {
@@ -117,6 +151,9 @@ class CineShelf {
     this.account.setActive(true);
     if (await this.receiveInbox()) await this.reload();
     this.syncSoon(0);
+    // Voltar ao app é um bom momento para repetir o que parou por falta de internet.
+    if (this.credential) await this.store.wakeLinks();
+    this.identifySoon();
   }
 
   onBackground(): void {
@@ -127,13 +164,21 @@ class CineShelf {
     const libraries = await this.store.libraries();
     const wanted = patch.libraryId ?? this.snapshot.libraryId;
     const libraryId = libraries.some((l) => l.id === wanted) ? wanted : PERSONAL_LIBRARY;
-    const [items, pending] = await Promise.all([this.store.items(libraryId), this.store.links('pending')]);
+    const [items, links, corrections] = await Promise.all([
+      this.store.items(libraryId),
+      this.store.links(),
+      this.store.corrections(),
+    ]);
+    const waiting = links.filter((l) => l.status === 'pending');
     this.set({
       ...patch,
       libraries,
       libraryId,
       items,
-      pending,
+      links,
+      pending: waiting.filter((l) => !isWorking(l)),
+      working: waiting.filter(isWorking),
+      corrections,
       hasTmdbKey: !!this.credential,
       syncConfigured: this.account.configured,
       account: this.account.account,
@@ -184,14 +229,12 @@ class CineShelf {
     }
   }
 
-  async addTitle(key: TitleKey, { libraryId, link }: AddOptions = {}): Promise<'added' | 'exists'> {
+  async addTitle(key: TitleKey, { libraryId }: AddOptions = {}): Promise<'added' | 'exists'> {
     const target = libraryId ?? this.snapshot.libraryId;
     const title = (await this.store.getTitle(key)) ?? (await this.fetchTitle(key));
     const result = await this.store.addItem(target, title, {
-      reelUrl: link?.url ?? null,
       addedByName: this.snapshot.account?.name ?? null,
     });
-    if (link) await this.store.resolveLink(link.id, 'linked', key);
     await this.reload();
     this.syncSoon();
     return result;
@@ -211,43 +254,193 @@ class CineShelf {
 
   // -------------------------------------------------------- compartilhamento
 
-  /** Registra o link antes de qualquer busca: mesmo sem internet ele não se perde. */
-  async receiveShare(input: { id?: string; url?: string; text?: string }): Promise<SharedLink> {
+  /** Registra a partilha antes de qualquer busca: mesmo sem internet ela não se perde. */
+  async receiveShare(input: { id?: string; url?: string; text?: string; ocr?: string }): Promise<SharedLink> {
     await this.start();
-    const link = await this.store.recordLink(parseShare({ ...input, id: input.id || randomUUID() }));
+    // A cópia da caixa de entrada pode trazer o vídeo, que não cabe no endereço de abertura.
+    await this.receiveInbox();
+    // Aviso antigo de uma partilha já apagada: não cria outra vazia.
+    if (input.id && !input.url && !input.text && !input.ocr && !(await this.store.link(input.id))) {
+      throw new Error('Esta partilha não existe mais.');
+    }
+    const link = await this.store.recordLink({
+      ...parseShare({ ...input, id: input.id || randomUUID() }),
+      ocr: input.ocr ?? null,
+      libraryId: this.snapshot.libraryId,
+    });
     await this.reload();
+    this.identifySoon();
+    void prepareNotifications().catch(() => undefined);
     return link;
   }
 
-  private async receiveInbox(): Promise<boolean> {
+  private async receiveInbox(libraryId = this.snapshot.libraryId): Promise<boolean> {
     const entries = drainInbox();
-    for (const entry of entries) await this.store.recordLink(parseShare(entry));
+    for (const entry of entries) {
+      await this.store.recordLink({
+        ...parseShare(entry),
+        ocr: entry.ocr ?? null,
+        media: entry.media ? { uri: entry.media, kind: entry.mediaKind ?? 'image' } : null,
+        libraryId,
+      });
+    }
     return entries.length > 0;
   }
 
-  async getLink(id: string): Promise<SharedLink | null> {
-    await this.start();
-    return this.store.link(id);
+  private identifySoon(): void {
+    void this.queue.run().catch((error: unknown) => console.warn('[identificação] fila interrompida:', error));
   }
 
-  /** Título já salvo a partir deste mesmo Reel. */
-  async knownTitle(link: SharedLink): Promise<Title | null> {
-    const key = link.titleKey ?? (link.url ? await this.store.titleForUrl(link.url) : null);
-    if (!key || (await this.store.librariesWith(key)).length === 0) return null;
-    return this.store.getTitle(key);
+  /** Títulos mais votados do TMDB: corrigem grafias e acham nomes em falas. Renovados uma vez por mês. */
+  private popular(): Promise<PopularTitle[]> {
+    this.popularList ??= this.loadPopular().catch(() => {
+      this.popularList = null;
+      return [];
+    });
+    return this.popularList;
   }
 
-  identify(text: string): Promise<Identification> {
-    return identify(text, this.tmdb);
+  private async loadPopular(): Promise<PopularTitle[]> {
+    const saved = await this.store.setting('popular');
+    if (saved) {
+      const cache = JSON.parse(saved) as { at: number; list: PopularTitle[] };
+      if (cache.at > Date.now() - POPULAR_FOR) return cache.list;
+    }
+    const pages = await Promise.all(
+      (['movie', 'tv'] as const).flatMap((media) =>
+        [1, 2, 3, 4, 5, 6, 7, 8].map((page) => this.tmdb.discover(media, { sort_by: 'vote_count.desc', page })),
+      ),
+    );
+    const list = pages.flat().map((t) => ({ title: t.title, original: t.originalTitle, mediaType: t.mediaType, year: t.year }));
+    if (list.length) await this.store.setSetting('popular', JSON.stringify({ at: Date.now(), list }));
+    return list;
+  }
+
+  /** Biblioteca ativa na hora da partilha; se não dá mais para gravar nela, a pessoal. */
+  libraryFor(link: SharedLink): Library {
+    const wanted = this.snapshot.libraries.find((l) => l.id === link.libraryId && l.role !== 'viewer');
+    return wanted ?? this.snapshot.libraries.find((l) => l.id === PERSONAL_LIBRARY)!;
+  }
+
+  private async saveFromLink(keys: TitleKey[], link: SharedLink): Promise<'added' | 'exists'> {
+    const target = this.libraryFor(link).id;
+    let outcome: 'added' | 'exists' = 'exists';
+    for (const key of keys) {
+      const title = (await this.store.getTitle(key)) ?? (await this.fetchTitle(key));
+      const result = await this.store.addItem(target, title, { reelUrl: link.url, addedByName: this.snapshot.account?.name ?? null });
+      if (result === 'added') outcome = 'added';
+    }
+    this.syncSoon();
+    return outcome;
+  }
+
+  private announce(result: QueueResult): void {
+    const library = this.libraryFor(result.link);
+    const text = resultMessage(result, library.shared ? `a ${library.name}` : 'à sua estante');
+    void notify(text, result.link.id)
+      .catch(() => false)
+      .then((sent) => {
+        if (!sent && this.viewing !== result.link.id && (result.outcome === 'added' || result.outcome === 'exists')) toast(text);
+      });
+  }
+
+  setViewing(linkId: string | null): void {
+    this.viewing = linkId;
+  }
+
+  /** Confirma os títulos escolhidos pela pessoa. `replaces` é o título que o app tinha posto por engano. */
+  async confirmLink(linkId: string, titles: TitleSummary[], replaces?: { key: TitleKey; title: string } | null): Promise<'added' | 'exists'> {
+    const link = await this.store.link(linkId);
+    if (!link || !titles.length) return 'exists';
+    const outcome = await this.saveFromLink(titles.map((t) => t.key), link);
+    await this.store.resolveLink(linkId, 'linked', titles.map((t) => t.key));
+    const picked = titles.some((t) => !link.suggestions.some((s) => s.title.key === t.key));
+    await this.store.updateLink(linkId, { methods: picked ? [...new Set([...link.methods, 'manual' as const])] : link.methods, media: null });
+    if (link.media) await mediaReader.discard(link.media).catch(() => undefined);
+    await this.learn(link, titles, replaces ?? null);
+    await this.reload();
+    return outcome;
+  }
+
+  private async learn(link: SharedLink, titles: TitleSummary[], replaces: { key: TitleKey; title: string } | null): Promise<void> {
+    const text = [link.text, link.ocr, link.speech].filter(Boolean).join('\n');
+    // Só um título por Reel ensina algo, e um texto curto demais não caracteriza nada.
+    const right = titles[0]!;
+    if (titles.length !== 1 || contextOverlap(text, text) === 0 || replaces?.key === right.key) return;
+    const main = link.suggestions.filter((s) => !s.incidental);
+    if (!replaces && main[0]?.title.key === right.key) return;
+    const kind: CorrectionKind = replaces ? 'wrong' : main.length ? 'ambiguous' : 'missed';
+    await this.store.addCorrection({
+      id: link.id,
+      linkId: link.id,
+      text,
+      kind,
+      wrongKey: replaces?.key ?? null,
+      wrongTitle: replaces?.title ?? null,
+      right,
+      createdAt: Date.now(),
+    });
+  }
+
+  async forgetCorrection(id?: string): Promise<void> {
+    await this.store.deleteCorrections(id);
+    await this.reload();
+  }
+
+  /** Desfaz uma identificação: tira só o que esta partilha pôs na estante e volta a perguntar. */
+  async rejectLink(linkId: string): Promise<void> {
+    const link = await this.store.link(linkId);
+    if (!link) return;
+    const library = this.libraryFor(link).id;
+    const items = new Map((await this.store.items(library)).map((i) => [i.title.key, i]));
+    for (const key of link.titleKeys) {
+      const item = items.get(key);
+      const others = (await this.store.linksFor(key)).some((l) => l.id !== linkId);
+      // Um título que já estava lá, ou que veio também de outro Reel, não é apagado.
+      if (item && !others && item.reelUrl === link.url && item.addedAt >= link.receivedAt) await this.store.removeItem(library, key);
+    }
+    await this.store.resolveLink(linkId, 'pending');
+    await this.reload();
+    this.syncSoon();
+  }
+
+  /** Acrescenta uma legenda copiada, um print ou um vídeo e analisa de novo. */
+  async addToLink(linkId: string, extra: { text?: string; media?: SharedMedia }): Promise<void> {
+    const link = await this.store.link(linkId);
+    if (!link) return;
+    if (extra.media && link.media) await mediaReader.discard(link.media).catch(() => undefined);
+    await this.store.updateLink(linkId, {
+      ...(extra.text && { text: [link.text, extra.text].filter(Boolean).join('\n') }),
+      ...(extra.media && { media: extra.media, ocr: null, speech: null }),
+    });
+    await this.retryLink(linkId);
+  }
+
+  async retryLink(linkId: string): Promise<void> {
+    await this.store.updateLink(linkId, { phase: 'queued', attempts: 0, nextTryAt: 0, error: null });
+    await this.reload();
+    this.identifySoon();
   }
 
   async dismissLink(id: string): Promise<void> {
+    const link = await this.store.link(id);
     await this.store.resolveLink(id, 'dismissed');
+    if (link?.media) {
+      await mediaReader.discard(link.media).catch(() => undefined);
+      await this.store.updateLink(id, { media: null });
+    }
     await this.reload();
   }
 
   async reopenLink(id: string): Promise<void> {
     await this.store.resolveLink(id, 'pending');
+    await this.retryLink(id);
+  }
+
+  async deleteLink(id: string): Promise<void> {
+    const link = await this.store.link(id);
+    if (link?.media) await mediaReader.discard(link.media).catch(() => undefined);
+    await this.store.deleteLink(id);
     await this.reload();
   }
 
@@ -285,7 +478,9 @@ class CineShelf {
       }
     }
     await this.store.setSetting('tmdb', value.trim() ? this.credential : null);
+    await this.store.wakeLinks();
     await this.reload();
+    this.identifySoon();
     void this.refreshStale();
   }
 

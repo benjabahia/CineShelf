@@ -34,6 +34,8 @@ jobs:
           PLIST=CineShelf.app/PlugIns/CineShelfShare.appex/Info.plist
           test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw $PLIST)" = com.apple.share-services
           test "$(plutil -extract NSExtension.NSExtensionPrincipalClass raw $PLIST)" = CineShelfShare.ShareViewController
+          # Com aps-environment (push), um Apple ID gratuito não consegue assinar.
+          if grep -q aps-environment "$GITHUB_WORKSPACE/ios/CineShelf/CineShelf.entitlements"; then exit 1; fi
           test "$(plutil -extract CineShelfAppGroup raw $PLIST)" = "$(plutil -extract CineShelfAppGroup raw CineShelf.app/Info.plist)"
       - name: Empacotar
         working-directory: ios/build/Build/Products/Release-iphoneos

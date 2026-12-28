@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Text, View } from 'react-native';
 import { restoreBackup, shareBackup } from '@/services/backup';
+import { deleteModel, downloadModel, MODEL_MB, speechReady, speechSupported } from '@/services/speech';
 import { app } from '@/state/app';
 import { useApp } from '@/state/hooks';
 import { toast, toastError } from '@/state/toast';
@@ -17,6 +18,8 @@ export default function Settings() {
   const [url, setUrl] = useState(app.account.currentServer?.url ?? '');
   const [serverKey, setServerKey] = useState(app.account.currentServer?.key ?? '');
   const [busy, setBusy] = useState<string | null>(null);
+  const [voice, setVoice] = useState(speechReady);
+  const [progress, setProgress] = useState(0);
 
   const run = (name: string, action: () => Promise<string | null>) => async () => {
     setBusy(name);
@@ -64,6 +67,32 @@ export default function Settings() {
 
       <Text style={[type.h2, { marginTop: space.lg }]}>Reels recebidos</Text>
       <Button label="Ver pendentes e histórico" kind="quiet" onPress={() => router.push('/history')} />
+
+      {speechSupported && (
+        <>
+          <Text style={[type.h2, { marginTop: space.lg }]}>Ouvir os vídeos</Text>
+          <Text style={type.small}>
+            {voice
+              ? 'Vídeos compartilhados são transcritos neste aparelho. O áudio nunca sai dele.'
+              : `Baixe o modelo de voz (${MODEL_MB} MB, gratuito) para identificar títulos falados em vídeos. Prefira o Wi-Fi.`}
+          </Text>
+          <Button
+            label={
+              busy === 'voice' ? `Baixando ${Math.round(progress * 100)}%` : voice ? 'Apagar modelo de voz' : 'Baixar modelo de voz'
+            }
+            kind="quiet"
+            disabled={busy === 'voice'}
+            onPress={() =>
+              void run('voice', async () => {
+                if (voice) await deleteModel();
+                else await downloadModel(setProgress);
+                setVoice(speechReady());
+                return voice ? 'Modelo apagado' : 'Modelo de voz pronto';
+              })()
+            }
+          />
+        </>
+      )}
 
       <Text style={[type.h2, { marginTop: space.lg }]}>Backup</Text>
       <Text style={type.small}>

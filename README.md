@@ -7,7 +7,7 @@ Uma biblioteca pessoal e gratuita de filmes e séries, alimentada pelo compartil
 **Viu um Reel → Compartilhar → CineShelf → está na estante.**
 
 - **Compartilhamento nativo**: Share Extension em Swift no iPhone, Sharesheet no Android.
-- **Identificação sem IA**: procura o título no texto recebido e confere no TMDB. Na dúvida, pergunta.
+- **Identificação no aparelho**: lê texto, prints e vídeos, ouve o áudio e confere no TMDB. Na dúvida, pergunta.
 - **Estante**: pôsteres em português, sinopse, duração, temporadas, elenco, nota e o link do Reel.
 - **Onde assistir** no Brasil, com dados do JustWatch via TMDB.
 - **Para você**: recomendações calculadas no próprio aparelho.
@@ -16,15 +16,18 @@ Uma biblioteca pessoal e gratuita de filmes e séries, alimentada pelo compartil
 
 ## O que esperar da identificação automática
 
-O Instagram costuma enviar **só o link** do Reel, sem a legenda. O CineShelf não acessa o Instagram para buscá-la: os termos da Meta proíbem extrair dados dos Reels, inclusive pela API oficial de incorporação. Na prática:
+O Instagram costuma enviar **só o link** do Reel, sem legenda nem vídeo, e o CineShelf não acessa o Instagram para buscá-los: os termos da Meta proíbem extrair dados dos Reels. Um link sozinho não basta para saber o título. Na prática:
 
 | O que chegou | O que acontece |
 | --- | --- |
+| **Print do Reel** com o título na tela ou na legenda | Lê a imagem e adiciona sozinho |
+| **Vídeo** ou gravação de tela | Lê a tela e, se preciso, transcreve o áudio |
 | Texto com o título claro | Adiciona sozinho e oferece "Não é este" |
-| Texto com dúvida ou vários títulos | Mostra opções; um toque adiciona |
-| Só o link | Abre a busca com o teclado pronto; digite e toque no pôster |
-| Só o link, com a legenda copiada | Toque em **Colar legenda** |
-| Sem internet | O Reel fica guardado em "Reels esperando um título" |
+| Dúvida ou vários títulos | Mostra opções para confirmar |
+| Só o link | Guarda o Reel e pede um print, a legenda ou o nome |
+| Sem internet | Espera na fila e continua depois |
+
+O caminho mais rápido é tirar um print do Reel e compartilhar o print. Detalhes e limites em [docs/IDENTIFICACAO.md](docs/IDENTIFICACAO.md).
 
 ## Começar
 
@@ -44,6 +47,7 @@ Você vai precisar de uma chave gratuita do [TMDB](https://www.themoviedb.org/se
 
 - [Instalação no iPhone e no Android](docs/INSTALACAO.md)
 - [Biblioteca compartilhada (Supabase)](docs/SUPABASE.md)
+- [Como funciona a identificação](docs/IDENTIFICACAO.md)
 - [Arquitetura e decisões](docs/ARQUITETURA.md)
 - [APIs usadas, limites e atribuição](docs/APIS.md)
 - [Testes: o que foi verificado e o que falta](docs/TESTES.md)
@@ -56,6 +60,8 @@ Você vai precisar de uma chave gratuita do [TMDB](https://www.themoviedb.org/se
 | `npm run typecheck` | Verificação de tipos |
 | `npm run test:tmdb` | Integração com o TMDB real (usa `.env.local`) |
 | `npm run test:supabase` | Duas contas em um Supabase real |
+| `npm run calibrate` | Mede a identificação e os limites de confiança |
+| `npm run bench:speech -- modelo.bin pasta` | Compara modelos do Whisper em arquivos WAV |
 | `npm start` | Servidor de desenvolvimento |
 
 ## Licença e créditos

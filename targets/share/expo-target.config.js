@@ -6,7 +6,7 @@ module.exports = (config) => ({
   displayName: 'CineShelf',
   bundleIdentifier: '.share',
   deploymentTarget: '16.4',
-  frameworks: ['UIKit', 'UniformTypeIdentifiers'],
+  frameworks: ['AVFoundation', 'ImageIO', 'UIKit', 'UniformTypeIdentifiers', 'Vision'],
   entitlements: {
     'com.apple.security.application-groups': config.ios.entitlements['com.apple.security.application-groups'],
   },

@@ -50,6 +50,37 @@ const MIGRATIONS: string[] = [
   );
   INSERT INTO libraries (id, name, role, shared, created_at) VALUES ('personal', 'Minha estante', 'owner', 0, 0);
   `,
+  `
+  ALTER TABLE links ADD COLUMN phase TEXT NOT NULL DEFAULT 'queued';
+  ALTER TABLE links ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE links ADD COLUMN next_try_at INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE links ADD COLUMN error TEXT;
+  ALTER TABLE links ADD COLUMN methods TEXT NOT NULL DEFAULT '[]';
+  ALTER TABLE links ADD COLUMN is_list INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE links ADD COLUMN suggestions TEXT NOT NULL DEFAULT '[]';
+  ALTER TABLE links ADD COLUMN media TEXT;
+  ALTER TABLE links ADD COLUMN ocr TEXT;
+  ALTER TABLE links ADD COLUMN speech TEXT;
+  ALTER TABLE links ADD COLUMN library_id TEXT NOT NULL DEFAULT 'personal';
+  UPDATE links SET phase = CASE status WHEN 'pending' THEN 'unknown' ELSE 'done' END;
+  CREATE TABLE link_titles (
+    link_id TEXT NOT NULL REFERENCES links(id) ON DELETE CASCADE,
+    title_key TEXT NOT NULL,
+    PRIMARY KEY (link_id, title_key)
+  );
+  CREATE INDEX link_titles_by_title ON link_titles(title_key);
+  INSERT INTO link_titles (link_id, title_key) SELECT id, title_key FROM links WHERE title_key IS NOT NULL AND status = 'linked';
+  CREATE TABLE corrections (
+    id TEXT PRIMARY KEY NOT NULL,
+    link_id TEXT NOT NULL,
+    text TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    wrong_key TEXT,
+    wrong_title TEXT,
+    right_title TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 export async function migrate(db: Db): Promise<void> {

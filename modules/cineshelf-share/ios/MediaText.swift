@@ -29,37 +29,52 @@ enum MediaText {
     return try lines(in: image)
   }
 
-  /// Amostra o vídeo em intervalos regulares, pula quadros quase iguais ao último lido
-  /// e lê no máximo `limit` quadros.
+  /// Separa os quadros na lista devolvida por `readVideo`. O app usa isso para saber quando cada texto apareceu.
+  private static let frameBreak = "\u{000C}"
+
+  /// Procura os quadros diferentes do vídeo inteiro e lê até `limit` deles, espalhados do começo ao fim:
+  /// o nome costuma aparecer nos últimos segundos, e listas longas mudam até o final.
   static func readVideo(at url: URL, limit: Int) async throws -> [String] {
     let asset = AVURLAsset(url: url)
     let seconds = CMTimeGetSeconds(try await asset.load(.duration))
     guard seconds.isFinite, seconds > 0 else { return [] }
 
+    // Primeira passada: só miniaturas, para guardar os instantes sem ocupar memória com imagens.
+    let preview = generator(for: asset, size: 64)
+    let samples = max(1, min(limit * 3, Int(seconds / 0.7)))
+    var last: [UInt8]?
+    var times: [CMTime] = []
+    for index in 0..<samples {
+      let time = CMTime(seconds: seconds * (Double(index) + 0.5) / Double(samples), preferredTimescale: 600)
+      guard let frame = try? await preview.image(at: time).image else { continue }
+      let current = signature(of: frame)
+      if let last, difference(last, current) < 3 { continue }
+      last = current
+      times.append(time)
+    }
+    if times.count > limit {
+      let all = times
+      times = (0..<limit).map { all[Int((Double($0) + 0.5) * Double(all.count) / Double(limit))] }
+    }
+
+    let full = generator(for: asset, size: 1280)
+    var found: [String] = []
+    for (index, time) in times.enumerated() {
+      guard let frame = try? await full.image(at: time).image else { continue }
+      if index > 0 { found.append(frameBreak) }
+      found += try lines(in: frame)
+    }
+    return found
+  }
+
+  private static func generator(for asset: AVAsset, size: CGFloat) -> AVAssetImageGenerator {
     let generator = AVAssetImageGenerator(asset: asset)
     generator.appliesPreferredTrackTransform = true
-    generator.maximumSize = CGSize(width: 1280, height: 1280)
+    generator.maximumSize = CGSize(width: size, height: size)
     let tolerance = CMTime(seconds: 0.3, preferredTimescale: 600)
     generator.requestedTimeToleranceBefore = tolerance
     generator.requestedTimeToleranceAfter = tolerance
-
-    let samples = max(1, min(limit * 3, Int(seconds / 0.7)))
-    var last: [UInt8]?
-    var found: [String] = []
-    var seen = Set<String>()
-    var read = 0
-    for index in 0..<samples where read < limit {
-      let time = CMTime(seconds: seconds * (Double(index) + 0.5) / Double(samples), preferredTimescale: 600)
-      guard let frame = try? await generator.image(at: time).image else { continue }
-      let current = signature(of: frame)
-      if let last, difference(last, current) < 7 { continue }
-      last = current
-      read += 1
-      for line in try lines(in: frame) where seen.insert(line.lowercased()).inserted {
-        found.append(line)
-      }
-    }
-    return found
+    return generator
   }
 
   private static func lines(in image: CGImage) throws -> [String] {

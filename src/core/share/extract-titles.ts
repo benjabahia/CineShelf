@@ -30,11 +30,16 @@ const LABEL =
 const AFTER_LABEL = /(?<=\p{L}{3}|\d{4}\)?)[.!?]\s+|,\s+(?=(?:com|d[oae]|dirigid|estrelad|que|uma?|with|by|from|starring)\b)|\s+com\s+(?=\p{Lu})/u;
 const EMOJI_LINE = /^\s*(?:🎬|🎥|📽️?|🍿|🎞️?|📺)\s*(.+)$/gmu;
 const QUOTED = /[“"«‘]([^“”"«»‘’\n]{2,70})[”"»’]/g;
+/** "o trailer de 'Zoma'": aspas simples retas, sem confundir com apóstrofo. */
+const SINGLE_QUOTED = /(?<![\p{L}\p{N}])'([\p{Lu}\p{N}][^'\n]{1,69})'(?![\p{L}\p{N}])/gu;
 const WITH_YEAR = /([\p{Lu}\p{N}][^\n()[\]:;!?"“”•|]{0,70}?)\s*[([]\s*((?:19|20)\d{2})\s*[)\]]/gu;
 const NUMBERED = /^\s*(?:\d{1,2}\s*[.)\-–ºª]|\d️⃣|[•\-–▪️✅👉]+)\s*(.+)$/gmu;
 /** "da série #harrypotter" */
 const KIND_TAG = /(filme|s[eé]rie|movie|series)\s+#([\p{L}\p{N}_]+)/giu;
 const HASHTAG = /#([\p{L}\p{N}_]+)/gu;
+/** "episódios de #BladeRunner2099", "#EuSouORocky chega amanhã": a legenda usa a hashtag como nome da obra. */
+const TAG_BEFORE = /(?:epis[oó]dios?|temporada|elenco|estreia|trailer|bastidores|ach(?:ando|ei|ou)) d[eoa]s?\s*$|\bassist(?:a|am|ir|i)(?:\s+(?:a|o|ao|à))?\s*$/iu;
+const TAG_AFTER = /^\s*,?\s*(?:chega|chegou|estreia|estreou|(?:j[aá] )?est[aá](?:o)? (?:dispon[ií]ve|em cartaz|n[ao]s? )|dispon[ií]ve|j[aá] dispon[ií]ve|acaba de|acabou de|[eé] (?:o|a) (?:mais )?nov[oa] (?:lan[cç]amento|filme|s[eé]rie|produ[cç][aã]o))/iu;
 
 function mediaHint(s: string): MediaType | null {
   if (/s[eé]rie|tv show/i.test(s)) return 'tv';
@@ -49,13 +54,16 @@ function clean(raw: string): { text: string; year: number | null } {
   const y = /[([]?\b((?:19|20)\d{2})\b[)\]]?\s*$/.exec(s.trim());
   let year: number | null = null;
   // "1917" ou "2012" sozinhos são títulos, não anos.
-  if (y && s.trim().length > y[0].length) {
+  // "Blade Runner 2099": ano que ainda não chegou faz parte do nome.
+  if (y && s.trim().length > y[0].length && Number(y[1]) <= new Date().getFullYear() + 5) {
     year = Number(y[1]);
     s = s.trim().slice(0, -y[0].length);
   }
   const text = s
     .replace(/\s+/g, ' ')
     .replace(/^[\s"“”'‘’«»*_\-–—:.,|]+|[\s"“”'‘’«»*_\-–—:.,|]+$/g, '')
+    // "The Handmaid's Tale (Disney+, Netflix)"
+    .replace(/\s*\((?:netflix|hbo|max|prime|amazon|disney|globoplay|apple ?tv|paramount|mubi|telecine|star\+|crunchyroll|cinemas?)\b[^)]*\)?\s*$/iu, '')
     // Descarta complementos comuns: "Título - Netflix", "Título | Suspense".
     .replace(/\s+[-–—|]\s+.*$/, '')
     .trim();
@@ -102,6 +110,7 @@ export function extractTitles(text: string, limit = 6): Candidate[] {
     add(last, 0.9, null, Number(m[2]));
   }
   for (const m of text.matchAll(QUOTED)) add(m[1]!, 0.85);
+  for (const m of text.matchAll(SINGLE_QUOTED)) add(m[1]!, 0.85);
   for (const m of text.matchAll(EMOJI_LINE)) {
     // "🎬 Em Nome do Outro, do mesmo diretor de Um Contratempo"
     const name = m[1]!.split(AFTER_LABEL)[0]!.split(/,\s+(?=\p{Ll})/u)[0]!.replace(/\s*\([^)\d]*\)\s*$/, '');
@@ -109,7 +118,10 @@ export function extractTitles(text: string, limit = 6): Candidate[] {
   }
   for (const m of text.matchAll(KIND_TAG)) add(splitHashtag(m[2]!), 0.7, mediaHint(m[1]!));
   for (const m of text.matchAll(NUMBERED)) if (!STOP_LINE.test(m[1]!)) add(m[1]!, 0.65);
-  for (const m of text.matchAll(HASHTAG)) add(splitHashtag(m[1]!), 0.45);
+  for (const m of text.matchAll(HASHTAG)) {
+    const named = TAG_BEFORE.test(text.slice(Math.max(0, m.index - 40), m.index)) || TAG_AFTER.test(text.slice(m.index + m[0].length, m.index + m[0].length + 40));
+    add(splitHashtag(m[1]!), named ? 0.88 : 0.45);
+  }
 
   const firstLine = text.split('\n').map((l) => l.trim()).find(Boolean);
   if (firstLine && firstLine.split(/\s+/).length <= 7 && !STOP_LINE.test(firstLine)) add(firstLine, 0.6);

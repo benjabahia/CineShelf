@@ -35,6 +35,8 @@ export interface Match {
   via: 'title' | 'context' | 'learned';
   /** Elenco, direção ou personagem citados conferem com a ficha. */
   confirmed?: boolean;
+  /** O Reel apresenta esta obra: "ele se chama…", "assista…". */
+  named?: boolean;
 }
 
 const ABBREVIATED = /(\p{L}{2,})\.(?=\s|$)/gu;
@@ -61,10 +63,37 @@ function sameButLinking(a: string, b: string): boolean {
   return x.length >= 2 && normalize(a) !== normalize(b) && x.join(' ') === contentWords(b).join(' ');
 }
 
+const NUMBERS: Record<string, string> = { dois: '2', duas: '2', two: '2', ii: '2', tres: '3', three: '3', iii: '3', quatro: '4', four: '4', iv: '4', cinco: '5', five: '5', v: '5', seis: '6', six: '6', vi: '6', sete: '7', seven: '7', vii: '7', oito: '8', eight: '8', viii: '8', nove: '9', nine: '9', ix: '9', dez: '10', ten: '10' };
+/** "Parte 3", "Parte Três" e "Part III" são o mesmo número. */
+const canon = (s: string) => normalize(s).split(' ').map((w) => NUMBERS[w] ?? w);
+const numbersOf = (words: string[]) => words.filter((w) => /^\d+$/.test(w)).join(' ');
+
+function likeness(asked: string, title: string): number {
+  if (shortens(asked, title) || sameButLinking(asked, title)) return 0.97;
+  const a = canon(asked);
+  const b = canon(title);
+  const score = similarity(a.join(' '), b.join(' '));
+  // "Mortal Kombat" e "Mortal Kombat 2" diferem numa letra, mas são filmes diferentes.
+  return numbersOf(a) === numbersOf(b) ? score : score * 0.85;
+}
+
+/** "Vingadores: Doomsday": metade do nome em português, metade no original. */
+export function blends(asked: string, title: TitleSummary): boolean {
+  const words = contentWords(asked);
+  const pt = new Set(contentWords(title.title));
+  const other = new Set(contentWords(title.originalTitle));
+  return words.length >= 2 && words.every((w) => w.length >= 4 && (pt.has(w) || other.has(w))) && words.some((w) => !pt.has(w)) && words.some((w) => !other.has(w));
+}
+
 export function scoreTitle(clue: TitleClue, result: TitleSummary, hint: MediaType | null, otherTitles: string[] = []): number {
-  const name = Math.max(...[result.title, result.originalTitle, ...otherTitles].map((t) => (shortens(clue.text, t) || sameButLinking(clue.text, t) ? 0.97 : similarity(clue.text, t))));
+  const name = Math.max(blends(clue.text, result) ? 0.95 : 0, ...[result.title, result.originalTitle, ...otherTitles].map((t) => likeness(clue.text, t)));
   // Nomes diferentes demais não são o mesmo título, por mais explícita que seja a menção.
   let score = name < 0.6 ? name * 0.5 : name * (0.55 + 0.45 * clue.strength);
+  if (clue.original) {
+    // "OBSESSÃO (Obsession)": o nome original separa obras com o mesmo título e vale até se a tradução mudou.
+    const same = Math.max(...[result.originalTitle, result.title, ...otherTitles].map((t) => similarity(clue.original!, t)));
+    score = same >= 0.8 ? Math.max(score + 0.06, 0.93 * same) : score - 0.08;
+  }
   if (clue.year !== null && result.year !== null) {
     const gap = Math.abs(clue.year - result.year);
     score += gap === 0 ? 0.12 : gap === 1 ? 0.03 : -0.25;

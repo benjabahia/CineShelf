@@ -16,7 +16,7 @@ class CineShelfInboxModule : Module() {
     Function("drain") { Inbox.drain(context) }
 
     AsyncFunction("readText") { uri: Uri, isVideo: Boolean ->
-      if (isVideo) MediaText.readVideo(context, uri, 12) else MediaText.readImage(context, uri)
+      if (isVideo) MediaText.readVideo(context, uri, 40) else MediaText.readImage(context, uri)
     }
 
     AsyncFunction("extractAudio") { uri: Uri, maxSeconds: Double ->

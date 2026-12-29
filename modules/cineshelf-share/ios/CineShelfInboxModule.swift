@@ -26,7 +26,7 @@ public class CineShelfInboxModule: Module {
     }
 
     AsyncFunction("readText") { (url: URL, isVideo: Bool) async throws -> [String] in
-      isVideo ? try await MediaText.readVideo(at: url, limit: 12) : try MediaText.readImage(at: url)
+      isVideo ? try await MediaText.readVideo(at: url, limit: 40) : try MediaText.readImage(at: url)
     }
 
     AsyncFunction("extractAudio") { (url: URL, maxSeconds: Double) async throws -> String? in

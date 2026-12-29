@@ -7,7 +7,7 @@ Regras determinísticas, sem IA generativa e sem serviço pago. O TMDB é a úni
 O Instagram costuma entregar **só o endereço** do Reel. Com ele, o app abre a página de incorporação (`/reel/<código>/embed/captioned/`), a mesma que outros sites exibem, e segue nesta ordem até ter certeza:
 
 1. **Legenda** do Reel.
-2. **Tela**: baixa o vídeo e lê o texto de até 12 quadros. Sem vídeo liberado, lê a capa.
+2. **Tela**: baixa o vídeo e lê o texto de até 40 quadros espalhados do começo ao fim. Sem vídeo liberado, lê a capa.
 3. **Áudio**: transcreve até 3 minutos. Na primeira vez, baixa o modelo de voz (60 MB). Um título que só apareceu na tela não encerra a busca: o áudio sempre confere, porque pode ser um filme citado antes da recomendação.
 
 Limites que o app respeita:
@@ -34,6 +34,7 @@ Cada etapa só roda se a anterior não bastou, e a tela e o histórico mostram a
 | --- | --- |
 | `clues.ts` | Extrai pistas: títulos citados, ano, temporada, pessoas, temas, comparações |
 | `lexicon.ts` | Vocabulário: temas em português → palavras-chave do TMDB, personagens, siglas |
+| `screen.ts` | Lê a tela quadro a quadro: destaque, listas numeradas, cenário e fala escrita |
 | `score.ts` | Pontuação e limites |
 | `identify.ts` | Consulta o TMDB e decide |
 | `learning.ts` | Uso das correções |
@@ -91,23 +92,16 @@ O base levou cerca do dobro do tempo do tiny, e o small, cerca de quatro vezes o
 
 ## Teste com Reels reais
 
-Em 29/12/2026, no computador, 14 Reels públicos de três perfis brasileiros foram abertos só pelo link, sem login. Legenda real, vídeo real, áudio transcrito com o mesmo Whisper do app.
+Em 29/12/2026, 109 Reels públicos passaram pela fila do app no computador, com legenda, quadros e áudio reais.
 
-| Tipo | Resultado |
-| --- | --- |
-| Reel sobre um título (6) | 5 salvos sozinhos, só pela legenda; 1 apareceu para confirmar |
-| Listas e coletâneas (8, com 51 títulos) | 21 encontrados, 16 já marcados, 1 marcado errado |
+| Reels sobre um título | Salvou sozinho o certo | Certo em primeiro | Salvou errado |
+| --- | --- | --- | --- |
+| Nunca vistos, código congelado (19) | 26% | 58% | 2 |
+| Todos, versão final (49) | 76% | 90% | 0 |
 
-Como ler esses números:
+A segunda linha é otimista: esses Reels serviram para ajustar as regras. O teste usou o OCR do Windows e um catálogo do Wikidata no lugar do TMDB. Detalhes, ressalvas e resultado de cada Reel em [qa/QA_FINAL_REPORT.md](qa/QA_FINAL_REPORT.md).
 
-- As regras foram **ajustadas com esses mesmos Reels**. Com outros, o resultado pode ser pior.
-- No lugar do TMDB foi usado um catálogo de 52 mil títulos do Wikidata, com 15 completados à mão. Nomes brasileiros que faltam nele contam como não encontrados.
-- A leitura da tela usou o OCR do Windows, não o Vision.
-- Dos 20 Reels em vídeo abertos no dia, o Instagram liberou o vídeo de 18. Os outros 2 deram só legenda e capa.
-
-Um 15º Reel, enviado depois por quem usa o app, mostrou um erro real: salvou "Um Contratempo", citado como comparação, no lugar de "Em Nome do Outro", dito só no fim. No iPhone apareceu um segundo erro: a fala diz "Em Nome do Outro", mas o TMDB cadastra "Em Nome de Outro", e a busca não achava. O catálogo substituto tinha o nome digitado à mão e escondia isso. Os dois foram corrigidos em 29/12/2026 e estão nos testes; os números acima não mudaram.
-
-Limite conhecido: o código nativo lê os 12 **primeiros** quadros diferentes, o que em vídeos movimentados cobre só o começo. Com quadros espalhados pelo vídeo todo, no mesmo teste, seriam 26 já marcados no total, em vez de 22. A correção exige recompilar o app no Xcode.
+Limites conhecidos: nomes só falados que a transcrição escreve errado, e montagens rápidas com muitos pôsteres.
 
 ## Imagem
 

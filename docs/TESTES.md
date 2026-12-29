@@ -9,8 +9,9 @@ Situação em 29/12/2026. Só está em "Verificado" o que foi executado de fato.
 | Estante: salvar, persistir, impedir duplicatas, histórico de links, backup, filtros e ordenação | `npm test`, com SQLite real |
 | Identificação: 59 textos de legenda, print e fala, com título explícito, contexto, listas, comparações e ruído | `npm test` e `npm run calibrate`, com TMDB simulado |
 | Leitura do Reel pelo link: legenda, vídeo, capa, Reel fechado, limite de acessos, vídeo apagado no fim | `npm test`, com páginas simuladas |
-| Abrir Reels públicos reais sem login, transcrever e identificar | No computador, com 14 Reels. Resultados e ressalvas em [IDENTIFICACAO.md](IDENTIFICACAO.md) |
+| Abrir Reels públicos reais sem login, transcrever e identificar | No computador, com 109 Reels. Resultados e ressalvas em [qa/QA_FINAL_REPORT.md](qa/QA_FINAL_REPORT.md) |
 | Reel compartilhado só pelo link **dentro do iPhone**, com o TMDB real: título certo salvo sozinho | Um Reel, conferido por quem usa o app em 29/12/2026 |
+| Os 35 tipos de erro vistos em Reels reais, um teste para cada | `npm test` |
 | Fila: retomada, sem internet, sem chave, limite de tentativas, sem duplicar, notas preservadas, decisão da pessoa prevalece | `npm test`, com SQLite real e leitura de mídia simulada |
 | Aprendizado com correções, e migração do banco e do backup da versão anterior | `npm test` |
 | Transcrição com o mesmo modelo do app: português, inglês, ruído, música, fala rápida, sem fala, silêncio e arquivo inválido | `npm run bench:speech` no computador, com vozes sintéticas. Resultados em [IDENTIFICACAO.md](IDENTIFICACAO.md) |
@@ -33,6 +34,7 @@ Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 | O quê | Como verificar |
 | --- | --- |
 | Leitura do Reel pelo link no iPhone com **outros Reels** | Roteiro do iPhone, passo 2 |
+| Leitura de 40 quadros do vídeo inteiro, dentro do iPhone e do Android | Compartilhar um "top 10" e conferir se a lista vem completa |
 | Compilação do app e da extensão no Xcode | Actions → **iPhone (.ipa)** → Run workflow |
 | Leitura de imagem (Vision e ML Kit) e extração de áudio de um vídeo | Roteiro do iPhone, passos 9 a 11. Só existem no aparelho |
 | Whisper dentro do app: download, velocidade e bateria | Roteiro do iPhone, passo 11 |

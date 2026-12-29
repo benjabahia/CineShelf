@@ -19,30 +19,35 @@ internal object MediaText {
       linesOf(Tasks.await(client.process(InputImage.fromFilePath(context, uri))))
     }
 
-  /** Amostra em intervalos regulares e pula quadros quase iguais ao último lido. */
+  /** Separa os quadros na lista devolvida por `readVideo`, como no iPhone. */
+  private const val FRAME_BREAK = "\u000C"
+
+  /**
+   * Lê até `limit` quadros espalhados do começo ao fim, pulando os quase iguais ao anterior: o nome costuma
+   * aparecer nos últimos segundos. Uma passada só, porque aqui cada busca de quadro é lenta.
+   */
   fun readVideo(context: Context, uri: Uri, limit: Int): List<String> {
     val retriever = MediaMetadataRetriever()
     try {
       retriever.setDataSource(context, uri)
       val millis = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0
       if (millis <= 0) return emptyList()
-      val samples = max(1, min(limit * 3, (millis / 700).toInt()))
-      val found = LinkedHashMap<String, String>()
+      val samples = max(1, min(limit, (millis / 700).toInt()))
+      val found = mutableListOf<String>()
       var last: IntArray? = null
-      var read = 0
       TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).use { client ->
         for (index in 0 until samples) {
-          if (read >= limit) break
           val time = (millis * 1000 * (index + 0.5) / samples).toLong()
-          val frame = retriever.getScaledFrameAtTime(time, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 1280, 1280) ?: continue
+          val frame = retriever.getScaledFrameAtTime(time, MediaMetadataRetriever.OPTION_CLOSEST, 1280, 1280) ?: continue
           val current = signature(frame)
-          if (last != null && difference(last, current) < 7) continue
+          val same = last?.let { difference(it, current) < 3 } ?: false
+          if (same) continue
+          if (last != null) found.add(FRAME_BREAK)
           last = current
-          read++
-          for (line in linesOf(Tasks.await(client.process(InputImage.fromBitmap(frame, 0))))) found.putIfAbsent(line.lowercase(), line)
+          found.addAll(linesOf(Tasks.await(client.process(InputImage.fromBitmap(frame, 0)))))
         }
       }
-      return found.values.toList()
+      return found
     } finally {
       retriever.release()
     }

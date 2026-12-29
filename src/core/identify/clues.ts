@@ -2,6 +2,7 @@ import { extractTitles, type Candidate } from '../share/extract-titles';
 import { normalize, similarity } from '../text';
 import type { MediaType } from '../types';
 import { COMMON, CONCEPTS, FILLER, KNOWN, type Concept } from './lexicon';
+import { readScreen } from './screen';
 
 export type SourceKind = 'text' | 'ocr' | 'speech';
 export interface Source {
@@ -17,6 +18,10 @@ export interface TitleClue extends Candidate {
   position?: number;
   /** Personagem ou sigla que levou ao título. */
   via?: string;
+  /** Nome original mostrado ao lado do título. */
+  original?: string;
+  /** O Reel apresenta esta obra pelo nome: "ele se chama…", "assista…". */
+  named?: boolean;
 }
 
 export interface Clues {
@@ -29,6 +34,10 @@ export interface Clues {
   mediaType: MediaType | null;
   /** O Reel se apresenta como uma lista ("5 filmes…", "top 10"). O número é o total anunciado, se houver. */
   announced: { total: number | null } | null;
+  /** "Esse filme", "essa série", várias vezes: o Reel fala de uma obra só. */
+  single: boolean;
+  /** Um vídeo falado que não menciona filme, série nem cinema. */
+  offTopic: boolean;
   /** Ano do assunto: "melhores de 2026". */
   year: number | null;
   season: number | null;
@@ -38,7 +47,10 @@ export interface Clues {
 }
 
 const COMPARISON =
-  /(?:lembra(?:ndo)?|parecid[oa]s?|estilo|pegada|vibe|mistura|quanto|(?:quem|se (?:voc[eê]s?|vc|tu))(?: j[aá]| tamb[eé]m)? (?:viu|assistiu|ador\w+|am(?:a|ou))|tipo|similar(?:es)?|semelhantes?|igual|inspirad[oa]|melhor(?: do)? que|pior(?: do)? que|n[ií]vel|gost(?:a|ou|am)|curt(?:e|iu|em)|continua[cç][aã]o|seq[uü][eê]ncia|antes|acontecimentos|f[ãa]s?|mesm[oa]s? (?:diretor(?:a|es)?|criador(?:a|es)?|autor(?:a|es)?|roteirista|produtor(?:a|es)?)|d[oa]s? (?:diretor(?:a|es)?|criador(?:a|es)?)|like|similar|better than|reminds|fans?|creators?|director)(?:\s+(?:me|muito|filmes?|s[eé]ries?|netflix|de|d[oa]s?|a|ao|à|com|n[oa]|em|que|o|os|as|to|of|the|than|if|you|liked?|loved?))*\s*["“‘']?$/iu;
+  /(?:lembra(?:ndo)?|parecid[oa]s?|estilo|pegada|vibe|mistura|quanto|(?:quem|se (?:voc[eê]s?|vc|tu))(?: j[aá]| tamb[eé]m)? (?:viu|assistiu|ador\w+|am(?:a|ou))|tipo|similar(?:es)?|semelhantes?|igual|inspirad[oa]|melhor(?: do)? que|pior(?: do)? que|n[ií]vel|gost(?:a|ou|am)|curt(?:e|iu|em)|continua[cç][aã]o|seq[uü][eê]ncia|antes|acontecimentos|f[ãa]s?|mesm[oa]s? (?:diretor(?:a|es)?|criador(?:a|es)?|autor(?:a|es)?|roteirista|produtor(?:a|es)?)|(?:d?[oa]s?|uma?) (?:diretor(?:a|es)?|criador(?:a|es)?|roteirista)|pr[eé]-?mi[eéè]\p{L}*|like|similar|better than|reminds|fans?|creators?|director)(?:\s+(?:me|muito|filmes?|s[eé]ries?|netflix|de|d[oa]s?|a|ao|à|com|n[oa]|em|que|o|os|as|to|of|the|than|if|you|liked?|loved?))*[\s\-–]*["“‘']?$/iu;
+
+/** "Poucas produções foram tão certeiras quanto X": elogia X, não o usa de comparação. */
+const PRAISE = /\b(?:pouc[oa]s?|nenhum\w*|nunca|nada|rar[oa]s?)\b.*\bquanto\s*["“‘']?$/iu;
 
 const TITLE_CUE =
   /(?:filmes?|s[eé]ries?|movie|film|show|series|chama(?:d[oa]|-se)?|nome (?:é|dele é|dela é)|t[ií]tulo é|favorit[oa] é|assist\w*|ver|vejam?|viu|vi|recomendo|indico|watch(?:ed|ing)?|called|epis[oó]dio de|temporada de|(?:primeira|segunda|terceira|quarta|quinta|nova|[uú]ltima)\s+de|final de|cena de|trailer de|explica(?:ndo|do|ção de)|an[aá]lise de|resumo de|impress[oõ]es d[aeo])(?:\s+(?:o|a|os|as|é|ao|à|um|uma|the|filme|s[eé]rie|movie|chamad[oa]|se chama|hoje|já|também|agora|favorit[oa]))*\s*["“‘']?$/iu;
@@ -117,7 +129,7 @@ function isFragment(line: string): boolean {
 
 const COUNT: Record<string, number> = { dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10 };
 const ANNOUNCED = new RegExp(
-  `\\b(?:top ?(\\d{1,2})|(\\d{1,2}|${Object.keys(COUNT).join('|')}) (?:\\w+ ){0,2}(?:filmes|filma\\w+|series|movies|shows|dicas|indicac\\w+|documentarios|doramas|animes|terrores|suspenses))\\b`,
+  `\\b(?:top ?(\\d{1,2})(?! (?:atores|atrizes|lugares|cidades|restaurantes|receitas|looks))|(\\d{1,2}|${Object.keys(COUNT).join('|')}) (?:\\w+ ){0,2}(?:filmes|filma\\w+|series|movies|shows|dicas|indicac\\w+|documentarios|doramas|animes|terrores|suspenses|desenhos|novelas|minisseries|cenas))\\b`,
   'g',
 );
 /** "Não está no meu top 10", "se quiserem ver esse top 10": fala de outra lista, não deste Reel. */
@@ -134,13 +146,18 @@ function announcedList(text: string): Clues['announced'] {
 }
 
 /** O nome vem logo depois, seja qual for: "ele se chama em nome do outro". */
-const NAMED_CUE = String.raw`(?:filme|s[eé]rie|document[aá]rio|anime|dorama|ele|ela|que) (?:que )?se chama|(?:filme|s[eé]rie) chamad[oa]|nome d(?:o filme|a s[eé]rie|ele|ela) [eé]`;
+const NAMED_CUE = String.raw`(?:filme|s[eé]rie|document[aá]rio|anime|dorama|eles?|elas?|que) (?:que )?se chama(?: e)?|(?:^|[\s,.])(?:fil)?\p{L}* ?esse chama(?: e)?|(?:filme|s[eé]rie) chamad[oa]|nome d(?:o filme|a s[eé]rie|ele|ela) [eé]`;
 const ENDS_NAMED = new RegExp(`(?:^|\\s)(?:${NAMED_CUE})[\\s:,"“]*$`, 'iu');
 const ABOUT_CUE = String.raw`(?:t[oôó]|estou|tava) falando (?:aqui )?d[eoa]s?(?: (?:filme|s[eé]rie)(?: que se chama)?)?`;
 const LIST_CUE = String.raw`(?:lugar|posi[cç][aã]o|indica[cç][aã]o|edica[cç][aã]o|dica|op[cç][aã]o)?\s*(?:(?:eu )?(?:vou|vai|vamos)(?: ter)?(?: que)? (?:colocar|entrar|ficar|para|pra)|(?:lugar|posi[cç][aã]o|indica[cç][aã]o|edica[cç][aã]o|dica)(?: vai)?(?: para| pra| [eé]| entra)?|(?:primeir|segund|terceir|quart|quint|sext|s[eé]tim|oitav|non|d[eé]cim|[uú]ltim|pr[oó]xim)[oa] (?:filme|s[eé]rie|filma[cç]o|filmasso|cena do filme|cena da s[eé]rie)(?: ["“]?ma[cs]so["”]?)?(?: [eé])?)(?: (?:com|o|a) filme)?`;
+/** "e assista a leste do éden, disponível na…": a recomendação que fecha o vídeo. */
+const RECOMMENDS = String.raw`(?:^|[\s,.])assist(?:a|am|i|e),? (?:(?:agora|logo|ent[aã]o) )?(?:(?:ao|[aoà]|ou|um|em) )?(?:(?:filme|s[eé]rie) )?(?:chamad[oa] )?`;
+/** "a experiência que é assistir a apocalypto disponível no…", "depois de assistir a tudo pode ser visto, um dos melhores…" */
+const WATCHED = /(?:^|\s)assist(?:ir|iu)(?: (?:ao|[aà]))?\s+([^.,;!?\n]{3,80}?),?\s+(?:j[aá] )?(?:dispon[ií]vel|um dos (?:grandes|melhores)|uma das (?:grandes|melhores)|(?:l[aá] )?n[oa] (?:netflix|hbo|prime|disney|globoplay|apple|max|cinema))/giu;
+const AVAILABLE = /^(.{2,50}?)\s+(?:dispon[ií]vel\s+)?n[ao]\s+(?:netflix|hbo(?: max)?|max|prime(?: ?v[ií]deo)?|primeiro|amazon|disney\S*|globoplay|apple(?: tv)?\S*|paramount\S*|mubi|telecine)$/iu;
 /** Onde o nome falado termina: plataforma, explicação ou próximo verbo. */
 const SPOKEN_END =
-  /\s+(?:que|quando|onde|porque|e (?:é|t[aá]|est[aá]|tem|conta|me)|com o qual|(?:d|n)?[oa]s? (?:apple|hbo|netflix|prime|amazon|disney|paramount|universal|globoplay|max|youtube|luke|look|cat[aá]logo|streaming)|lad[oa]? d[oa]|est[aá]|t[aá]|acab\w+|[eé] (?:um|uma|o|a|como)|um (?:filme|terror|suspense)|uma (?:s[eé]rie|com[eé]dia)|s[eé]rie (?:de|da|do|que)|filme (?:de|da|do|que)|represent\w+|tamb[eé]m|como (?:todos|voc[eê]s|eu|se)|n[aã]o [eé])(?=\s|$).*$/iu;
+  /\s+(?:que|em que|com (?:novo|nova)|dispon[ií]vel|j[aá] dispon[ií]vel|sem (?:saber|medo|pesquisar)|antes|quando|onde|porque|e (?:é|t[aá]|est[aá]|tem|conta|me)|com o qual|(?:d|n)?[oa]s? (?:apple|hbo|netflix|prime|amazon|disney|paramount|universal|globoplay|max|youtube|luke|look|cat[aá]logo|streaming)|lad[oa]? d[oa]|est[aá]|t[aá]|acab\w+|[eé] (?:um|uma|o|a|como)|um (?:filme|terror|suspense)|uma (?:s[eé]rie|com[eé]dia)|s[eé]rie (?:de|da|do|que)|filme (?:de|da|do|que)|represent\w+|tamb[eé]m|como (?:todos|voc[eê]s|eu|se)|n[aã]o [eé])(?=\s|$).*$/iu;
 /** "eu infelizmente vou ter que colocar…", "eu adorei a segunda temporada de…" */
 const SPOKEN_LEAD =
   /^(?:.*\b(?:colocar|entrar|chamad[oa]|se chama)\s+(?:(?:a|o)\s+(?=\p{Lu}))?|(?:eu )?(?:vou|vai)\s+(?:para|pra)\s+|.*\b(?:primeira|segunda|terceira|quarta|quinta|nova|[uú]ltima)\s+(?:temporada\s+)?de\s+)/iu;
@@ -148,6 +165,9 @@ const NEVER_A_NAME = /^(?:assim|(?:um|uma|outr[oa]|o|a) (?:\p{L}+ )?(?:filme|fil
 const NOT_A_NAME =
   /^(?:n[oa]s?|em|ao|assim|l[aá]|ficar|que|quem|eu|ele|ela|eles|gente|j[aá]|esse|essa|este|esta|isso|voc[eê]|quando|se|mas|e|dispensa|em rela[cç][aã]o|(?:um|uma|outr[oa]|o|a) (?:\p{L}+ )?(?:filme|filma[cç]o|s[eé]rie|surpresa|cara|mulher|homem|suspense|terror|com[eé]dia|dica|indica[cç][aã]o|edica[cç][aã]o|v[ií]deo|lista|pessoa|coisa))\b/iu;
 const SPOKEN_ARRIVED = /^(.{2,60}?)\s+(?:(?:[eé] (?:um|uma) (?:filme|s[eé]rie|anima[cç][aã]o|document[aá]rio|dorama|anime))|acab(?:ou|aram) de (?:chegar|entrar|retornar|voltar|ficar|estrear|sair))\b/iu;
+
+/** "X na Netflix. Y na Apple TV": o que vem antes de cada plataforma. */
+const byPlatform = (text: string) => text.split(/[.;,!?\n]+\s*|\s+e\s+(?=[^.;,!?\n]{2,50}\sn[ao]\s)/u).flatMap((part) => AVAILABLE.exec(part.trim())?.[1] ?? []);
 
 /** Nomes ditos depois de "o filme que se chama…", "em sétimo lugar vou colocar…", ou antes de "é um filme…". */
 function spokenTitles(text: string): { text: string; strength: number }[] {
@@ -162,7 +182,12 @@ function spokenTitles(text: string): { text: string; strength: number }[] {
   // "se chama, em nome do outro": a vírgula é só uma pausa.
   for (const m of text.matchAll(new RegExp(`(?:${NAMED_CUE}),?\\s+([^.,;!?\\n]{2,90})`, 'giu'))) put(m[1]!, 0.9, NEVER_A_NAME);
   for (const m of text.matchAll(new RegExp(`(?:${ABOUT_CUE}),?\\s+([^.,;!?\\n]{2,90})`, 'giu'))) put(m[1]!, 0.82);
+  for (const m of text.matchAll(new RegExp(`(?:${RECOMMENDS})([^.,;!?\\n]{2,90})`, 'giu'))) put(m[1]!, 0.86);
+  for (const m of text.matchAll(WATCHED)) put(m[1]!, 0.86);
   for (const m of text.matchAll(new RegExp(`(?:${LIST_CUE}),?\\s+([^.,;!?\\n]{2,90})`, 'giu'))) put(m[1]!, 0.72);
+  // "Marcas da Vida na Netflix. Eternidade na Apple TV e 18 Presentes na Netflix": uma lista sem número.
+  const where = byPlatform(text);
+  if (where.length >= 3) for (const name of where) put(name.replace(/^(?:e|veja|vejam|assista|tamb[eé]m|tem)\s+(?:tamb[eé]m\s+)?/iu, ''), 0.86);
   for (const part of text.split(/[.,;!?\n]+\s*/u)) {
     const m = SPOKEN_ARRIVED.exec(part.trim());
     if (m) put(m[1]!.replace(/^(?:cara|e|mas|ent[aã]o|esse|este|o filme|a s[eé]rie)\s+/iu, ''), 0.7);
@@ -220,16 +245,46 @@ function mentions(text: string): Mention[] {
 /** Verdadeiro se todas as vezes em que o título aparece são comparações. */
 function isIncidental(source: string, title: string, kind: SourceKind): boolean {
   // Na tela a frase continua na linha de baixo: "bem parecido com" + "Um Contratempo".
-  const text = kind === 'ocr' ? source.replace(/\n/g, ' ') : source;
+  // A hashtag no rodapé repete os nomes citados sem dizer de qual deles o Reel fala.
+  const text = (kind === 'ocr' ? source.replace(/\n/g, ' ') : source).replace(/#\S+/g, ' ');
   const haystack = text.toLowerCase();
   const needle = title.toLowerCase();
   let at = haystack.indexOf(needle);
   if (at < 0) return false;
   for (; at >= 0; at = haystack.indexOf(needle, at + needle.length)) {
     const before = text.slice(Math.max(0, at - 70), at).split(/[.!?\n]/).pop()!;
-    if (!COMPARISON.test(before)) return false;
+    if (!COMPARISON.test(before) || PRAISE.test(before)) return false;
   }
   return true;
+}
+
+/** "#tudopodeservisto": as palavras coladas de uma hashtag, quando a mesma sequência aparece na fala ou na tela. */
+function gluedTags(text: string): string[] {
+  const words = text.replace(/#\S+/g, ' ').match(WORD) ?? [];
+  const flat = words.map((w) => normalize(w).replace(/ /g, ''));
+  const out: string[] = [];
+  for (const [, tag] of text.matchAll(/#([\p{L}\p{N}]{8,})/gu)) {
+    const goal = normalize(tag!).replace(/ /g, '');
+    for (let i = 0; i < flat.length; i++) {
+      let glued = flat[i]!;
+      let last = i;
+      while (glued.length < goal.length && goal.startsWith(glued) && last + 1 < flat.length) glued += flat[++last]!;
+      if (glued !== goal || last === i) continue;
+      out.push(words.slice(i, last + 1).join(' '));
+      break;
+    }
+  }
+  return out;
+}
+
+/** Marca que patrocina o vídeo: "#Insider" + "@insiderstore" + "cupom". */
+function sponsors(text: string): (name: string) => boolean {
+  if (!/\bcupo(?:m|ns)\b|\bdescontos?\b/iu.test(text)) return () => false;
+  const handles = [...text.matchAll(/@([\p{L}\p{N}._]{4,})/gu)].map((m) => normalize(m[1]!).replace(/ /g, ''));
+  return (name) => {
+    const key = normalize(name).replace(/ /g, '');
+    return key.length >= 4 && handles.some((h) => h.startsWith(key));
+  };
 }
 
 const pad = (s: string) => ` ${normalize(s)} `;
@@ -256,7 +311,7 @@ export function readClues(sources: Source[]): Clues {
   const people = new Map<string, { name: string; cued: boolean }>();
   const names = new Set<string>();
 
-  const add = (c: Candidate, kind: SourceKind, text: string, via?: string) => {
+  const add = (c: Candidate & Pick<TitleClue, 'original' | 'named'>, kind: SourceKind, text: string, via?: string) => {
     const key = normalize(c.text);
     if (!key) return;
     const old = titles.get(key);
@@ -272,14 +327,19 @@ export function readClues(sources: Source[]): Clues {
       mediaType: old.mediaType ?? c.mediaType,
       sources: old.sources.includes(kind) ? old.sources : [...old.sources, kind],
       incidental: old.incidental && incidental,
+      original: old.original ?? c.original,
+      named: old.named || c.named,
     });
   };
 
   const all = sources
-    .map((s) => ({ ...s, text: s.kind === 'ocr' ? cleanScreenText(s.text) : s.text }))
+    .map((s) => {
+      const screen = s.kind === 'ocr' ? readScreen(s.text) : null;
+      return { ...s, screen, text: s.kind === 'ocr' ? cleanScreenText(screen?.text ?? s.text) : s.text };
+    })
     .filter((s) => s.text.trim());
 
-  for (const { kind, text } of all) {
+  for (const { kind, text, screen } of all) {
     // "T3 E5", "temporada 2" e afins atrapalham a busca pelo nome.
     const plain = text.replace(/\b(?:[st]\d{1,2}\s*[:.]?\s*ep?\d{1,3}|(?:\d{1,2}[ªa]\s+)?temporada(?:\s+\d{1,2})?|epis[oó]dio\s+\d{1,3})\b/giu, ' ')
       // "filmaço", como o Whisper costuma escrever.
@@ -287,10 +347,20 @@ export function readClues(sources: Source[]): Clues {
     for (const c of extractTitles(plain, 14)) {
       // Fora de legendas, a "primeira linha" não tem significado especial.
       if (kind === 'speech' && c.strength <= 0.6) continue;
+      // No vídeo, linhas numeradas e a primeira linha já foram lidas quadro a quadro.
+      if (screen && c.strength <= 0.7) continue;
       add(c, kind, text);
+    }
+    if (screen) {
+      for (const t of screen.titles) {
+        add({ text: t.text, year: null, mediaType: null, strength: t.strength, original: t.original, named: t.named }, kind, text);
+        const clue = titles.get(normalize(t.text));
+        if (clue && t.position) clue.position ??= t.position;
+      }
     }
     if (kind === 'ocr') {
       for (const item of screenItems(text)) {
+        if (screen?.total) break;
         add({ text: item.text, year: null, mediaType: null, strength: 0.9 }, kind, text);
         const clue = titles.get(normalize(item.text));
         if (clue && item.position) clue.position ??= item.position;
@@ -310,13 +380,15 @@ export function readClues(sources: Source[]): Clues {
       for (const line of lines) {
         const words = line.split(' ').length;
         if (subtitled && isFragment(line)) continue;
+        // Num vídeo, só nomes com algum destaque contam; o resto é fala e cenário.
+        if (screen) break;
         // Já lida como item numerado ou com a plataforma ao lado.
         if (screenItems(line).length) continue;
         if (words <= 7 && !COMMON.has(normalize(line)) && !/[#@]/.test(line)) add({ text: line, year: null, mediaType: null, strength: 0.6 }, kind, text);
       }
     }
     if (kind === 'speech') {
-      for (const s of spokenTitles(plain)) add({ text: s.text, year: null, mediaType: null, strength: s.strength }, kind, text);
+      for (const s of spokenTitles(plain)) add({ text: s.text, year: null, mediaType: null, strength: s.strength, named: s.strength >= 0.86 }, kind, text);
     }
     for (const m of mentions(plain)) {
       names.add(m.text);
@@ -330,6 +402,7 @@ export function readClues(sources: Source[]): Clues {
         people.set(normalize(name), { name, cued: m.person || !!old?.cued });
       }
       // "a série do Harry Potter": pode ser gente ou a própria obra.
+      if (screen && m.strength < 0.7) continue;
       if (!m.person || /(?:filme|s[eé]rie) d[oa]\s*$/iu.test(m.before)) add({ text: m.text, year: null, mediaType: null, strength: m.strength }, kind, text);
     }
     const padded = pad(text);
@@ -341,22 +414,47 @@ export function readClues(sources: Source[]): Clues {
     }
   }
 
+  const spoken = all.map((s) => s.text).join('\n');
+  for (const name of gluedTags(spoken)) add({ text: name, year: null, mediaType: null, strength: 0.6 }, 'text', spoken);
+  const sponsor = sponsors(spoken);
+  for (const [key, t] of titles) if (sponsor(t.text)) titles.delete(key);
+
+  // O áudio repete o que a tela mostra, com a grafia da transcrição: é a mesma pista, agora confirmada.
+  for (const [key, heard] of titles) {
+    if (heard.sources.includes('ocr') || !heard.sources.includes('speech') || key.length < 5) continue;
+    const written = [...titles.values()].find((t) => t !== heard && t.sources.includes('ocr') && !t.sources.includes('speech') && similarity(t.text, heard.text) >= 0.72);
+    if (!written) continue;
+    written.sources = [...written.sources, 'speech'];
+    written.strength = Math.max(written.strength, heard.strength);
+    written.named ||= heard.named;
+    // "RCAS DA VIDA" é "Marcas da Vida" cortado na tela.
+    const [a, b] = [normalize(written.text).replace(/ /g, ''), key.replace(/ /g, '')];
+    if (b.length > a.length && b.endsWith(a) && written.position === undefined) written.text = heard.text;
+    titles.delete(key);
+  }
+
   const joined = all.map((s) => s.text).join('\n');
   // Transcrições partem palavras raras: "Metan-Fetamina".
   const padded = `${pad(joined)}${pad(joined.replace(/(\p{L})-(\p{L})/gu, '$1$2'))}`;
   const season = /(?:\bT|\bS|temporada\s+)(\d{1,2})\b|\b(\d{1,2})[ªa]\s+temporada/iu.exec(joined);
   const episode = /(?:\bEP?\.?\s?|epis[oó]dio\s+)(\d{1,3})\b/iu.exec(joined);
   const seasonNumber = season ? Number(season[1] ?? season[2]) : null;
-  const saysTv = /\bs[eé]ries?\b|temporada|epis[oó]dio|tv show|\bseason\b/iu.test(joined);
-  const saysMovie = /\bfilmes?\b|\bmovies?\b|longa-metragem/iu.test(joined);
+  // "Dicas de filmes e séries no meu perfil" não diz de que tipo é a obra.
+  const about = joined.replace(/(?:dicas?|indica[cç](?:[aã]o|[oõ]es)|recomenda[cç](?:[aã]o|[oõ]es)|v[aá]rios|muitos)?\s*(?:de\s+)?\b(?:filmes?\s*(?:,|e|ou|&)\s*(?:de\s+)?s[eé]ries?|s[eé]ries?\s*(?:,|e|ou|&)\s*(?:de\s+)?filmes?)\b/giu, ' ');
+  const saysTv = /\bs[eé]ries?\b|temporada|epis[oó]dio|tv show|\bseason\b/iu.test(about);
+  const saysMovie = /\bfilmes?\b|\bmovies?\b|longa-metragem/iu.test(about);
 
+  const listed = all.map((s) => s.screen?.total).find(Boolean);
   return {
     titles: [...titles.values()].sort((a, b) => b.strength - a.strength || b.sources.length - a.sources.length),
     people: [...people.values()].sort((a, b) => Number(b.cued) - Number(a.cued)).slice(0, 6),
     names: [...names],
     concepts: CONCEPTS.filter((x) => x.words.some((w) => hasWord(padded, w))),
     mediaType: saysTv === saysMovie ? null : saysTv ? 'tv' : 'movie',
-    announced: announcedList(joined),
+    // "Estou montando um top 10, e esse filme…" é conversa; se a legenda anuncia a lista, é lista.
+    single: !listed && !announcedList(all.filter((s) => s.kind === 'text').map((s) => s.text).join('\n')) && (joined.match(/\b(?:n|d)?(?:ess[ea]|est[ea]) (?:filme|s[eé]rie|miniss[eé]rie|document[aá]rio)\b/giu)?.length ?? 0) >= 2,
+    offTopic: about.split(/\s+/).length >= 60 && !SCREEN_WORLD.test(about),
+    announced: listed ? { total: listed } : (announcedList(joined) ?? (all.some((s) => s.kind === 'speech' && byPlatform(s.text).length >= 3) ? { total: null } : null)),
     year: Number(/\b(?:de|do ano(?: de)?|em) (20\d{2})\b/iu.exec(all.filter((s) => s.kind !== 'speech').map((s) => s.text).join('\n'))?.[1]) || null,
     season: seasonNumber,
     episode: seasonNumber !== null && episode ? Number(episode[1]) : null,

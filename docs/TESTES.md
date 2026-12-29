@@ -26,6 +26,7 @@ Situação em 29/12/2026. Só está em "Verificado" o que foi executado de fato.
 | APK de produção do Android compilado (arm64) com Whisper e ML Kit, com o alvo de compartilhamento no manifesto e assinatura válida | `gradlew assembleRelease` em Linux e inspeção do APK. **Não foi aberto em nenhum aparelho** |
 | Sintaxe dos seis arquivos Swift | `swiftc -parse` em Linux. Tipos e uso de UIKit, Vision e AVFoundation **não** foram compilados |
 | Projeto do iPhone sem direito a push e com App Group nos dois alvos | `npx expo prebuild` e inspeção dos arquivos |
+| App e extensão compilados no Xcode, e app aberto no simulador do iPhone | Workflow **iPhone (.ipa)**, em 29/12/2026. O **Android (.apk)** também compilou |
 
 ## Não verificado
 
@@ -35,7 +36,6 @@ Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 | --- | --- |
 | Leitura do Reel pelo link no iPhone com **outros Reels** | Roteiro do iPhone, passo 2 |
 | Leitura de 40 quadros do vídeo inteiro, dentro do iPhone e do Android | Compartilhar um "top 10" e conferir se a lista vem completa |
-| Compilação do app e da extensão no Xcode | Actions → **iPhone (.ipa)** → Run workflow |
 | Leitura de imagem (Vision e ML Kit) e extração de áudio de um vídeo | Roteiro do iPhone, passos 9 a 11. Só existem no aparelho |
 | Whisper dentro do app: download, velocidade e bateria | Roteiro do iPhone, passo 11 |
 | Avisos do sistema | Roteiro do iPhone, passo 12 |
@@ -46,7 +46,6 @@ Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 | App rodando em um celular Android, inclusive receber um compartilhamento | Roteiro do Android |
 | Supabase na nuvem | [SUPABASE.md](SUPABASE.md) e o roteiro a dois |
 | Exportar e importar backup pela folha do sistema | Ajustes → Exportar, e depois Importar o arquivo |
-| Workflows **iPhone (.ipa)** e **Android (.apk)** | Actions → Run workflow. O de **Testes** já rodou e passou |
 
 ## Roteiro do iPhone
 

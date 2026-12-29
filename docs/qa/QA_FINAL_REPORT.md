@@ -69,7 +69,12 @@ Em [QA_FIXES.md](QA_FIXES.md). A principal: o app agora lê até 40 quadros do v
 
 ## F. GitHub
 
-O código e estes relatórios vão no mesmo envio à branch `main`. Vídeos, áudios e transcrições dos Reels não foram publicados. A situação do envio e do novo `.ipa` está no histórico do repositório e na aba Actions.
+O código e estes relatórios vão no mesmo envio à branch `main`. Vídeos, áudios e transcrições dos Reels não foram publicados. 
+
+- Commit principal: `6ae479e`, enviado à `main` e conferido no repositório remoto. Os testes do GitHub passaram.
+- [Compilação do iPhone](https://github.com/benjabahia/CineShelf/actions/runs/52562140455): `.ipa` gerado. O teste no simulador falhou na primeira vez porque o GitHub não conseguiu uma máquina; repetido, passou.
+- [Compilação do Android](https://github.com/benjabahia/CineShelf/actions/runs/52562146007): APK gerado. Não foi aberto em nenhum aparelho.
+- No simulador, o app abre na tela inicial, e o link de compartilhamento chama o CineShelf. O teste para no aviso "Abrir com CineShelf?" do iOS: a identificação não foi exercitada ali.
 
 ## G. Pendências
 
@@ -80,4 +85,4 @@ O código e estes relatórios vão no mesmo envio à branch `main`. Vídeos, áu
 
 ## H. Desligamento
 
-O desligamento do Windows é o último passo e só é pedido depois de o envio ser confirmado. Este relatório é salvo antes dele, então registra a intenção, e não o resultado.
+O comando `shutdown /s /t 60` é iniciado como último passo, depois de confirmado o envio deste relatório. Como o arquivo é salvo antes, ele não comprova que o computador desligou.

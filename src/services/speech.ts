@@ -21,7 +21,17 @@ const model = () => new File(folder(), MODEL.file);
 
 export const speechReady = (): boolean => speechSupported && model().exists;
 
-export async function downloadModel(onProgress: (fraction: number) => void): Promise<void> {
+let downloading: Promise<void> | null = null;
+
+/** Ajustes e a fila podem pedir ao mesmo tempo: os dois esperam o mesmo download. */
+export function downloadModel(onProgress: (fraction: number) => void): Promise<void> {
+  downloading ??= fetchModel(onProgress).finally(() => {
+    downloading = null;
+  });
+  return downloading;
+}
+
+async function fetchModel(onProgress: (fraction: number) => void): Promise<void> {
   folder().create({ intermediates: true, idempotent: true });
   const partial = new File(folder(), `${MODEL.file}.parcial`);
   if (partial.exists) await partial.delete();
@@ -34,7 +44,7 @@ export async function downloadModel(onProgress: (fraction: number) => void): Pro
     await partial.move(model());
   } catch {
     if (partial.exists) await partial.delete();
-    throw new Error('O download não terminou. Confira a internet e tente de novo.');
+    throw new Error('O modelo de voz não terminou de baixar. Confira a internet e tente de novo.');
   }
 }
 

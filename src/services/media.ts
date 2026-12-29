@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import type { MediaReader } from '@/core/identify/queue';
 import type { SharedLink, SharedMedia } from '@/core/types';
 import { nativeShare } from '../../modules/cineshelf-share';
-import { transcribe } from './speech';
+import { downloadModel, speechReady, transcribe } from './speech';
 
 /** Reels passam pouco de 3 minutos; mais que isso gastaria bateria sem ganho. */
 const MAX_AUDIO_SECONDS = 180;
@@ -27,6 +27,9 @@ export const mediaReader: MediaReader = {
     if (!nativeShare || !file.exists) return null;
     return transcribe(async () => nativeShare!.extractAudio(file.uri, MAX_AUDIO_SECONDS));
   },
+
+  speechReady,
+  prepareSpeech: () => downloadModel(() => undefined),
 
   async discard(media) {
     const file = fileOf(media);

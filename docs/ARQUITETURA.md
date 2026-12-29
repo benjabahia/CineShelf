@@ -21,7 +21,7 @@ Instagram ─► folha de compartilhamento
               │                              └─► App Group (cópia de segurança) ─► app, na próxima abertura
    Android    └─► ShareReceiverActivity.kt ────► cineshelf://share?id&text ─────► app
                                                         │
-app.receiveShare ─► grava no SQLite ─► fila de identificação ─► TMDB ─► estante
+app.receiveShare ─► grava no SQLite ─► fila ─► página do Reel ─► TMDB ─► estante
                                                         │
                                       app/share.tsx acompanha e recebe decisões
 ```

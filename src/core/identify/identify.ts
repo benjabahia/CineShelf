@@ -4,7 +4,7 @@ import type { MediaType, Named, TitleSummary } from '../types';
 import { matchPopular, readClues, type Clues, type PopularTitle, type Source, type TitleClue } from './clues';
 import type { Concept } from './lexicon';
 import { applyCorrections, type Correction } from './learning';
-import { AUTO, levelOf, MARGIN, REVIEW, scoreContext, scoreTitle, supportOf, withSupport, type Evidence, type Match } from './score';
+import { AUTO, levelOf, MARGIN, REVIEW, scoreContext, scoreTitle, searchable, supportOf, withSupport, type Evidence, type Match } from './score';
 
 export interface Person extends Named {
   popularity: number;
@@ -26,6 +26,8 @@ export interface Identification {
    * review: há candidatos, mas falta certeza. none: nada confiável.
    */
   kind: 'auto' | 'list' | 'review' | 'none';
+  /** Nada mais a procurar. Numa lista anunciada ("5 filmes"), só com todos encontrados. */
+  complete: boolean;
   matches: Match[];
   /** Texto sugerido para a busca manual. */
   suggestedQuery: string;
@@ -36,18 +38,20 @@ export interface IdentifyOptions {
   corrections?: Correction[];
 }
 
-const MAX_QUERIES = 10;
+const MAX_QUERIES = 12;
+/** Um "top 10" gera nomes vindos da tela e da fala. */
+const MAX_LIST_QUERIES = 32;
 const MAX_CHECKS = 8;
 
 export async function identify(sources: Source[], tmdb: Catalog, options: IdentifyOptions = {}): Promise<Identification> {
   const text = sources.map((s) => s.text).join('\n').trim();
-  if (!text) return { kind: 'none', matches: [], suggestedQuery: '' };
+  if (!text) return { kind: 'none', complete: false, matches: [], suggestedQuery: '' };
 
   const clues = matchPopular(readClues(sources), sources, options.popular ?? []);
   const people = await findPeople(clues, tmdb);
   // "Christopher Nolan" também é nome de documentário; se é uma pessoa, não é o título.
   const personNames = new Set(people.map((p) => normalize(p.asked)));
-  const titles = clues.titles.filter((t) => !personNames.has(normalize(t.text)) || t.strength >= 0.85).slice(0, MAX_QUERIES);
+  const titles = distinct(clues.titles.filter((t) => !personNames.has(normalize(t.text)) || t.strength >= 0.85)).slice(0, clues.announced ? MAX_LIST_QUERIES : MAX_QUERIES);
 
   let matches = await matchTitles(titles, clues, people, tmdb);
   const named = matches.some((m) => !m.incidental && m.confidence >= AUTO);
@@ -55,20 +59,86 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
     const described = await matchContext(clues, people, tmdb);
     // A mesma obra pode ter sido achada pelo nome e pela descrição: vale a evidência mais forte.
     const byKey = new Map(matches.map((m) => [m.title.key, m]));
-    for (const m of described) if ((byKey.get(m.title.key)?.confidence ?? 0) < m.confidence) byKey.set(m.title.key, m);
+    // O filme da comparação tem o mesmo clima e até o mesmo elenco: a descrição não o torna o assunto.
+    for (const m of described) if (!byKey.get(m.title.key)?.incidental && (byKey.get(m.title.key)?.confidence ?? 0) < m.confidence) byKey.set(m.title.key, m);
     matches = [...byKey.values()];
   }
+  matches = settleNamesakes(matches, clues);
+  // "Piores de 2026" com um filme de 2006: pode ser o nome de uma continuação cortado na tela.
+  const { year } = clues;
+  if (clues.announced && year) {
+    matches = matches.map((m) => (m.level === 'high' && m.title.year && m.title.year < year - 1 ? { ...m, confidence: AUTO - 0.02, level: 'medium' as const } : m));
+  }
+  if (clues.announced) matches = tidyList(matches, clues);
   matches = applyCorrections(text, matches, options.corrections ?? [])
     .filter((m) => m.confidence >= REVIEW)
     .sort((a, b) => Number(a.incidental) - Number(b.incidental) || b.confidence - a.confidence || b.title.popularity - a.title.popularity)
-    .slice(0, 12);
+    .slice(0, clues.announced ? 24 : 12);
 
-  return { kind: decide(matches), matches, suggestedQuery: titles.find((t) => !t.incidental)?.text ?? '' };
+  const kind = decide(matches, !!clues.announced);
+  const sure = new Set(matches.filter((m) => m.level === 'high' && !m.incidental).map((m) => m.title.key)).size;
+  const complete = kind === 'auto' || (kind === 'list' && sure >= (clues.announced?.total ?? 2));
+  return { kind, complete, matches, suggestedQuery: titles.find((t) => !t.incidental)?.text ?? '' };
 }
 
-export function decide(matches: Match[]): Identification['kind'] {
+/**
+ * Obras diferentes com o mesmo nome ("Superman" de 1978 e de 2025): vale o ano citado ou,
+ * com folga, a mais procurada hoje, que é a de que os Reels falam. Sem folga, continua a dúvida.
+ */
+function settleNamesakes(matches: Match[], clues: Clues): Match[] {
+  const groups = new Map<string, Match[]>();
+  for (const m of matches) if (!m.incidental && m.via === 'title') groups.set(m.clue, [...(groups.get(m.clue) ?? []), m]);
+  const lower = new Set<Match>();
+  for (const group of groups.values()) {
+    const top = Math.max(...group.map((m) => m.confidence));
+    const same = group.filter((m) => top - m.confidence < MARGIN);
+    if (same.length < 2 || same.some((m) => m.confirmed)) continue;
+    same.sort((a, b) => b.title.popularity - a.title.popularity);
+    const dated = clues.year ? same.filter((m) => m.title.year === clues.year) : [];
+    const winner = dated.length === 1 ? dated[0]! : same[0]!;
+    const clear = dated.length === 1 || winner.title.popularity >= 3 * same[1]!.title.popularity;
+    if (clear || clues.announced) for (const m of same) if (m !== winner) lower.add(m);
+  }
+  return matches.map((m) => (lower.has(m) ? { ...m, confidence: Math.min(m.confidence, 0.66), level: 'low' as const } : m));
+}
+
+/** O OCR lê o mesmo nome de várias formas; a mais confirmada, que vem primeiro, representa as outras. */
+function distinct(titles: TitleClue[]): TitleClue[] {
+  const kept: TitleClue[] = [];
+  const digits = (s: string) => s.replace(/\D+/g, ' ').trim();
+  for (const t of titles) {
+    const repeated =
+      !t.sources.includes('text') &&
+      normalize(t.text).length >= 8 &&
+      kept.some((k) => k.incidental === t.incidental && t.sources.every((s) => k.sources.includes(s)) && k.strength >= t.strength && digits(k.text) === digits(t.text) && similarity(k.text, t.text) >= 0.78);
+    if (!repeated) kept.push(t);
+  }
+  return kept;
+}
+
+/** Numa lista, nomes soltos na conversa e continuações do mesmo nome só atrapalham quem vai revisar. */
+function tidyList(matches: Match[], clues: Clues): Match[] {
+  const strength = new Map(clues.titles.map((t) => [t.text, t.strength]));
+  const clear = matches.filter((m) => m.level !== 'low' && (strength.get(m.clue) ?? 1) >= 0.6).length >= 2;
+  const perClue = new Map<string, number>();
+  return [...matches]
+    .sort((a, b) => b.confidence - a.confidence || b.title.popularity - a.title.popularity)
+    .filter((m) => {
+      if (m.via !== 'title' || m.incidental) return true;
+      const exact = [m.title.title, m.title.originalTitle].some((t) => normalize(t) === normalize(m.clue));
+      // Um nome solto só fica se for o título inteiro e tiver mais de uma palavra.
+      if (clear && (strength.get(m.clue) ?? 1) < 0.6 && !(exact && m.clue.includes(' '))) return false;
+      const n = (perClue.get(m.clue) ?? 0) + 1;
+      perClue.set(m.clue, n);
+      return n <= 3;
+    });
+}
+
+export function decide(matches: Match[], announced = false): Identification['kind'] {
   const main = matches.filter((m) => !m.incidental);
   if (!main.length) return matches.length ? 'review' : 'none';
+  // "5 filmes para…" nunca é um título só, mesmo que apenas um tenha sido lido.
+  if (announced) return 'list';
   const strong = main.filter((m) => m.level === 'high');
   if (new Set(strong.map((m) => m.clue || m.title.key)).size >= 2) return 'list';
   const [first, second] = main;
@@ -115,15 +185,22 @@ async function findPeople(clues: Clues, tmdb: Catalog): Promise<FoundPerson[]> {
 
 async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerson[], tmdb: Catalog): Promise<Match[]> {
   const best = new Map<string, Match>();
+  // O mesmo filme pode chegar por grafias diferentes. Uma comparação só perde para uma apresentação clara.
+  const compared = new Set<string>();
+  const presented = new Set<string>();
   const keep = (m: Match) => {
     const old = best.get(m.title.key);
-    if (!old || (old.incidental && !m.incidental) || (old.incidental === m.incidental && old.confidence < m.confidence)) best.set(m.title.key, m);
+    if (!old || old.confidence < m.confidence) best.set(m.title.key, m);
   };
 
   await Promise.all(
     titles.map(async (clue) => {
-      const results = (await tmdb.search(clue.text)).slice(0, 8);
-      let scored = results.map((title) => ({ title, score: scoreTitle(clue, title, clues.mediaType) }));
+      let results = (await tmdb.search(searchable(clue.text))).slice(0, 8);
+      const rate = (title: TitleSummary) => ({ title, score: scoreTitle(clue, title, clues.mediaType) });
+      const found = () => results.some((t) => rate(t).score >= 0.68);
+      if (clue.strength >= 0.7 && !found()) results = [...(await searchLinking(clue, tmdb)), ...results];
+      if (clue.strength >= 0.7 && !results.length) results = await searchMisspelled(clue, tmdb);
+      let scored = results.map(rate);
       const top = Math.max(0, ...scored.map((s) => s.score));
       // O TMDB achou por um título alternativo: confere antes de descartar.
       if (results[0] && top < 0.75 && clue.strength >= 0.6) {
@@ -132,6 +209,8 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
       }
       for (const { title, score } of scored) {
         if (score < REVIEW) continue;
+        if (clue.incidental) compared.add(title.key);
+        else if (clue.strength >= 0.7 && score >= 0.68) presented.add(title.key);
         keep({
           title,
           confidence: score,
@@ -146,7 +225,7 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
   );
 
   // "Duna" dentro de "Duna: Parte Dois" é a mesma menção, não outro filme.
-  const all = [...best.values()];
+  const all = [...best.values()].map((m) => ({ ...m, incidental: compared.has(m.title.key) && !presented.has(m.title.key) }));
   const strongClues = new Set(all.filter((m) => m.level === 'high').map((m) => normalize(m.clue)));
   const list = all.filter((m) => {
     const mine = normalize(m.clue);
@@ -167,6 +246,25 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
       }),
   );
   return checked;
+}
+
+/** Nem "do" no lugar de "de": tenta as outras formas. Só fica o que tem as mesmas palavras principais. */
+async function searchLinking(clue: TitleClue, tmdb: Catalog): Promise<TitleSummary[]> {
+  const words = clue.text.split(/\s+/);
+  const at = words.findIndex((w, i) => i > 0 && /^d[eoa]s?$/i.test(w));
+  if (at < 0 || words.length < 3 || words.length > 8) return [];
+  const forms = ['de', 'do', 'da'].filter((f) => f !== words[at]!.toLowerCase());
+  const tries = await Promise.all(forms.map((f) => tmdb.search(words.map((w, i) => (i === at ? f : w)).join(' '))));
+  return tries.flatMap((list) => list.slice(0, 5));
+}
+
+/** A busca do TMDB não perdoa letra trocada: procura sem cada uma das palavras raras. scoreTitle confere o resto. */
+async function searchMisspelled(clue: TitleClue, tmdb: Catalog): Promise<TitleSummary[]> {
+  const words = clue.text.split(/\s+/);
+  const rare = words.filter((w) => normalize(w).length >= 4).sort((a, b) => b.length - a.length);
+  if (rare.length < 2 || clue.sources.includes('text')) return [];
+  const tries = await Promise.all(rare.slice(0, 3).map((out) => tmdb.search(words.filter((w) => w !== out).join(' '))));
+  return tries.flatMap((list) => list.slice(0, 5));
 }
 
 function reasonFor(clue: TitleClue): string {

@@ -32,6 +32,8 @@ const EMOJI_LINE = /^\s*(?:🎬|🎥|📽️?|🍿|🎞️?|📺)\s*(.+)$/gmu;
 const QUOTED = /[“"«‘]([^“”"«»‘’\n]{2,70})[”"»’]/g;
 const WITH_YEAR = /([\p{Lu}\p{N}][^\n()[\]:;!?"“”•|]{0,70}?)\s*[([]\s*((?:19|20)\d{2})\s*[)\]]/gu;
 const NUMBERED = /^\s*(?:\d{1,2}\s*[.)\-–ºª]|\d️⃣|[•\-–▪️✅👉]+)\s*(.+)$/gmu;
+/** "da série #harrypotter" */
+const KIND_TAG = /(filme|s[eé]rie|movie|series)\s+#([\p{L}\p{N}_]+)/giu;
 const HASHTAG = /#([\p{L}\p{N}_]+)/gu;
 
 function mediaHint(s: string): MediaType | null {
@@ -100,7 +102,12 @@ export function extractTitles(text: string, limit = 6): Candidate[] {
     add(last, 0.9, null, Number(m[2]));
   }
   for (const m of text.matchAll(QUOTED)) add(m[1]!, 0.85);
-  for (const m of text.matchAll(EMOJI_LINE)) if (!STOP_LINE.test(m[1]!)) add(m[1]!, 0.75);
+  for (const m of text.matchAll(EMOJI_LINE)) {
+    // "🎬 Em Nome do Outro, do mesmo diretor de Um Contratempo"
+    const name = m[1]!.split(AFTER_LABEL)[0]!.split(/,\s+(?=\p{Ll})/u)[0]!.replace(/\s*\([^)\d]*\)\s*$/, '');
+    if (!STOP_LINE.test(name)) add(name, name === m[1] ? 0.75 : 0.88);
+  }
+  for (const m of text.matchAll(KIND_TAG)) add(splitHashtag(m[2]!), 0.7, mediaHint(m[1]!));
   for (const m of text.matchAll(NUMBERED)) if (!STOP_LINE.test(m[1]!)) add(m[1]!, 0.65);
   for (const m of text.matchAll(HASHTAG)) add(splitHashtag(m[1]!), 0.45);
 

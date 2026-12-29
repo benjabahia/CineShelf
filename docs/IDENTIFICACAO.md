@@ -4,14 +4,20 @@ Regras determinísticas, sem IA generativa e sem serviço pago. O TMDB é a úni
 
 ## De onde vêm as pistas
 
-O Instagram costuma entregar **só o endereço** do Reel. Com ele não dá para saber o título: baixar o vídeo ou ler a legenda exigiria raspagem, que as regras da Meta proíbem. O app nunca tenta isso, nem pede login ou cookies. O que ele lê é o que você entrega:
+O Instagram costuma entregar **só o endereço** do Reel. Com ele, o app abre a página de incorporação (`/reel/<código>/embed/captioned/`), a mesma que outros sites exibem, e segue nesta ordem até ter certeza:
 
-| O que chega | O que o app faz |
-| --- | --- |
-| Texto junto com o link, ou legenda colada | Analisa na hora |
-| **Print do Reel** compartilhado ou escolhido no app | Lê o texto da imagem no aparelho (OCR) |
-| **Vídeo** ou gravação de tela | Lê o texto de alguns quadros; se não bastar, transcreve o áudio |
-| Só o link | Guarda o link e pede um print, a legenda ou o nome |
+1. **Legenda** do Reel.
+2. **Tela**: baixa o vídeo e lê o texto de até 12 quadros. Sem vídeo liberado, lê a capa.
+3. **Áudio**: transcreve até 3 minutos. Na primeira vez, baixa o modelo de voz (60 MB). Um título que só apareceu na tela não encerra a busca: o áudio sempre confere, porque pode ser um filme citado antes da recomendação.
+
+Limites que o app respeita:
+
+- Só Reels públicos que você compartilhou, um por vez.
+- Sem senha, sem cookies e sem contornar bloqueio. Se o Instagram pedir login, o app para e avisa.
+- O vídeo fica no aparelho só durante a análise.
+- As regras da Meta não permitem essa leitura automática. O recurso é para uso pessoal, pode quebrar quando a página mudar e pode ser bloqueado.
+
+Print, vídeo, gravação de tela e texto colado continuam aceitos e passam pelas mesmas etapas.
 
 Um Reel já conhecido é reconhecido só pelo link.
 
@@ -19,7 +25,7 @@ Um Reel já conhecido é reconhecido só pelo link.
 
 ```
 partilha ─► SQLite (o link é gravado antes de tudo)
-             └► fila ─► Reel conhecido? ─► texto ─► OCR ─► áudio ─► TMDB ─► decisão
+             └► fila ─► Reel conhecido? ─► legenda ─► vídeo ─► tela ─► áudio ─► TMDB ─► decisão
 ```
 
 Cada etapa só roda se a anterior não bastou, e a tela e o histórico mostram apenas as que rodaram.
@@ -33,6 +39,7 @@ Cada etapa só roda se a anterior não bastou, e a tela e o histórico mostram a
 | `learning.ts` | Uso das correções |
 | `queue.ts` | Fila persistente, tentativas, recuperação |
 | `transcript.ts` | Opções do Whisper e limpeza da transcrição |
+| `../share/reel-page.ts` | Leitura da página pública do Reel |
 | `messages.ts` | Textos de estado e avisos |
 
 ### Contexto
@@ -48,7 +55,7 @@ Sem título explícito, o app combina ator ou direção, personagem e temas ("en
 | Abaixo de 0,50 | "Não identificado": guarda o link e oferece busca, print, legenda e nova tentativa |
 | Vários títulos apresentados | Lista para marcar. Todos recebem o mesmo link |
 
-Um título citado só como comparação ("melhor que Matrix") aparece à parte, desmarcado.
+Um título citado só como comparação ("melhor que Matrix") aparece à parte, desmarcado. Isso vale também quando a frase quebra em duas linhas na tela, ou quando o mesmo filme é lido com grafias diferentes.
 
 ### Como os limites foram escolhidos
 
@@ -82,6 +89,26 @@ Comparação com `npm run bench:speech`, usando dez áudios gerados pelas vozes 
 
 O base levou cerca do dobro do tempo do tiny, e o small, cerca de quatro vezes o do base. O small acertou mais, mas o iOS só dá uns 30 segundos fora da tela, então o base é o equilíbrio escolhido. Os tempos foram medidos em um PC ocupado: servem para comparar os modelos, não para prever o celular. Voz sintética é mais fácil que a de um Reel.
 
+## Teste com Reels reais
+
+Em 29/12/2026, no computador, 14 Reels públicos de três perfis brasileiros foram abertos só pelo link, sem login. Legenda real, vídeo real, áudio transcrito com o mesmo Whisper do app.
+
+| Tipo | Resultado |
+| --- | --- |
+| Reel sobre um título (6) | 5 salvos sozinhos, só pela legenda; 1 apareceu para confirmar |
+| Listas e coletâneas (8, com 51 títulos) | 21 encontrados, 16 já marcados, 1 marcado errado |
+
+Como ler esses números:
+
+- As regras foram **ajustadas com esses mesmos Reels**. Com outros, o resultado pode ser pior.
+- No lugar do TMDB foi usado um catálogo de 52 mil títulos do Wikidata, com 15 completados à mão. Nomes brasileiros que faltam nele contam como não encontrados.
+- A leitura da tela usou o OCR do Windows, não o Vision.
+- Dos 20 Reels em vídeo abertos no dia, o Instagram liberou o vídeo de 18. Os outros 2 deram só legenda e capa.
+
+Um 15º Reel, enviado depois por quem usa o app, mostrou um erro real: salvou "Um Contratempo", citado como comparação, no lugar de "Em Nome do Outro", dito só no fim. No iPhone apareceu um segundo erro: a fala diz "Em Nome do Outro", mas o TMDB cadastra "Em Nome de Outro", e a busca não achava. O catálogo substituto tinha o nome digitado à mão e escondia isso. Os dois foram corrigidos em 29/12/2026 e estão nos testes; os números acima não mudaram.
+
+Limite conhecido: o código nativo lê os 12 **primeiros** quadros diferentes, o que em vídeos movimentados cobre só o começo. Com quadros espalhados pelo vídeo todo, no mesmo teste, seriam 26 já marcados no total, em vez de 22. A correção exige recompilar o app no Xcode.
+
 ## Imagem
 
 - **iPhone**: Vision, da Apple. Já vem no sistema.
@@ -105,4 +132,4 @@ Horário, curtidas, "Seguir" e outros textos da tela do Instagram são descartad
 
 ## Privacidade
 
-Áudio, imagem e transcrição não saem do aparelho. O TMDB recebe apenas os termos pesquisados. A cópia do vídeo ou print é apagada quando o Reel é resolvido.
+Áudio, imagem e transcrição não saem do aparelho. O Instagram recebe um pedido anônimo da página e do vídeo do Reel. O TMDB recebe apenas os termos pesquisados. O vídeo baixado pelo app é apagado ao fim da análise. A cópia do vídeo ou print é apagada quando o Reel é resolvido.

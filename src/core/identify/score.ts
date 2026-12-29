@@ -37,8 +37,32 @@ export interface Match {
   confirmed?: boolean;
 }
 
+const ABBREVIATED = /(\p{L}{2,})\.(?=\s|$)/gu;
+/** O que buscar quando a tela corta o nome: "Rastros de Seq." → "Rastros de". */
+export function searchable(text: string): string {
+  const rest = text.replace(ABBREVIATED, ' ').replace(/\s+/g, ' ').trim();
+  return normalize(rest).length >= 4 ? rest : text;
+}
+/** "Cav. dos 7 Reinos" → "O Cavaleiro dos Sete Reinos". */
+function shortens(short: string, full: string): boolean {
+  if (short.search(ABBREVIATED) < 0) return false;
+  const digits: Record<string, string> = { '2': 'dois', '3': 'tres', '4': 'quatro', '5': 'cinco', '6': 'seis', '7': 'sete', '8': 'oito', '9': 'nove' };
+  const words = (s: string) => normalize(s).split(' ').map((w) => digits[w] ?? w).filter((w) => !/^(?:o|a|os|as|um|uma|de|do|da|dos|das)$/.test(w));
+  const a = words(short);
+  const b = words(full);
+  return a.length >= 2 && a.length === b.length && a.every((w, i) => b[i]!.startsWith(w));
+}
+
+const LINKING = /^(?:o|a|os|as|e|d[eoa]s?|n[oa]s?|em)$/;
+const contentWords = (s: string) => normalize(s).split(' ').filter((w) => !LINKING.test(w));
+/** "Em Nome do Outro", como se fala, e "Em Nome de Outro", como está no TMDB. */
+function sameButLinking(a: string, b: string): boolean {
+  const x = contentWords(a);
+  return x.length >= 2 && normalize(a) !== normalize(b) && x.join(' ') === contentWords(b).join(' ');
+}
+
 export function scoreTitle(clue: TitleClue, result: TitleSummary, hint: MediaType | null, otherTitles: string[] = []): number {
-  const name = Math.max(...[result.title, result.originalTitle, ...otherTitles].map((t) => similarity(clue.text, t)));
+  const name = Math.max(...[result.title, result.originalTitle, ...otherTitles].map((t) => (shortens(clue.text, t) || sameButLinking(clue.text, t) ? 0.97 : similarity(clue.text, t))));
   // Nomes diferentes demais não são o mesmo título, por mais explícita que seja a menção.
   let score = name < 0.6 ? name * 0.5 : name * (0.55 + 0.45 * clue.strength);
   if (clue.year !== null && result.year !== null) {
@@ -48,7 +72,8 @@ export function scoreTitle(clue: TitleClue, result: TitleSummary, hint: MediaTyp
   const media = clue.mediaType ?? hint;
   if (media && media !== result.mediaType) score -= 0.12;
   // Títulos quase sem votos raramente são o assunto de um Reel.
-  if (result.voteCount < 20) score -= 0.15;
+  // Um lançamento, porém, ainda não teve tempo de receber votos.
+  if (result.voteCount < 20) score -= (result.year ?? 0) >= new Date().getFullYear() - 1 ? 0.03 : 0.15;
   // O mesmo nome na legenda e na tela, por exemplo, é um sinal forte.
   if (clue.sources.length > 1) score += 0.06 * (clue.sources.length - 1);
   return clamp(score);

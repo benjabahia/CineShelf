@@ -74,7 +74,7 @@ export default function Settings() {
           <Text style={type.small}>
             {voice
               ? 'Vídeos compartilhados são transcritos neste aparelho. O áudio nunca sai dele.'
-              : `Baixe o modelo de voz (${MODEL_MB} MB, gratuito) para identificar títulos falados em vídeos. Prefira o Wi-Fi.`}
+              : `O modelo de voz (${MODEL_MB} MB, gratuito) é baixado sozinho no primeiro Reel que precisar do áudio. Se preferir, baixe agora no Wi-Fi.`}
           </Text>
           <Button
             label={

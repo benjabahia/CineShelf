@@ -16,18 +16,18 @@ Uma biblioteca pessoal e gratuita de filmes e séries, alimentada pelo compartil
 
 ## O que esperar da identificação automática
 
-O Instagram costuma enviar **só o link** do Reel, sem legenda nem vídeo, e o CineShelf não acessa o Instagram para buscá-los: os termos da Meta proíbem extrair dados dos Reels. Um link sozinho não basta para saber o título. Na prática:
+Compartilhe o Reel: basta o link. O CineShelf abre a página pública do Reel, lê a legenda e, se ela não bastar, baixa o vídeo, lê a tela e transcreve o áudio no próprio aparelho. O vídeo é apagado no fim.
 
 | O que chegou | O que acontece |
 | --- | --- |
-| **Print do Reel** com o título na tela ou na legenda | Lê a imagem e adiciona sozinho |
-| **Vídeo** ou gravação de tela | Lê a tela e, se preciso, transcreve o áudio |
-| Texto com o título claro | Adiciona sozinho e oferece "Não é este" |
-| Dúvida ou vários títulos | Mostra opções para confirmar |
-| Só o link | Guarda o Reel e pede um print, a legenda ou o nome |
+| Reel sobre um título | Em geral, adiciona sozinho e oferece "Não é este" |
+| Reel com vários títulos ("top 10") | Lista com os encontrados, para confirmar. Pode faltar algum |
+| Reel cujo vídeo o Instagram não libera | Usa só a legenda e a capa |
+| Reel privado ou apagado | Avisa e oferece a busca |
+| Print, vídeo ou texto compartilhado | Analisa do mesmo jeito |
 | Sem internet | Espera na fila e continua depois |
 
-O caminho mais rápido é tirar um print do Reel e compartilhar o print. Detalhes e limites em [docs/IDENTIFICACAO.md](docs/IDENTIFICACAO.md).
+**Atenção:** ler Reels pelo link contraria as regras da Meta e pode parar de funcionar a qualquer momento. É um recurso para uso pessoal: não use senha, não publique em loja. Limites e resultados em [docs/IDENTIFICACAO.md](docs/IDENTIFICACAO.md).
 
 ## Começar
 

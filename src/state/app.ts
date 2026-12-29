@@ -25,6 +25,7 @@ import { AccountService, type Account, type Server } from '@/services/account';
 import { BUILD_CONFIG } from '@/services/config';
 import { openAppDatabase } from '@/services/database';
 import { cleanMedia, mediaReader } from '@/services/media';
+import { reelReader } from '@/services/reel';
 import { notify, prepareNotifications } from '@/services/notify';
 import { drainInbox, nativeShare } from '../../modules/cineshelf-share';
 import { toast } from './toast';
@@ -124,6 +125,7 @@ class CineShelf {
       store: this.store,
       catalog: this.tmdb,
       media: mediaReader,
+      reel: reelReader,
       popular: () => this.popular(),
       save: (keys, link) => this.saveFromLink(keys, link),
       onChange: () => this.reload(),

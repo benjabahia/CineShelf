@@ -1,4 +1,6 @@
 import type { Store } from '../db/store';
+import { isDownloaded, ReelError, type ReelPage, type ReelReader } from '../share/reel-page';
+import { isInstagram } from '../share/parse-share';
 import { TmdbError } from '../tmdb/client';
 import type { LinkMethod, LinkPhase, SharedLink, SharedMedia, Title, TitleKey } from '../types';
 import type { PopularTitle, Source } from './clues';
@@ -9,6 +11,9 @@ export interface MediaReader {
   ocr(media: SharedMedia): Promise<string | null>;
   speech(media: SharedMedia): Promise<string | null>;
   discard(media: SharedMedia): Promise<void>;
+  /** false = falta baixar o modelo de voz. */
+  speechReady?(): boolean;
+  prepareSpeech?(): Promise<void>;
 }
 
 export interface QueueResult {
@@ -21,6 +26,8 @@ export interface QueueDeps {
   store: Store;
   catalog: Catalog & { details(mediaType: Title['mediaType'], id: number): Promise<Title> };
   media: MediaReader;
+  /** Abre Reels públicos a partir do link. */
+  reel?: ReelReader;
   popular(): Promise<PopularTitle[]>;
   /** Grava na biblioteca da partilha, seguindo as regras do app. */
   save(keys: TitleKey[], link: SharedLink): Promise<'added' | 'exists'>;
@@ -31,6 +38,8 @@ export interface QueueDeps {
   now?(): number;
 }
 
+/** Vídeos longos não são recomendações rápidas; só a legenda é usada. */
+const MAX_VIDEO_SECONDS = 600;
 export const MAX_ATTEMPTS = 4;
 const BACKOFF = [15_000, 60_000, 300_000];
 const NEVER = Number.MAX_SAFE_INTEGER;
@@ -99,15 +108,29 @@ export class IdentificationQueue {
       }
 
       const sources: Source[] = [];
-      let result: Identification = { kind: 'none', matches: [], suggestedQuery: '' };
+      let result: Identification = { kind: 'none', complete: false, matches: [], suggestedQuery: '' };
       const analyse = async () => {
         await step('tmdb');
         const [popular, corrections] = await Promise.all([this.d.popular(), this.d.store.corrections()]);
         result = await identify(sources, this.d.catalog, { popular, corrections });
       };
 
+      let page: ReelPage | null = null;
+      let closed = false;
+      if (this.d.reel && isInstagram(link.url) && !link.media && link.speech === null) {
+        await step('reel');
+        page = await this.d.reel.open(link.url!);
+        closed = page === null;
+        if (page?.caption) {
+          methods.add('caption');
+          // Guardada com a partilha: aparece no histórico e serve às correções.
+          if (!link.text.includes(page.caption)) link.text = [link.text, page.caption].filter(Boolean).join('\n');
+          await this.d.store.updateLink(link.id, { text: link.text });
+        }
+      }
+
       if (link.text) {
-        methods.add('text');
+        if (!page?.caption) methods.add('text');
         sources.push({ kind: 'text', text: link.text });
       }
       // A extensão do iPhone pode ter lido a imagem antes de abrir o app.
@@ -115,9 +138,20 @@ export class IdentificationQueue {
         methods.add('ocr');
         sources.push({ kind: 'ocr', text: link.ocr });
       }
+      const heard = link.speech;
+      if (heard !== null) {
+        methods.add('speech');
+        if (heard) sources.push({ kind: 'speech', text: heard });
+      }
       if (sources.length) await analyse();
 
-      const undecided = () => result.kind === 'none' || result.kind === 'review';
+      const undecided = () => !result.complete;
+      if (undecided() && page && (page.videoUrl || page.imageUrl)) {
+        await step('video');
+        const long = (page.seconds ?? 0) > MAX_VIDEO_SECONDS;
+        link.media = await this.d.reel!.download(long ? { ...page, videoUrl: null } : page);
+        await this.d.store.updateLink(link.id, { media: link.media });
+      }
       // Imagem e som só são lidos se o texto não bastou: custam bateria.
       if (undecided() && link.media && link.ocr === null) {
         await step('ocr');
@@ -131,18 +165,41 @@ export class IdentificationQueue {
           }
         }
       }
-      if (undecided() && link.media?.kind === 'video') {
-        let speech = link.speech;
-        if (speech === null) {
-          await step('speech');
-          speech = await this.read(() => this.d.media.speech(link.media!));
-          if (speech !== null) await this.d.store.updateLink(link.id, { speech });
+      // Um nome na tela pode ser de outro filme, citado antes da recomendação: com vídeo, o áudio sempre confere.
+      const onlyScreen = () => result.kind === 'auto' && methods.has('ocr');
+      if ((undecided() || onlyScreen()) && link.media?.kind === 'video' && heard === null) {
+        if (this.d.media.speechReady?.() === false && this.d.media.prepareSpeech) {
+          await step('model');
+          try {
+            await this.d.media.prepareSpeech();
+          } catch (error) {
+            // Sem o modelo não há áudio: tenta mais tarde. Na última vez, segue com o que já leu.
+            if (undecided() && link.attempts < MAX_ATTEMPTS) throw error;
+          }
         }
-        if (speech !== null) methods.add('speech');
+        await step('speech');
+        const speech = await this.read(() => this.d.media.speech(link.media!));
+        if (speech !== null) {
+          methods.add('speech');
+          await this.d.store.updateLink(link.id, { speech });
+        }
         if (speech) {
           sources.push({ kind: 'speech', text: speech });
           await analyse();
         }
+      }
+
+      const reason = closed
+        ? 'O Instagram não mostra este Reel sem login. Ele pode ser privado ou ter sido apagado.'
+        : page?.isVideo && !page.videoUrl
+          ? 'O Instagram só libera o vídeo deste Reel dentro do app dele. A legenda e a capa não trazem o título.'
+          : null;
+
+      // O vídeo baixado pelo app só serve à análise; o que a pessoa anexou continua guardado.
+      if (link.media && isDownloaded(link.media)) {
+        await this.d.media.discard(link.media).catch(() => undefined);
+        link.media = null;
+        await this.d.store.updateLink(link.id, { media: null });
       }
 
       // A pessoa pode ter resolvido ou ignorado enquanto a análise rodava.
@@ -154,6 +211,7 @@ export class IdentificationQueue {
       if (result.matches.some((m) => m.reasons.some((r) => r.startsWith('Você')))) methods.add('learned');
       await this.d.store.updateLink(link.id, {
         isList: result.kind === 'list',
+        error: result.kind === 'none' ? reason : null,
         suggestions: result.matches.map(({ title, level, incidental, reasons }) => ({ title, level, incidental, reasons })),
       });
       if (result.kind === 'auto') return await this.finish(link, [main[0]!.title.key], methods);
@@ -192,7 +250,7 @@ export class IdentificationQueue {
 
   private async fail(link: SharedLink, error: unknown, methods: Set<LinkMethod>): Promise<void> {
     const message = error instanceof Error ? error.message : String(error);
-    const kind = error instanceof TmdbError ? error.kind : 'other';
+    const kind = error instanceof TmdbError || error instanceof ReelError ? error.kind : 'other';
     // Sem chave ou sem internet a culpa não é da partilha: não gasta tentativa.
     const waits = kind === 'no-key' || kind === 'bad-key' ? NEVER : kind === 'offline' ? this.now() + 60_000 : null;
     const patch = { error: message, methods: [...methods] };

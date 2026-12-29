@@ -20,7 +20,7 @@ A Apple só permite compilar apps de iPhone no macOS. Este projeto usa um Mac gr
 4. No iPhone: **Ajustes → Geral → VPN e Gerenciamento de Dispositivo** → confie no seu Apple ID.
 5. No iPhone: **Ajustes → Privacidade e Segurança → Modo de Desenvolvedor** → ative e reinicie.
 6. Abra o CineShelf e salve a chave do TMDB em **Ajustes**. Crie-a de graça em https://www.themoviedb.org/settings/api.
-7. Opcional: em **Ajustes → Ouvir os vídeos**, toque em **Baixar modelo de voz** (60 MB, no Wi-Fi).
+7. Opcional: em **Ajustes → Ouvir os vídeos**, baixe o modelo de voz (60 MB) no Wi-Fi. Sem isso, ele é baixado no primeiro Reel que precisar do áudio.
 8. Ao receber o primeiro Reel, o app pede permissão para avisos. Ela é opcional: sem ela, os resultados aparecem dentro do app.
 
 ### Ativar no Instagram
@@ -31,12 +31,9 @@ A Apple só permite compilar apps de iPhone no macOS. Este projeto usa um Mac gr
 
 ### Usar no dia a dia
 
-O Instagram costuma mandar só o link, e o app não consegue ver o vídeo a partir dele. Para a identificação ser automática:
+Em um Reel, toque em **Compartilhar → CineShelf** e deixe o app aberto até terminar. Pela legenda leva segundos; se precisar do áudio, pode levar alguns minutos.
 
-1. Pause o Reel quando o nome do filme aparecer, ou abra a legenda.
-2. Tire um print, toque na miniatura e em **Compartilhar → CineShelf**.
-
-Para guardar também o endereço, compartilhe primeiro o Reel com o CineShelf e, na tela que abrir, toque em **Print ou vídeo** e escolha o print. Se o nome só é falado, faça uma gravação de tela com som e escolha o vídeo do mesmo jeito.
+Se o Instagram não liberar aquele Reel, use **Print ou vídeo** ou a busca, na mesma tela.
 
 ### Limites do Apple ID gratuito
 
@@ -65,8 +62,8 @@ Repita a instalação conectando o iPhone dela, de preferência com o Apple ID d
 | O app fecha ao abrir, ou "não está mais disponível" | Os 7 dias acabaram. Instale de novo por cima, com o mesmo Apple ID |
 | CineShelf não aparece ao compartilhar | Toque em **Mais** no fim da fileira. Se não estiver lá, a extensão foi removida ao instalar: refaça o passo 3 |
 | O Sideloadly fala em App Group ou em permissões | Continue. Link e print não dependem do App Group; o vídeo compartilhado perde só a transcrição. Nesse caso, escolha o vídeo por **Print ou vídeo** |
-| "Só o link" em todos os Reels | É o que o Instagram envia. Use um print |
-| O áudio não é ouvido | Baixe o modelo de voz em **Ajustes** |
+| "O Instagram não mostra este Reel sem login" em todos os Reels | A página do Instagram mudou ou o acesso foi bloqueado. Espere algumas horas; se continuar, use print |
+| O áudio não é ouvido | Confira em **Ajustes** se o modelo de voz foi baixado |
 | Nenhum aviso | iPhone: **Ajustes → Notificações → CineShelf**. Com o app na tela, o resultado aparece nele, sem aviso |
 | Fica em "Aguardando processamento" | Sem internet ou sem chave do TMDB. O motivo aparece em **Recebidos** |
 

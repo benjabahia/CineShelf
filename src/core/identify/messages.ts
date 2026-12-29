@@ -17,8 +17,11 @@ export function resultMessage({ outcome, titles, link }: Pick<QueueResult, 'outc
 
 const PHASES: Record<LinkPhase, string> = {
   queued: 'Aguardando processamento',
+  reel: 'Abrindo o Reel',
   text: 'Analisando o texto',
-  ocr: 'Lendo a imagem',
+  video: 'Baixando o Reel',
+  ocr: 'Lendo a tela',
+  model: 'Baixando o modelo de voz (só na primeira vez)',
   speech: 'Transcrevendo o áudio',
   tmdb: 'Consultando o TMDB',
   review: 'Aguardando confirmação',
@@ -32,12 +35,13 @@ export function phaseLabel(link: Pick<SharedLink, 'phase' | 'status'>): string {
 }
 
 export const isWorking = (link: Pick<SharedLink, 'phase' | 'status'>): boolean =>
-  link.status === 'pending' && ['queued', 'text', 'ocr', 'speech', 'tmdb'].includes(link.phase);
+  link.status === 'pending' && ['queued', 'reel', 'text', 'video', 'ocr', 'model', 'speech', 'tmdb'].includes(link.phase);
 
 const METHODS = {
   link: 'mesmo Reel de antes',
+  caption: 'legenda',
   text: 'texto',
-  ocr: 'imagem',
+  ocr: 'textos da tela',
   speech: 'áudio',
   context: 'contexto',
   learned: 'suas correções',

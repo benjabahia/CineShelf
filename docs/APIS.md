@@ -24,7 +24,7 @@ O app mostra apenas o que o TMDB informa para o Brasil, com a data da consulta. 
 
 ## Whisper (opcional)
 
-O modelo de voz é baixado uma vez, a pedido, de https://huggingface.co/ggerganov/whisper.cpp, sem conta. Depois disso a transcrição não usa a internet. Licença MIT.
+O modelo de voz é baixado uma vez, no primeiro Reel que precisar do áudio ou por Ajustes, de https://huggingface.co/ggerganov/whisper.cpp, sem conta. Depois disso a transcrição não usa a internet. Licença MIT.
 
 ## Leitura de imagem
 
@@ -38,7 +38,9 @@ Vision, no iPhone, e [ML Kit](https://developers.google.com/ml-kit/vision/text-r
 
 ## Instagram
 
-O CineShelf só recebe o que o sistema de compartilhamento entrega. Não há login, API nem raspagem.
+O CineShelf lê a página pública de incorporação do Reel que você compartilhou. Não há API oficial, chave, login nem cookies.
+
+**Isso contraria as regras da Meta sobre coleta automática.** Foi incluído para uso pessoal, por decisão de quem usa o app; não publique o app em lojas com esse recurso. Se a página mudar ou o acesso for bloqueado, a identificação pelo link para, e print, vídeo e texto continuam funcionando.
 
 Desde junho de 2026 a Meta oferece o [oEmbed sem token](https://developers.facebook.com/blog/post/2026/06/15/tokenless-access-to-meta-oembed-apis/), mas ele não é usado: as [regras](https://developers.facebook.com/docs/instagram-platform/oembed) só permitem exibir o post, e proíbem extrair dados dele, que é o que a identificação faria.
 

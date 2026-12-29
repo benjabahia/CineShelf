@@ -11,6 +11,7 @@ const G = {
 const LEO = [6193, 'Leonardo DiCaprio'];
 const CHALAMET = [1190668, 'Timothée Chalamet'];
 const DAMON = [1892, 'Matt Damon'];
+const CASAS = [900002, 'Mario Casas'];
 const X = {
   27205: [[[LEO, 'Dom Cobb'], [[24045, 'Joseph Gordon-Levitt'], 'Arthur']], ['dream', 'subconscious', 'heist']],
   157336: [[[[10297, 'Matthew McConaughey'], 'Cooper'], [[1813, 'Anne Hathaway'], 'Brand'], [DAMON, 'Mann']], ['astronaut', 'space', 'saving the world', 'time travel']],
@@ -27,11 +28,14 @@ const X = {
   95: [[[[62, 'Bruce Willis'], 'Harry Stamper']], ['astronaut', 'space', 'saving the world', 'asteroid']],
   1396: [[[[17419, 'Bryan Cranston'], 'Walter White'], [[84497, 'Aaron Paul'], 'Jesse Pinkman']], ['methamphetamine', 'drug dealer', 'high school teacher']],
   70523: [[[[1, 'Louis Hofmann'], 'Jonas Kahnwald']], ['time travel']],
+  411088: [[[CASAS, 'Adrián Doria']], ['murder', 'lawyer']],
+  1623160: [[[CASAS, 'Protagonista']], ['murder']],
 };
 const NOLAN = [525, 'Christopher Nolan'];
 const VILL = [137427, 'Denis Villeneuve'];
 const TIME = [4379, 'viagem no tempo'];
 const MIND = [1523, 'realidade'];
+const PAULO = [900003, 'Oriol Paulo'];
 // id, tipo, título, original, ano, pôster, fundo, minutos ou [temporadas, episódios], nota, gêneros, direção, temas, sinopse
 const T = [
   [27205, 'movie', 'A Origem', 'Inception', 2010, 'oYuLEt3zVCKq57qu2F8dT7NIa6f', '8ZTVqvKDQ8emSGUEMjsS4yHAwrp', 148, 8.4, [28, 878, 12], NOLAN, [MIND], 'Um ladrão especializado em roubar segredos do subconsciente recebe a missão inversa: plantar uma ideia na mente de alguém.'],
@@ -57,6 +61,8 @@ const T = [
   [77, 'movie', 'Amnésia', 'Memento', 2000, null, null, 113, 8.2, [9648, 53], NOLAN, [], 'Um homem sem memória recente caça o assassino da esposa.'],
   [264660, 'movie', 'Ex_Machina: Instinto Artificial', 'Ex Machina', 2015, null, null, 108, 7.6, [18, 878], [2036, 'Alex Garland'], [], 'Um programador avalia uma androide com inteligência artificial.'],
   [329865, 'movie', 'A Chegada', 'Arrival', 2016, null, null, 116, 7.6, [18, 878], VILL, [], 'Uma linguista tenta se comunicar com alienígenas.'],
+  [411088, 'movie', 'Um Contratempo', 'Contratiempo', 2016, null, null, 106, 8, [53, 9648], PAULO, [], 'Um empresário acusado de assassinato prepara a defesa com uma advogada.'],
+  [1623160, 'movie', 'Em Nome de Outro', 'En nombre de otro', 2026, null, null, 110, 7, [53], PAULO, [], 'Um homem entra em uma delegacia e confessa um crime.'],
   [1396, 'tv', 'Breaking Bad: A Química do Mal', 'Breaking Bad', 2008, 'ztkUQFLlC19CCMYHW9o1zWhJRNq', 'tsRy63Mu5cu8etL1X7ZLyf7UP1M', [5, 62], 8.9, [18, 80], [66633, 'Vince Gilligan'], [], 'Um professor de química com câncer passa a fabricar metanfetamina.'],
   [70523, 'tv', 'Dark', 'Dark', 2017, 'apbrbWs8M9lyOpJYU5WXrpFbk1Z', null, [3, 26], 8.4, [80, 18, 9648, 10765], [1, 'Baran bo Odar'], [TIME], 'O sumiço de duas crianças revela segredos de quatro famílias.'],
   [66732, 'tv', 'Stranger Things', 'Stranger Things', 2016, '49WJfeN0moxb9IPfGn8AIqMGskD', '56v2KjBlU4XaOv9rVYEQypROD7P', [5, 42], 8.6, [10765, 9648], [1179419, 'Matt Duffer'], [], 'Um menino some e uma cidade pequena descobre forças assustadoras.'],

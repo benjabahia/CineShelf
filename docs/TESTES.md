@@ -1,6 +1,6 @@
 # Testes
 
-Situação em 28/12/2026. Só está em "Verificado" o que foi executado de fato.
+Situação em 29/12/2026. Só está em "Verificado" o que foi executado de fato.
 
 ## Verificado
 
@@ -8,6 +8,9 @@ Situação em 28/12/2026. Só está em "Verificado" o que foi executado de fato.
 | --- | --- |
 | Estante: salvar, persistir, impedir duplicatas, histórico de links, backup, filtros e ordenação | `npm test`, com SQLite real |
 | Identificação: 59 textos de legenda, print e fala, com título explícito, contexto, listas, comparações e ruído | `npm test` e `npm run calibrate`, com TMDB simulado |
+| Leitura do Reel pelo link: legenda, vídeo, capa, Reel fechado, limite de acessos, vídeo apagado no fim | `npm test`, com páginas simuladas |
+| Abrir Reels públicos reais sem login, transcrever e identificar | No computador, com 14 Reels. Resultados e ressalvas em [IDENTIFICACAO.md](IDENTIFICACAO.md) |
+| Reel compartilhado só pelo link **dentro do iPhone**, com o TMDB real: título certo salvo sozinho | Um Reel, conferido por quem usa o app em 29/12/2026 |
 | Fila: retomada, sem internet, sem chave, limite de tentativas, sem duplicar, notas preservadas, decisão da pessoa prevalece | `npm test`, com SQLite real e leitura de mídia simulada |
 | Aprendizado com correções, e migração do banco e do backup da versão anterior | `npm test` |
 | Transcrição com o mesmo modelo do app: português, inglês, ruído, música, fala rápida, sem fala, silêncio e arquivo inválido | `npm run bench:speech` no computador, com vozes sintéticas. Resultados em [IDENTIFICACAO.md](IDENTIFICACAO.md) |
@@ -29,6 +32,7 @@ Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 
 | O quê | Como verificar |
 | --- | --- |
+| Leitura do Reel pelo link no iPhone com **outros Reels** | Roteiro do iPhone, passo 2 |
 | Compilação do app e da extensão no Xcode | Actions → **iPhone (.ipa)** → Run workflow |
 | Leitura de imagem (Vision e ML Kit) e extração de áudio de um vídeo | Roteiro do iPhone, passos 9 a 11. Só existem no aparelho |
 | Whisper dentro do app: download, velocidade e bateria | Roteiro do iPhone, passo 11 |
@@ -47,7 +51,7 @@ Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 Instale conforme [INSTALACAO.md](INSTALACAO.md) e salve a chave do TMDB em Ajustes.
 
 1. **App fechado.** Feche o CineShelf no seletor de apps. No Instagram, abra um Reel → Compartilhar → Compartilhar em… → CineShelf. O app deve abrir com o Reel recebido.
-2. **Só o link.** Se abrir a busca, o Instagram mandou só o link. Digite o título e toque no pôster. O título deve aparecer na estante com "Abrir Reel".
+2. **Só o link.** A tela deve passar por "Abrindo o Reel" e identificar sozinha, ou mostrar opções. Teste um Reel com o título na legenda e outro em que ele só é falado.
 3. **Se o app não abrir sozinho**, a extensão avisa que o Reel ficou guardado. Abra o CineShelf: o Reel deve aparecer. Se não aparecer, o App Group não foi aceito nessa assinatura.
 4. **App em segundo plano.** Repita com o CineShelf aberto por trás.
 5. **Mesmo Reel de novo.** Deve reconhecer o título, sem duplicar.

@@ -105,10 +105,10 @@ export type LinkStatus = 'pending' | 'linked' | 'dismissed';
  * Onde a partilha está na fila. text, ocr, speech e tmdb só aparecem enquanto
  * a etapa roda de verdade; os demais são estados de espera ou de chegada.
  */
-export type LinkPhase = 'queued' | 'text' | 'ocr' | 'speech' | 'tmdb' | 'review' | 'unknown' | 'failed' | 'done';
+export type LinkPhase = 'queued' | 'reel' | 'text' | 'video' | 'ocr' | 'model' | 'speech' | 'tmdb' | 'review' | 'unknown' | 'failed' | 'done';
 
 /** Etapas que de fato contribuíram ou foram executadas. */
-export type LinkMethod = 'link' | 'text' | 'ocr' | 'speech' | 'context' | 'learned' | 'manual';
+export type LinkMethod = 'link' | 'caption' | 'text' | 'ocr' | 'speech' | 'context' | 'learned' | 'manual';
 
 export interface SharedMedia {
   uri: string;

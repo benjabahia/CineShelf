@@ -2,45 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Store } from '../src/core/db/store';
 import { resultMessage } from '../src/core/identify/messages';
-import { IdentificationQueue, MAX_ATTEMPTS, type QueueDeps, type QueueResult } from '../src/core/identify/queue';
+import { MAX_ATTEMPTS, type QueueDeps } from '../src/core/identify/queue';
 import { TmdbError } from '../src/core/tmdb/client';
-import type { LinkPhase, SharedMedia } from '../src/core/types';
-import { mockPopular, mockTmdb } from './catalog';
+import type { SharedMedia } from '../src/core/types';
+import { mockTmdb } from './catalog';
 import { nodeDb, openStore } from './helpers';
+import { REEL, setup } from './queue-setup';
 
-const REEL = 'https://www.instagram.com/reel/abc/';
 const VIDEO: SharedMedia = { uri: 'v.mp4', kind: 'video' };
 const IMAGE: SharedMedia = { uri: 'p.png', kind: 'image' };
-
-async function setup(over: Partial<QueueDeps> = {}, store?: Store) {
-  const s = store ?? (await openStore());
-  const tmdb = mockTmdb();
-  const results: QueueResult[] = [];
-  const phases: LinkPhase[] = [];
-  const discarded: string[] = [];
-  let clock = 1_000_000;
-  const queue = new IdentificationQueue({
-    store: s,
-    catalog: tmdb,
-    media: { ocr: async () => null, speech: async () => null, discard: async (m) => void discarded.push(m.uri) },
-    popular: () => mockPopular(tmdb),
-    save: async (keys, link) => {
-      let outcome: 'added' | 'exists' = 'exists';
-      for (const key of keys) {
-        const [media, id] = key.split(':') as ['movie' | 'tv', string];
-        if ((await s.addItem(link.libraryId, await tmdb.details(media, Number(id)), { reelUrl: link.url })) === 'added') outcome = 'added';
-      }
-      return outcome;
-    },
-    onChange: async () => {
-      for (const l of await s.links('pending')) if (phases.at(-1) !== l.phase) phases.push(l.phase);
-    },
-    onResult: (r) => void results.push(r),
-    now: () => clock,
-    ...over,
-  });
-  return { s, queue, results, phases, discarded, advance: (ms: number) => (clock += ms) };
-}
 
 test('texto claro: salva sozinho, guarda o link e avisa', async () => {
   const { s, queue, results, phases } = await setup();
@@ -75,18 +45,18 @@ test('lista: nada entra sem confirmação, e o aviso diz quantos são', async ()
   assert.equal(resultMessage(results[0]!, ''), 'Encontramos 3 títulos neste Reel. Toque para revisar.');
 });
 
-test('vídeo: lê a tela e só depois ouve; para quando já tem certeza', async () => {
+test('vídeo: lê a tela e depois ouve, mesmo com um título na tela', async () => {
   const calls: string[] = [];
   const media = (ocr: string, speech: string | null): QueueDeps['media'] => ({
     ocr: async () => (calls.push('ocr'), ocr),
     speech: async () => (calls.push('speech'), speech),
     discard: async () => undefined,
   });
-  const byScreen = await setup({ media: media('Filme: Ilha do Medo (2010)', 'não deveria ouvir') });
+  const byScreen = await setup({ media: media('Filme: Ilha do Medo (2010)', 'Esse aqui é muito bom, gente.') });
   await byScreen.s.recordLink({ id: 'a', url: null, text: '', media: VIDEO });
   await byScreen.queue.run();
-  assert.deepEqual(calls, ['ocr']);
-  assert.deepEqual((await byScreen.s.link('a'))!.methods, ['ocr']);
+  assert.deepEqual(calls, ['ocr', 'speech']);
+  assert.deepEqual((await byScreen.s.link('a'))!.titleKeys, ['movie:11324']);
 
   calls.length = 0;
   const byVoice = await setup({ media: media('', 'Gente, assistam o filme Clube da Luta, é incrível.') });

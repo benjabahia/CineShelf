@@ -426,7 +426,7 @@ export class Store {
 
   /** O app foi encerrado no meio de um processamento: devolve à fila, ou desiste se isso se repete. */
   async recoverLinks(maxAttempts: number): Promise<void> {
-    const running = `status = 'pending' AND phase IN ('text', 'ocr', 'speech', 'tmdb')`;
+    const running = `status = 'pending' AND phase IN ('reel', 'text', 'video', 'ocr', 'model', 'speech', 'tmdb')`;
     await this.db.run(`UPDATE links SET phase = 'failed', error = 'O app foi fechado durante a análise.' WHERE ${running} AND attempts >= ?`, [maxAttempts]);
     await this.db.run(`UPDATE links SET phase = 'queued', next_try_at = 0 WHERE ${running}`);
   }

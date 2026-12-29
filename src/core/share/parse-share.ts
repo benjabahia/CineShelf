@@ -18,7 +18,7 @@ export function canonicalUrl(raw: string): string | null {
   const host = m[1]!.toLowerCase().replace(/^(www|m)\./, '');
   const path = m[2]!.replace(/[).,;!]+$/, '').replace(/\/+$/, '');
   if (host === 'instagram.com' || host === 'instagr.am') {
-    const reel = /^(?:\/[^/]+)?\/(reels?|p|tv)\/([\w-]+)/.exec(path);
+    const reel = /^(?:\/(?!share\/)[^/]+)?\/(reels?|p|tv)\/([\w-]+)/.exec(path);
     if (reel) {
       const kind = reel[1] === 'reels' ? 'reel' : reel[1];
       return `https://www.instagram.com/${kind}/${reel[2]}/`;

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { cleanScreenText, readClues } from '../src/core/identify/clues';
 import { identify } from '../src/core/identify/identify';
 import { applyCorrections, contextOverlap, type Correction } from '../src/core/identify/learning';
-import { AUTO } from '../src/core/identify/score';
+import { AUTO, scoreTitle } from '../src/core/identify/score';
 import { cleanTranscript } from '../src/core/identify/transcript';
 import type { TitleSummary } from '../src/core/types';
 import { mockPopular, mockTmdb } from './catalog';
@@ -27,7 +27,7 @@ for (const c of [...CORPUS, ...HOLDOUT, ...TRANSCRIPTS]) {
 
 test('texto vazio não consulta o TMDB', async () => {
   const silent = mockTmdb(() => assert.fail('não deveria consultar'));
-  assert.deepEqual(await identify([], silent), { kind: 'none', matches: [], suggestedQuery: '' });
+  assert.deepEqual(await identify([], silent), { kind: 'none', complete: false, matches: [], suggestedQuery: '' });
 });
 
 test('o número de consultas ao TMDB é limitado, mesmo com texto longo', async () => {
@@ -36,6 +36,23 @@ test('o número de consultas ao TMDB é limitado, mesmo com texto longo', async 
   const long = CORPUS.map((c) => c.text).join('\n');
   await identify([{ kind: 'text', text: long }], counted, { popular: await popular });
   assert.ok(calls <= 60, `${calls} consultas`);
+});
+
+test('"do" no lugar de "de", como se fala, ainda acha o título; outro nome parecido não serve', async () => {
+  const said = (text: string) => identify([{ kind: 'speech', text }], tmdb, {});
+  for (const name of ['em nome do outro', 'em nome da outro', 'em nome de outro']) {
+    const r = await said(`Gente, que filme. Ele se chama ${name}, está na Netflix.`);
+    assert.deepEqual([r.kind, r.matches[0]?.title.tmdbId], ['auto', 1623160], name);
+  }
+  assert.notEqual((await said('Ele se chama em nome do pai, está na Netflix.')).kind, 'auto');
+});
+
+test('lançamento ainda sem votos pode entrar sozinho; título antigo sem votos, não', async () => {
+  const film = await get(1623160);
+  const clue = { text: 'em nome do outro', year: null, mediaType: null, strength: 0.9, sources: ['speech' as const], incidental: false };
+  const score = (year: number) => scoreTitle(clue, { ...film, voteCount: 3, year }, 'movie');
+  assert.ok(score(new Date().getFullYear()) >= AUTO);
+  assert.ok(score(1990) < AUTO);
 });
 
 test('temporada e episódio são lidos e não atrapalham o nome', async () => {

@@ -16,8 +16,9 @@ import type { LinkMethod, SharedLink } from '@/core/types';
 import { color, space, type } from './theme';
 
 const DONE: Partial<Record<LinkMethod, string>> = {
+  caption: 'Legenda lida',
   text: 'Texto analisado',
-  ocr: 'Imagem lida',
+  ocr: 'Textos da tela lidos',
   speech: 'Áudio transcrito',
 };
 

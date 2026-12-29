@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { isWorking } from '@/core/identify/messages';
+import { isWorking, methodsLabel } from '@/core/identify/messages';
+import { isInstagram } from '@/core/share/parse-share';
 import type { SharedLink, Title, TitleKey, TitleSummary } from '@/core/types';
 import { canReadMedia, pickMedia } from '@/services/media';
 import { speechReady } from '@/services/speech';
@@ -164,17 +165,13 @@ function Unknown({
   const close = useClose();
   const { hasTmdbKey } = useApp();
   const [picked, setPicked] = useState<TitleKey | null>(null);
-  const onlyLink = !link.text && !link.ocr && !link.speech && !link.media;
   const message =
     replaced
       ? `Certo, não é ${replaced.title}. Busque o título correto e o CineShelf aprende com a troca.`
       : link.phase === 'failed'
       ? (link.error ?? 'A análise falhou.')
-      : onlyLink
-        ? canReadMedia
-          ? 'O Instagram enviou só o link, sem legenda nem vídeo. Tire um print do Reel e escolha aqui, ou diga o nome.'
-          : 'O Instagram enviou só o link, sem legenda nem vídeo. Cole a legenda ou diga o nome.'
-        : 'Não encontrei um título confiável neste conteúdo. O link continua guardado.';
+      : (link.error ??
+        `Nenhum título apareceu com segurança${link.methods.length ? ` em: ${methodsLabel(link)}` : ''}. O link continua guardado.`);
   return (
     <View style={styles.root}>
       <SheetHeader title="Qual é o título?" />
@@ -190,7 +187,7 @@ function Unknown({
             <Text style={[type.small, link.phase === 'failed' ? { color: color.accent } : null]}>{message}</Text>
             <MoreClues link={link} onBusy={onBusy} />
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-              {link.phase === 'failed' && <Button label="Tentar de novo" icon="refresh" onPress={() => void onBusy(() => app.retryLink(link.id))} />}
+              {(link.phase === 'failed' || isInstagram(link.url)) && !replaced && <Button label="Tentar de novo" icon="refresh" onPress={() => void onBusy(() => app.retryLink(link.id))} />}
               {!hasTmdbKey && <Button label="Configurar TMDB" icon="key-outline" onPress={() => router.push('/settings')} />}
               <Button label="Decidir depois" kind="quiet" onPress={close} />
             </View>

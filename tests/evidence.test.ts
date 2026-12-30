@@ -118,7 +118,7 @@ test('E47 continuação escrita na legenda: não salva o primeiro filme', async 
 
 test('E47 "Parte 2" e "Parte II" são a mesma continuação', async () => {
   const second = title('Um Lugar Silencioso - Parte II', 'A Quiet Place Part II', 2020);
-  const r = await identify([text('Filme: Um Lugar Silencioso - Parte 2 (2020)')], catalog([second]));
+  const r = await identify([text('Filme: Um Lugar Silencioso Parte 2 (2020)')], catalog([second]));
   assert.deepEqual([r.kind, r.matches[0]?.title.key], ['auto', second.key]);
 });
 

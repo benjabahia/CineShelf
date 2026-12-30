@@ -247,7 +247,7 @@ test('texto sem separação de quadros (print ou versão antiga) segue pelo cami
 
 // ---------------------------------------------- erros vistos com as pistas do próprio iPhone (30/12/2026)
 
-test('E36 o nome do canal não é um convite: "@precisamosassistir" antes de uma palavra solta', async () => {
+test('E52 o nome do canal não é um convite: "@precisamosassistir" antes de uma palavra solta', async () => {
   const words = ['UMA', 'PODE', 'AQUI', 'DICAS', 'ESTREIAS', 'PUMA', 'A CENA'];
   const frames = words.map((w) => `@precisamosassistir\n${w}`);
   assert.ok(readScreen(video(...frames))!.titles.every((t) => !t.named));
@@ -255,19 +255,19 @@ test('E36 o nome do canal não é um convite: "@precisamosassistir" antes de uma
   assert.deepEqual([r.kind === 'auto', r.high], [false, []]);
 });
 
-test('E37 "Ou o último paciente" na fala e "OÚLTIMO PACIENTE" na tela são o mesmo nome', async () => {
+test('E53 "Ou o último paciente" na fala e "OÚLTIMO PACIENTE" na tela são o mesmo nome', async () => {
   const r = await run([ocr(...talk, 'OÚLTIMO\nPACIENTE\nPRIME VIDEO'), { kind: 'speech', text: 'Um suspense e tanto. Ou o último paciente acabou de chegar no prime vídeo.' }], title('O Último Paciente'));
   assert.deepEqual([r.kind, r.high], ['auto', ['O Último Paciente']]);
 });
 
-test('E38 catálogo do streaming ao fundo: os cartazes e o "TOP 10" não são o assunto', async () => {
+test('E54 catálogo do streaming ao fundo: os cartazes e o "TOP 10" não são o assunto', async () => {
   const shelf = 'EXCELENTES FILMES\nComece pelas novidades\nO NEGOCIADOR\nLUTA\nPELO\nAMANHÃ\nTOP 10';
   const speech = 'Esse filme é sobre um hacker. Esse filme prende. O filme invasores, nenhum sistema está a salvo está disponível lá no catálogo.';
   const r = await run([ocr(...talk, shelf), { kind: 'speech', text: speech }], title('O Negociador'), title('Invasores: Nenhum Sistema Está a Salvo'));
   assert.deepEqual([r.kind, r.matches.map((m) => m.title.title)], ['auto', ['Invasores: Nenhum Sistema Está a Salvo']]);
 });
 
-test('E39 lançamento ouvido errado: a palavra escrita na legenda apoia o som, sem salvar sozinho', async () => {
+test('E55 lançamento ouvido errado: a palavra escrita na legenda apoia o som, sem salvar sozinho', async () => {
   const film = title('Vingadores: Doutor Destino', 'Avengers: Doomsday');
   const popular = [{ title: film.title, original: film.originalTitle, mediaType: film.mediaType, year: film.year }];
   const speech: Source = { kind: 'speech', text: 'Esse filme é longo. Eu gostei de vingadores doutor de steam, e esse filme é caro.' };
@@ -277,12 +277,12 @@ test('E39 lançamento ouvido errado: a palavra escrita na legenda apoia o som, s
   assert.ok(echoed.confidence > alone!.confidence && echoed.confidence < AUTO);
 });
 
-test('E40 "3. a revelação": tópico em letras minúsculas não é item de lista', async () => {
+test('E56 "3. a revelação": tópico em letras minúsculas não é item de lista', async () => {
   const r = await run([ocr(...talk, 'o filme tem 3 partes:', '3. a revelação\ndo plano do vilão')], title('A Revelação'));
   assert.deepEqual([r.kind === 'auto', r.high], [false, []]);
 });
 
-test('E41 cartazes com palavras empilhadas não são legenda animada; "OALFAIATE" é "O ALFAIATE"', async () => {
+test('E57 cartazes com palavras empilhadas não são legenda animada; "OALFAIATE" é "O ALFAIATE"', async () => {
   const posters = ['GEORGE\nFOREMAN\nSUA HISTÓRIA', 'OALFAIATE\nDO PANAMA', 'CLIFF\nBOOTH', 'CIDADE\nPERDIDA'];
   const r = await run([ocr('4 FILMAÇOS QUE\nCHEGARAM', ...talk, ...posters)], title('George Foreman: Sua História'), title('O Alfaiate do Panamá'), title('Cidade Perdida'));
   assert.equal(r.kind, 'list');
@@ -290,14 +290,14 @@ test('E41 cartazes com palavras empilhadas não são legenda animada; "OALFAIATE
   for (const name of ['George Foreman: Sua História', 'O Alfaiate do Panamá', 'Cidade Perdida']) assert.ok(found.includes(name), name);
 });
 
-test('E42 o iPhone lê "4." como "4%" e "Netflix" como "Nettix"', async () => {
+test('E58 o iPhone lê "4." como "4%" e "Netflix" como "Nettix"', async () => {
   const frames = ['5. DRIVE\n4% A Onda', '5. DRIVE\n4% A Onda\n3. Argo (Nettix e Prime Video)', '5. DRIVE\n4% A Onda\n3. Argo (Nettix e Prime Video)\n2. RUSH\n1% Bastardos Inglórios', '5. DRIVE\n4% A Onda\n3. Argo (Nettix e Prime Video)\n2. RUSH\n1% Bastardos Inglórios'];
   const names = Object.fromEntries(readScreen(video(...frames))!.titles.map((t) => [t.position, t.text]));
   assert.deepEqual([names[4], names[3], names[1]], ['A Onda', 'Argo', 'Bastardos Inglórios']);
   assert.equal(readScreen(video(...talk, '99% DE APROVAÇÃO', '7% Dos Votos'))!.total, null);
 });
 
-test('E43 dois filmes com o mesmo nome: a história contada no Reel separa', async () => {
+test('E59 dois filmes com o mesmo nome: a história contada no Reel separa', async () => {
   const wave = title('Prova Final', 'Prova Final', 2015, 'movie', 30);
   const class_ = { ...title('Prova Final', 'Prova Final', 2008, 'movie', 12), overview: 'Um professor cria um experimento fascista com seus alunos para mostrar como nasce uma ditadura.' };
   const speech: Source = { kind: 'speech', text: 'O professor decide criar um experimento fascista com os alunos e a ditadura sai do controle.' };
@@ -305,19 +305,19 @@ test('E43 dois filmes com o mesmo nome: a história contada no Reel separa', asy
   assert.equal(r.matches.find((m) => m.title.title === 'Prova Final')!.title.year, 2008);
 });
 
-test('E44 a obra de nome exato e muito mais conhecida vale mais que a derivada', async () => {
+test('E60 a obra de nome exato e muito mais conhecida vale mais que a derivada', async () => {
   const r = await run([{ kind: 'text', text: 'Série: Clínica Norte' }, { kind: 'speech', text: 'A série se chama Clínica Norte.' }], title('Clínica Norte', 'Clínica Norte', 2005, 'tv', 200), title('Clínica Norte: B', 'Clínica Norte: B', 2018, 'tv', 3));
   assert.deepEqual([r.kind, r.high], ['auto', ['Clínica Norte']]);
 });
 
-test('E45 lista completa: um nome fora das posições foi só citado', async () => {
+test('E61 lista completa: um nome fora das posições foi só citado', async () => {
   const names = ['A Ordem', 'Atração Perigosa', 'Antebellum'];
   const frame = '3. A ORDEM\n2. ATRAÇÃO PERIGOSA\n1. ANTEBELLUM';
   const r = await run([ocr(frame, `${frame}\nno filme GRAN TORINO também`, frame, `${frame}\nno filme GRAN TORINO também`)], ...names.map((n) => title(n)), title('Gran Torino'));
   assert.deepEqual([r.kind, [...r.high].sort()], ['list', [...names].sort()]);
 });
 
-test('E46 "do mesmo diretor de X, o subtítulo": o subtítulo também é só comparação', () => {
+test('E62 "do mesmo diretor de X, o subtítulo": o subtítulo também é só comparação', () => {
   const popular = { kind: 'speech' as const, text: 'É do mesmo diretor de Seven, Os Sete Crimes Capitais. O filme se chama Rush.' };
   const clue = readClues([popular]).titles.find((t) => normalize(t.text) === 'os sete crimes capitais');
   assert.ok(!clue || clue.incidental);

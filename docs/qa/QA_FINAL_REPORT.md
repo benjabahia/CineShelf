@@ -2,7 +2,7 @@
 
 Noite de 29/12/2026, na branch `feat/precisao`. A `main` não foi alterada. O relatório da rodada da tarde está em [QA_FINAL_REPORT_PRIMEIRA_RODADA.md](QA_FINAL_REPORT_PRIMEIRA_RODADA.md).
 
-> **Atualização de 30/12/2026:** a versão foi instalada no iPhone, a [IA rodou em 4 Reels](QA_IA_COMPARISON.md) e a medição foi [repetida com o TMDB real](QA_TMDB_REAL.md). O texto abaixo é o da noite de 29/12.
+> **Atualização de 30/12/2026:** a versão foi instalada no iPhone, a [IA rodou em 4 Reels](QA_IA_COMPARISON.md) e a medição foi [repetida com o TMDB real](QA_TMDB_REAL.md). Depois, [15 Reels foram testados no iPhone](QA_IPHONE.md), e os erros vistos foram corrigidos na versão `2026.12.30-a`. O texto abaixo é o da noite de 29/12.
 
 ## A. Resumo
 

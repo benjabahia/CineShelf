@@ -75,6 +75,24 @@ Os testes estão em `tests/evidence.test.ts`. E36 a E45 vieram dos 109 Reels ant
 | E50 | "Menina de Ouro, um filme…" não era lido como apresentação | [Dhi8zLih_N3](https://www.instagram.com/reel/Dhi8zLih_N3/) |
 | E51 | Duas obras parecidas na legenda, e a errada era salva | [DhOWQidT2GD](https://www.instagram.com/reel/DhOWQidT2GD/) |
 
+## Erros vistos com as pistas do iPhone (E52 a E62)
+
+Corrigidos na versão `2026.12.30-a`. Os testes estão em `tests/screen.test.ts`. O resultado está em [QA_IPHONE.md](QA_IPHONE.md).
+
+| Código | O que acontecia | Exemplo |
+| --- | --- | --- |
+| E52 | O nome do canal, "@precisamosassistir", era lido como o convite "assistir…", e "PUMA" era salvo | [DdY7-S6A27o](https://www.instagram.com/reel/DdY7-S6A27o/) |
+| E53 | "Ou o último paciente" na fala e "OÚLTIMO PACIENTE" na tela não levavam ao filme | [DhRVJQ0xozl](https://www.instagram.com/reel/DhRVJQ0xozl/) |
+| E54 | Os cartazes e o "TOP 10" do catálogo de streaming ao fundo viravam sugestões e lista | [DhTluEgxsnT](https://www.instagram.com/reel/DhTluEgxsnT/) |
+| E55 | Um lançamento ouvido errado não era reconhecido: a lista local só tinha títulos muito votados | [DhG1wdvy35Y](https://www.instagram.com/reel/DhG1wdvy35Y/) |
+| E56 | "3. a revelação do plano do vilão", um tópico da conversa, virava filme | [DhG1wdvy35Y](https://www.instagram.com/reel/DhG1wdvy35Y/) |
+| E57 | Cartazes com palavras empilhadas eram tratados como legenda animada e descartados | [DhWFv0gBNwG](https://www.instagram.com/reel/DhWFv0gBNwG/) |
+| E58 | O iPhone lê "4." como "4%" e "Netflix" como "Nettix" | [DXz6DesPdXh](https://www.instagram.com/reel/DXz6DesPdXh/) e [DbjU29qOMRN](https://www.instagram.com/reel/DbjU29qOMRN/) |
+| E59 | Entre dois filmes de mesmo nome, vencia o mais procurado, e não o da história contada | [DXz6DesPdXh](https://www.instagram.com/reel/DXz6DesPdXh/) |
+| E60 | "Grey's Anatomy" ficava em dúvida com "Grey's Anatomy: B-Team" | [Da1Kn93t_AU](https://www.instagram.com/reel/Da1Kn93t_AU/) |
+| E61 | Em uma lista completa, um nome só citado vinha marcado | [DhY0w4vhCku](https://www.instagram.com/reel/DhY0w4vhCku/) |
+| E62 | "Do mesmo diretor de Seven, os sete crimes capitais": o subtítulo vinha marcado | [DhWFv0gBNwG](https://www.instagram.com/reel/DhWFv0gBNwG/) |
+
 ## O que ainda erra nos Reels inéditos
 
 Nos dois grupos, 28 dos 64 Reels de um título não puseram o certo em primeiro na medição oficial. Em 21 deles o app precisou ir até a fala, em 5 parou na tela e em 2 parou na legenda. Os principais motivos:

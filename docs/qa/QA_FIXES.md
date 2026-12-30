@@ -25,3 +25,15 @@ Os limites de confiança não mudaram: 0,86 para salvar sozinho e folga de 0,08.
 | `src/core/identify/phonetic.ts` | Compara nomes pelo som, só para sugerir | E45 |
 
 O limite de 0,86 e a folga de 0,08 continuam iguais.
+
+## Correções do teste no iPhone (`2026.12.30-a`)
+
+| Arquivo | O que mudou | Erros |
+| --- | --- | --- |
+| `src/core/identify/screen.ts` | Ignora o nome do canal e as fileiras do streaming, lê cartazes empilhados e aceita "4%" como "4." | E52, E54, E57, E58 |
+| `src/core/identify/clues.ts` | Novas formas da fala, tópicos em minúsculas, subtítulo de comparação, palavra escrita que apoia o som | E53, E54, E55, E56, E62 |
+| `src/core/identify/identify.ts` | Nome exato, história contada, lista completa e artigo colado. A opção que perde a certeza também perde o primeiro lugar | E53, E57, E59 a E61 |
+| `src/core/identify/popular.ts` (novo) | Junta os lançamentos aos títulos conhecidos. A lista é renovada toda semana | E55 |
+| `src/core/identify/lab.ts` | O teste da IA usa a busca por som, como o app | |
+
+Os limites continuam os mesmos.

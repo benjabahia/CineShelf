@@ -39,7 +39,9 @@ Dois dos cinco "salvou errado" são erros da anotação: "The Chosen" e a série
 - **Também erra mais ao salvar.** As mesmas confirmações às vezes reforçam o título errado.
 - **Há mais títulos com o mesmo nome**, e a ordem entre eles fica mais difícil.
 
-## Erros do app encontrados, ainda não corrigidos
+## Erros do app encontrados
+
+O primeiro foi corrigido na versão `2026.12.30-a`. Os outros continuam. Os números novos estão em [QA_IPHONE.md](QA_IPHONE.md).
 
 | Erro | Efeito medido |
 | --- | --- |

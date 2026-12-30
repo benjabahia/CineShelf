@@ -1,5 +1,12 @@
 # Regressão
 
+## Teste no iPhone
+
+`npm test`: 214 testes, todos passaram na versão `2026.12.30-a`.
+
+- E52 a E62 têm testes em `tests/screen.test.ts`. No código anterior, **10 dos 11 falham**. O que passa (E60) só protege o comportamento.
+- A comparação nos 211 Reels antigos está em [QA_IPHONE.md](QA_IPHONE.md).
+
 ## Missão de precisão
 
 `npm test`: 203 testes, todos passaram na versão `2026.12.29-d`.

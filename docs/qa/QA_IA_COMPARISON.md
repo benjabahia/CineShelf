@@ -2,23 +2,22 @@
 
 ## Situação
 
-**A IA funciona no iPhone, mas ainda não há Reels suficientes para decidir.** O primeiro teste em aparelho real foi em 30/12/2026, com 4 Reels diferentes: 2 listas de 5 filmes e 2 de um título.
+**A IA não entra no app.** Em 30/12/2026 ela rodou no iPhone em 17 Reels diferentes e não acertou mais que as regras em primeiro lugar.
 
 | Medida | Só regras | Com a IA |
 | --- | --- | --- |
-| Certo em primeiro | 4 de 4 | 4 de 4 |
-| Títulos certos encontrados | 9 de 12 | 10 de 12 |
-| Salvou errado | 0 | 0 |
+| No teste do iPhone, com as regras antigas: certo em primeiro (10 de um título) | 7 | 7 |
+| Salvou errado | 1 | 0 |
+| Com as regras corrigidas: certo em primeiro | 10 | 9 |
+| Salvou sozinho o certo | 9 | 8 |
+| Títulos achados nas listas (33) | 32 | 31 |
 
-- A IA **leu** 11 dos 12 nomes. A conferência do app recusou 2 nomes certos e ligou outro ao filme errado de mesmo nome.
-- Em um Reel em inglês, ela respondeu um nome que não existe. A conferência recusou.
-- Levou de 2 a 12 segundos por Reel. Memória e bateria não foram medidas.
-- Um dos 4 Reels já fazia parte dos 109 usados para ajustar as regras, o que favorece as regras.
-- As respostas certas são as que a pessoa confirmou no app, completadas pela leitura das duas listas.
+- As linhas com as regras corrigidas usam a resposta que a IA já tinha dado, sem rodá-la de novo.
+- Com as regras antigas, a IA evitou um salvamento errado e achou um título de lista a mais. As regras novas já fazem as duas coisas.
+- Com as regras novas, ela atrapalha: põe "Os Vingadores", de 1961, na frente de "Vingadores: Doutor Destino".
+- As regras foram corrigidas vendo estes Reels, o que as favorece. Vale repetir a comparação com Reels novos.
 
-A IA **continua sem participar de nenhuma decisão**. O próximo passo é repetir o teste com uns 15 Reels variados.
-
-O teste também mostrou dois erros de leitura que só acontecem no iPhone, ainda não corrigidos: "4." lido como "4%" esconde o item da lista, e "Netflix" lido como "Nettix" impede separar a plataforma do nome.
+A tela de teste continua no app, e a IA continua sem participar de nenhuma decisão.
 
 ## O que já foi feito e verificado
 
@@ -30,7 +29,7 @@ O teste também mostrou dois erros de leitura que só acontecem no iPhone, ainda
 | Título que não está no Reel ou não existe no TMDB | É recusado. Testes automáticos |
 | Título deduzido só pelo enredo | Nunca passa do limite de salvar. Testes automáticos |
 | Texto longo demais para o modelo | Tenta de novo com metade. Testes automáticos |
-| Qualidade das respostas em português | Vista em 4 Reels no iPhone |
+| Qualidade das respostas em português | Vista em 17 Reels no iPhone |
 | Tempo | De 2 a 12 segundos, em 4 Reels no iPhone |
 | Memória e bateria | **Não verificadas** |
 

@@ -65,8 +65,8 @@ export async function runLab(links: SharedLink[], d: LabDeps): Promise<LabReport
     d.onProgress?.(rows.length, links.length);
     const truth = link.status === 'linked' ? link.titleKeys : [];
     const sources = sourcesOf(link);
-    // Sem correções anteriores: elas já conhecem a resposta e favoreceriam as regras.
-    const options = { popular: d.popular, corrections: [] };
+    // Como na fila do app, com a busca por som. Sem correções anteriores: elas já conhecem a resposta e favoreceriam as regras.
+    const options = { popular: d.popular, corrections: [], bySound: true };
     const rules = await identify(sources, d.catalog, options);
     const { verdict, error, ms } = await readWithAi(sources, d.ai, d.catalog);
     const mixed = verdict && withAi(rules.matches, verdict);

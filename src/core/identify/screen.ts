@@ -29,7 +29,7 @@ const SERVICE = '(?:netflix|h[be]o(?: ?max)?|max|prime ?video|amazon(?: prime)?(
 /** "Netflix", "Netflix e Prime Video", "YouTube, Lionsgate+". */
 const PLATFORM = new RegExp(`^\\W*(?:n[oa] )?${SERVICE}(?:\\s*(?:,|/|\\||\\be\\b|&)\\s*(?:n[oa] )?${SERVICE})*\\W*$`, 'iu');
 const PLATFORM_WORD = /\s+(?:NETFLIX|HBO(?: MAX)?|PRIME VIDEO|DISNEY ?\+?|GLOBOPLAY|APPLE TV ?\+?|PARAMOUNT ?\+?|MUBI)$/u;
-const PLATFORM_TAIL = /\s*[([]\s*(?:netf|hb|max|prim|amaz|disn|glob|app|para|yout|mubi|tele|star|crun|look|cine)[^)\]]*[)\]]?\W*$/iu;
+const PLATFORM_TAIL = /\s*[([]\s*(?:net[ft]|hb|max|prim|amaz|disn|glob|app|para|yout|mubi|tele|star|crun|look|cine)[^)\]]*[)\]]?\W*$/iu;
 /** Siglas e destaques que aparecem em maiúsculas sem ser nome de obra. */
 const SHOUTED = new Set('hbo tv cgi eua usa imdb ia pt br ok wifi led oled gps dna fbi cia nba ceo rj sp mg dc spoiler spoilers atencao cuidado parte final'.split(' '));
 
@@ -195,7 +195,7 @@ function countdown(frames: string[][]): Listed | null {
 const CONNECTOR = /^(?:a|o|as|os|e|é|de|da|do|das|dos|em|no|na|ao|à|the|of|and|in|to|\d+)[:,]?$/iu;
 /** "assista", "se chama", "o nome é": o que vem depois é a obra recomendada. */
 const PRESENTS =
-  /(?:assist(?:a|am|e|i|ir)(?: agora| logo| ent[aã]o)?|se chama|chamad[oa]|nome (?:d\p{L}+ (?:\p{L}+ )?)?[eé]|digit[ea]|procur[ea] por|d[eê] uma chance (?:a|para|pra))(?: (?:a|o|ao|à|em|por|filme|s[eé]rie))*\s*[:"“'‘]?$/iu;
+  /(?<![\p{L}\p{N}@._])(?:assist(?:a|am|e|i|ir)(?: agora| logo| ent[aã]o)?|se chama|chamad[oa]|nome (?:d\p{L}+ (?:\p{L}+ )?)?[eé]|digit[ea]|procur[ea] por|d[eê] uma chance (?:a|para|pra))(?: (?:a|o|ao|à|em|por|filme|s[eé]rie))*\s*[:"“'‘]?$/iu;
 /** "no filme A PRAIA": é nome de obra, mas pode ser só uma das citadas. */
 const OF_KIND = /(?:^|\s)(?:o|a|do|da|no|na|nov[oa]|ess[ea]|est[ea]) (?:filme|s[eé]rie|miniss[eé]rie)(?: chamad[oa])?\s*[:"“'‘]?$/iu;
 /** "Eu já te falo o nome": o que aparece depois, em destaque, é a resposta. */
@@ -293,10 +293,19 @@ const signsOf = (lines: Line[], total: number): string[] =>
 const matching = (signs: string[]) => (line: string) => signs.some((s) => similarity(s, line) >= 0.5 || (flat(line).length >= 3 && flat(s).includes(flat(line))));
 const scenery = (lines: Line[], total: number) => matching(signsOf(lines, total));
 
+/** "4% A Onda", "1% Bastardos Inglórios": o iPhone lê o ponto da lista como "%". Só vale ao lado de outros itens numerados. */
+function percents(raw: string): string {
+  const items = new Set([...raw.matchAll(/^\W{0,2}(\d{1,2})\s?[.)]\s*\p{Lu}/gmu)].map((m) => m[1]));
+  return items.size >= 2 ? raw.replace(/^(\W{0,2}\d)\s?%(?=\s*\p{Lu}\p{L}*(?:\s|$))/gmu, '$1.') : raw;
+}
+
+/** Títulos das fileiras de um serviço de streaming: os cartazes ali são do catálogo, e não do assunto. */
+const SHELF = /^(?:comece pelas novidades|continu(?:e|ar) assistindo|(?:.* )?para voce assistir|porque voce assistiu.*|adicionad[oa]s recentemente|mais assistid[oa]s|top 10 (?:hoje|no brasil|no pais|em \w+).*)$/;
+
 /** Lê o texto de um vídeo quadro a quadro. null = texto sem separação de quadros (print, versão antiga). */
 export function readScreen(raw: string): Screen | null {
   if (!raw.includes(FRAME)) return null;
-  let frames = raw.split(FRAME).map((f) => f.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => normalize(l).length >= 1 || /^\W{0,2}\d/.test(l)));
+  let frames = percents(raw).split(FRAME).map((f) => f.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => normalize(l).length >= 1 || /^\W{0,2}\d/.test(l)));
   // Se algum quadro mostra o perfil, um contador só já indica a entrada ou a saída dele.
   const isProfile = frames.some((f) => views(f) >= 2) ? (f: string[]) => views(f) >= 1 : () => false;
   const profile = frames.filter(isProfile);
@@ -307,6 +316,9 @@ export function readScreen(raw: string): Screen | null {
     const often = (line: string) => others.filter((f) => f.some((l) => flat(l) === flat(line))).length >= 2;
     frames = others.map((f) => f.filter((l) => !covers.has(flat(l)) || MARKER.test(l) || often(l)));
   }
+
+  const browsing = (f: string[]) => f.some((l) => SHELF.test(normalize(l))) && f.length >= 6;
+  if (!frames.every(browsing)) frames = frames.filter((f) => !browsing(f));
 
   // Placas do cenário, para não emendar um pedaço delas no nome de um item.
   const outside = frames.filter((f) => f.filter((l) => MARKER.test(l)).length < 2);
@@ -358,7 +370,9 @@ export function readScreen(raw: string): Screen | null {
   });
 
   // Legenda animada, uma palavra em maiúsculas por vez: "LAURA", "HOTEL", "FINALMENTE". Ali, maiúsculas não destacam nada.
-  const flashing = new Set(plain.filter((e) => !fixed.has(e.text) && !e.text.includes(' ') && isShouted(e.text)).map((e) => normalize(e.text)));
+  // Num cartaz, outras linhas em maiúsculas acompanham a palavra: "GEORGE" + "FOREMAN" + "SUA HISTÓRIA".
+  const alone = (e: Line) => plain.filter((o) => o.frame === e.frame && !fixed.has(o.text) && isShouted(o.text) && letters(o.text).length >= 3).length <= 1;
+  const flashing = new Set(plain.filter((e) => !fixed.has(e.text) && !e.text.includes(' ') && isShouted(e.text) && alone(e)).map((e) => normalize(e.text)));
   const karaoke = flashing.size >= Math.max(6, frames.length * 0.25);
   if (karaoke) seen.splice(0, seen.length, ...seen.filter((s) => s.named));
 

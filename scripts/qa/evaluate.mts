@@ -1,17 +1,16 @@
 // Passa os Reels de teste pela fila e pelo banco reais do app e compara com a resposta certa.
 // Uso: npx tsx scripts/qa/evaluate.mts <rótulo> [--voz etiqueta] [--so codigos.txt] [--gabarito arquivo.json] [--tmdb] [--sem-extras] [--sem-som] [--reserva etiqueta] [--detalhes]
 // --tmdb usa o TMDB real, com a chave de .env.local. As respostas ficam guardadas em qa-local/tmdb-cache.
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { cleanTranscript } from '../../src/core/identify/transcript';
 import type { QueueDeps } from '../../src/core/identify/queue';
 import type { ReelPage } from '../../src/core/share/reel-page';
 import { normalize, similarity } from '../../src/core/text';
-import { TmdbClient } from '../../src/core/tmdb/client';
 import { parseKey, type TitleKey } from '../../src/core/types';
 import { openStore } from '../../tests/helpers';
 import { setup } from '../../tests/queue-setup';
+import { cachedTmdb } from './cached-tmdb';
 import { localTmdb } from './local-tmdb';
 
 const args = process.argv.slice(2);
@@ -38,27 +37,9 @@ let catalog: QueueDeps['catalog'] = local;
 let popular = async () => local.popular;
 let calls = 0;
 if (flag('--tmdb')) {
-  if (existsSync('.env.local')) process.loadEnvFile('.env.local');
-  const token = process.env.TMDB_TOKEN ?? process.env.EXPO_PUBLIC_TMDB_TOKEN;
-  if (!token) throw new Error('Falta a chave do TMDB em .env.local (TMDB_TOKEN=...).');
-  mkdirSync('qa-local/tmdb-cache', { recursive: true });
-  const client = new TmdbClient({
-    credential: () => token,
-    fetch: (async (url: string, init: RequestInit) => {
-      // O nome do arquivo não pode conter a chave.
-      const id = createHash('sha256').update(url.replace(/api_key=[^&]*/, '')).digest('hex').slice(0, 24);
-      const path = `qa-local/tmdb-cache/${id}.json`;
-      if (existsSync(path)) return new Response(readFileSync(path, 'utf8'));
-      calls++;
-      const response = await fetch(url, init);
-      if (!response.ok) return response;
-      const body = await response.text();
-      writeFileSync(path, body);
-      return new Response(body);
-    }) as unknown as typeof fetch,
-  });
-  catalog = client;
-  popular = async () => (await Promise.all((['movie', 'tv'] as const).flatMap((m) => [1, 2, 3, 4, 5, 6, 7, 8].map((page) => client.discover(m, { sort_by: 'vote_count.desc', page }))))).flat().map((t) => ({ title: t.title, original: t.originalTitle, mediaType: t.mediaType, year: t.year }));
+  const real = cachedTmdb(() => calls++);
+  catalog = real.client;
+  popular = real.popular;
 }
 
 // --------------------------------------------------------------- comparação

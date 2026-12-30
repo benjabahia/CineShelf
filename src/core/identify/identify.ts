@@ -42,6 +42,8 @@ export interface IdentifyOptions {
 
 /** Soar parecido não prova nada: abaixo do limite de salvar, mesmo com elenco e tema a favor. */
 const SOUND_ONLY = 0.7;
+/** "Vingadores" na legenda e "vingadores doutor de steam" na fala: a escrita apoia o som. */
+const SOUND_ECHOED = 0.82;
 /** O que um nome visto só na tela precisa valer para dispensar outra confirmação. */
 const CLEAR_SCREEN = 0.88;
 const MAX_QUERIES = 12;
@@ -82,7 +84,7 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
     const loose = new Set(clues.titles.filter((t) => t.strength < 0.6).map((t) => t.text));
     matches = matches.filter((m) => m.via !== 'title' || !loose.has(m.clue));
   }
-  matches = settleNamesakes(preferWhole(matches, sources), clues);
+  matches = settleNamesakes(preferExact(preferWhole(matches, sources)), clues);
   // "Piores de 2026" com um filme de 2006: pode ser o nome de uma continuação cortado na tela.
   const { year } = clues;
   if (clues.announced && year) {
@@ -102,6 +104,8 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
   const shown = new Set(matches.filter((m) => !m.incidental && written.has(m.clue) && Math.max(similarity(m.clue, m.title.title), similarity(m.clue, m.title.originalTitle)) >= 0.9).map((m) => m.clue)).size >= 4;
   const listing = shown || !!clues.announced && !(clues.single && new Set(matches.filter((m) => !m.incidental && m.level !== 'low').map((m) => m.title.key)).size === 1 && matches.some((m) => m.named && m.level === 'high'));
   if (!listing) matches = matches.map((m) => (m.level === 'high' && !grounded(m, clues, sources, people) ? { ...m, confidence: AUTO - 0.01, level: 'medium' as const } : m));
+  // Quem perdeu a certeza também perde o primeiro lugar.
+  if (!listing) matches = [...matches].sort((a, b) => Number(a.incidental) - Number(b.incidental) || b.confidence - a.confidence);
   // Outra obra, de nome inteiro na legenda, disputa com a primeira: quem decide é a pessoa.
   if (!listing && decide(matches, listing) === 'auto') {
     const best = matches.filter((m) => !m.incidental).sort((a, b) => Number(!!b.named && b.level === 'high') - Number(!!a.named && a.level === 'high'))[0]!;
@@ -110,7 +114,9 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
     if (rival) matches = matches.map((m) => (m === best ? { ...m, confidence: AUTO - 0.01, level: 'medium' as const } : m));
   }
   if (decide(matches, listing) === 'auto') matches = [...matches].sort((a, b) => Number(a.incidental) - Number(b.incidental) || Number(!!b.named && b.level === 'high') - Number(!!a.named && a.level === 'high'));
-  const kind = decide(matches, listing);
+  let kind = decide(matches, listing);
+  // "Esse filme", várias vezes, e nenhuma lista anunciada: as opções são dúvidas sobre uma obra só.
+  if (kind === 'list' && !listing && clues.single && new Set(matches.filter((m) => !m.incidental && m.level === 'high').map((m) => m.clue)).size < 2) kind = 'review';
   const sure = new Set(matches.filter((m) => m.level === 'high' && !m.incidental).map((m) => m.title.key)).size;
   const complete = kind === 'auto' || (kind === 'list' && sure >= (clues.announced?.total ?? 2));
   return { kind, complete, matches, suggestedQuery: titles.find((t) => !t.incidental)?.text ?? '' };
@@ -170,6 +176,19 @@ function preferWhole(matches: Match[], sources: Source[]): Match[] {
   });
 }
 
+/** "Grey's Anatomy" é a série, e não "Grey's Anatomy: B-Team", quando a de nome exato é de longe a mais conhecida. */
+function preferExact(matches: Match[]): Match[] {
+  const bare = (s: string) => normalize(s).replace(/^(?:o|a|os|as|the) /, '');
+  const exact = (m: Match) => [m.title.title, m.title.originalTitle].some((t) => bare(t) === bare(m.clue));
+  return matches.map((m) => {
+    if (m.via !== 'title' || m.incidental || m.confidence < AUTO || exact(m)) return m;
+    const whole = matches.find((o) => o !== m && o.clue === m.clue && !o.incidental && o.confidence >= m.confidence && exact(o) && o.title.popularity >= 10 * m.title.popularity);
+    if (!whole) return m;
+    const confidence = Math.min(m.confidence, AUTO - 0.02, whole.confidence - MARGIN - 0.02);
+    return { ...m, confidence, level: levelOf(confidence) };
+  });
+}
+
 /** O Reel cita alguém do elenco e, em outro ponto, o nome inteiro de uma obra dessa pessoa. */
 async function fromFilmography(sources: Source[], people: FoundPerson[], tmdb: Catalog): Promise<Match[]> {
   const found = new Map<string, Match>();
@@ -206,8 +225,11 @@ function settleNamesakes(matches: Match[], clues: Clues): Match[] {
     if (same.length < 2 || same.some((m) => m.confirmed)) continue;
     same.sort((a, b) => b.title.popularity - a.title.popularity);
     const dated = clues.year ? same.filter((m) => m.title.year === clues.year) : [];
-    const winner = dated.length === 1 ? dated[0]! : same[0]!;
-    const clear = dated.length === 1 || winner.title.popularity >= 3 * same[1]!.title.popularity;
+    // "A Onda" do professor e "A Onda" do tsunami: a história contada no Reel separa as duas.
+    const told = same.map((m) => ({ m, n: overlapOf(clues, m.title.overview) })).sort((a, b) => b.n - a.n);
+    const story = told[0]!.n >= 3 && told[0]!.n >= 2 * told[1]!.n ? told[0]!.m : null;
+    const winner = dated.length === 1 ? dated[0]! : (story ?? same[0]!);
+    const clear = dated.length === 1 || !!story || winner.title.popularity >= 3 * same[1]!.title.popularity;
     if (clear || clues.announced) for (const m of same) if (m !== winner) lower.add(m);
   }
   return matches.map((m) => (lower.has(m) ? { ...m, confidence: Math.min(m.confidence, 0.66), level: 'low' as const } : m));
@@ -232,7 +254,12 @@ function tidyList(matches: Match[], clues: Clues): Match[] {
   const strength = new Map(clues.titles.map((t) => [t.text, t.strength]));
   const clear = matches.filter((m) => m.level !== 'low' && (strength.get(m.clue) ?? 1) >= 0.6).length >= 2;
   const perClue = new Map<string, number>();
-  return [...matches]
+  // Com todas as posições da lista preenchidas, um nome fora delas foi só citado: "representando a Game of Thrones".
+  const placed = new Map(clues.titles.flatMap((t) => (t.position ? [[t.text, t.position] as const] : [])));
+  const filled = new Set(matches.filter((m) => m.level !== 'low' && placed.has(m.clue)).map((m) => placed.get(m.clue)));
+  const full = !!clues.announced?.total && clues.announced.total >= 3 && filled.size >= Math.ceil(0.9 * clues.announced.total);
+  return matches
+    .map((m) => (full && m.level === 'high' && m.via === 'title' && !placed.has(m.clue) && !m.named ? { ...m, confidence: AUTO - 0.02, level: 'medium' as const } : m))
     .sort((a, b) => b.confidence - a.confidence || b.title.popularity - a.title.popularity)
     .filter((m) => {
       if (m.via !== 'title' || m.incidental) return true;
@@ -316,6 +343,8 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
       const found = () => spent || results.some((t) => rate(t).score >= 0.68);
       if (clue.strength >= 0.7 && !found()) results = [...(await searchLinking(clue, tmdb)), ...results];
       if ((clue.strength >= 0.7 || /\b(?:parte|part|vol(?:ume)?)\.? \d/iu.test(clue.text)) && !found()) results = [...(await searchLoose(clue, tmdb)), ...results];
+      // "OALFAIATE DO PANAMA": o artigo grudou na palavra.
+      if (clue.sources.includes('ocr') && /^[OA]\p{Lu}{4}/u.test(clue.text) && !found()) results = [...(await tmdb.search(`${clue.text[0]} ${clue.text.slice(1)}`)).slice(0, 5), ...results];
       if (!found()) results = [...(await searchBlend(clue, tmdb)), ...results];
       if (clue.original && !found()) results = [...(await tmdb.search(clue.original)).slice(0, 5), ...results];
       if (clue.strength >= 0.7 && !found()) results = [...results, ...(await searchMisspelled(clue, tmdb))];
@@ -327,7 +356,7 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
         scored = scored.map((s, i) => (i ? s : { ...s, score: scoreTitle(clue, s.title, clues.mediaType, otherTitles) }));
       }
       for (let { title, score } of scored) {
-        if (clue.sound) score = Math.min(score, SOUND_ONLY);
+        if (clue.sound) score = clue.echoed && score >= SOUND_ONLY ? SOUND_ECHOED : Math.min(score, SOUND_ONLY);
         if (score < REVIEW) continue;
         if (clue.incidental) compared.add(title.key);
         else if (clue.strength >= 0.7 && score >= 0.68) presented.add(title.key);

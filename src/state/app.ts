@@ -6,6 +6,7 @@ import { contextOverlap, type Correction, type CorrectionKind } from '@/core/ide
 import { runLab, type LabReport } from '@/core/identify/lab';
 import { describeMistake } from '@/core/identify/mistakes';
 import { isWorking, resultMessage } from '@/core/identify/messages';
+import { popularTitles } from '@/core/identify/popular';
 import { IdentificationQueue, type QueueResult } from '@/core/identify/queue';
 import { parseShare } from '@/core/share/parse-share';
 import { syncAll } from '@/core/sync/engine';
@@ -57,7 +58,7 @@ export interface Snapshot {
 }
 
 type AddOptions = { libraryId?: string };
-const POPULAR_FOR = 30 * DAY;
+const POPULAR_FOR = 7 * DAY;
 
 /** Orquestra banco, TMDB e sincronização. A interface só lê `snapshot` e chama métodos. */
 class CineShelf {
@@ -296,7 +297,7 @@ class CineShelf {
     void this.queue.run().catch((error: unknown) => console.warn('[identificação] fila interrompida:', error));
   }
 
-  /** Títulos mais votados do TMDB: corrigem grafias e acham nomes em falas. Renovados uma vez por mês. */
+  /** Títulos conhecidos e lançamentos do TMDB: corrigem grafias e acham nomes em falas. Renovados toda semana. */
   private popular(): Promise<PopularTitle[]> {
     this.popularList ??= this.loadPopular().catch(() => {
       this.popularList = null;
@@ -306,18 +307,13 @@ class CineShelf {
   }
 
   private async loadPopular(): Promise<PopularTitle[]> {
-    const saved = await this.store.setting('popular');
+    const saved = await this.store.setting('popular-2');
     if (saved) {
       const cache = JSON.parse(saved) as { at: number; list: PopularTitle[] };
       if (cache.at > Date.now() - POPULAR_FOR) return cache.list;
     }
-    const pages = await Promise.all(
-      (['movie', 'tv'] as const).flatMap((media) =>
-        [1, 2, 3, 4, 5, 6, 7, 8].map((page) => this.tmdb.discover(media, { sort_by: 'vote_count.desc', page })),
-      ),
-    );
-    const list = pages.flat().map((t) => ({ title: t.title, original: t.originalTitle, mediaType: t.mediaType, year: t.year }));
-    if (list.length) await this.store.setSetting('popular', JSON.stringify({ at: Date.now(), list }));
+    const list = await popularTitles(this.tmdb);
+    if (list.length) await this.store.setSetting('popular-2', JSON.stringify({ at: Date.now(), list }));
     return list;
   }
 

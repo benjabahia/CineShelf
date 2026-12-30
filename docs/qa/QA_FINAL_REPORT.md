@@ -2,6 +2,8 @@
 
 Noite de 29/12/2026, na branch `feat/precisao`. A `main` não foi alterada. O relatório da rodada da tarde está em [QA_FINAL_REPORT_PRIMEIRA_RODADA.md](QA_FINAL_REPORT_PRIMEIRA_RODADA.md).
 
+> **Atualização de 30/12/2026:** a versão foi instalada no iPhone, a [IA rodou em 4 Reels](QA_IA_COMPARISON.md) e a medição foi [repetida com o TMDB real](QA_TMDB_REAL.md). O texto abaixo é o da noite de 29/12.
+
 ## A. Resumo
 
 - **As metas não foram atingidas.** Em Reels nunca vistos, o título certo ficou em primeiro em 36 de 64 (56%). A meta é 90%.

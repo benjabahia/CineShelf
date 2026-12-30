@@ -6,7 +6,7 @@ import csv, json, sys
 args = sys.argv[1:]
 out = args.pop(args.index('--csv') + 1) if '--csv' in args else None
 args = [a for a in args if a != '--csv']
-VERSION = {'base-inicial': '2026.12.29-a', 'congelado-109': '2026.12.29-b', 'final': '2026.12.29-b', 'final-regras-antigas': '2026.12.29-a', 'd-109': '2026.12.29-d', 'd-final': '2026.12.29-d', 'd-grupo2': '2026.12.29-d', 'v3-109': '2026.12.29-c', 'v3-final': '2026.12.29-c', 'grupo2': '2026.12.29-c', 'grupo2-regras-antigas': '2026.12.29-a', 'grupo2-b': '2026.12.29-b'}
+VERSION = {'tmdb-109': '2026.12.29-d', 'tmdb-final': '2026.12.29-d', 'tmdb-grupo2': '2026.12.29-d', 'tmdb-antigas-109': '2026.12.29-a', 'tmdb-antigas-final': '2026.12.29-a', 'tmdb-antigas-grupo2': '2026.12.29-a', 'base-inicial': '2026.12.29-a', 'congelado-109': '2026.12.29-b', 'final': '2026.12.29-b', 'final-regras-antigas': '2026.12.29-a', 'd-109': '2026.12.29-d', 'd-final': '2026.12.29-d', 'd-grupo2': '2026.12.29-d', 'v3-109': '2026.12.29-c', 'v3-final': '2026.12.29-c', 'grupo2': '2026.12.29-c', 'grupo2-regras-antigas': '2026.12.29-a', 'grupo2-b': '2026.12.29-b'}
 pct = lambda a, b: f'{a}/{b} ({round(100 * a / b)}%)' if b else '-'
 
 def origin(r):

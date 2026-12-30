@@ -2,9 +2,23 @@
 
 ## Situação
 
-**A comparação ainda não tem resultado.** O modelo da Apple não roda no Windows, e o Mac do GitHub respondeu "aparelho não compatível". Só um iPhone com Apple Intelligence pode responder se a IA ajuda.
+**A IA funciona no iPhone, mas ainda não há Reels suficientes para decidir.** O primeiro teste em aparelho real foi em 30/12/2026, com 4 Reels diferentes: 2 listas de 5 filmes e 2 de um título.
 
-Por isso, a IA **não participa de nenhuma decisão do app**. O plano manda integrá-la só se superar as regras.
+| Medida | Só regras | Com a IA |
+| --- | --- | --- |
+| Certo em primeiro | 4 de 4 | 4 de 4 |
+| Títulos certos encontrados | 9 de 12 | 10 de 12 |
+| Salvou errado | 0 | 0 |
+
+- A IA **leu** 11 dos 12 nomes. A conferência do app recusou 2 nomes certos e ligou outro ao filme errado de mesmo nome.
+- Em um Reel em inglês, ela respondeu um nome que não existe. A conferência recusou.
+- Levou de 2 a 12 segundos por Reel. Memória e bateria não foram medidas.
+- Um dos 4 Reels já fazia parte dos 109 usados para ajustar as regras, o que favorece as regras.
+- As respostas certas são as que a pessoa confirmou no app, completadas pela leitura das duas listas.
+
+A IA **continua sem participar de nenhuma decisão**. O próximo passo é repetir o teste com uns 15 Reels variados.
+
+O teste também mostrou dois erros de leitura que só acontecem no iPhone, ainda não corrigidos: "4." lido como "4%" esconde o item da lista, e "Netflix" lido como "Nettix" impede separar a plataforma do nome.
 
 ## O que já foi feito e verificado
 
@@ -16,8 +30,9 @@ Por isso, a IA **não participa de nenhuma decisão do app**. O plano manda inte
 | Título que não está no Reel ou não existe no TMDB | É recusado. Testes automáticos |
 | Título deduzido só pelo enredo | Nunca passa do limite de salvar. Testes automáticos |
 | Texto longo demais para o modelo | Tenta de novo com metade. Testes automáticos |
-| Qualidade das respostas em português | **Não verificada** |
-| Tempo, memória e bateria | **Não verificados** |
+| Qualidade das respostas em português | Vista em 4 Reels no iPhone |
+| Tempo | De 2 a 12 segundos, em 4 Reels no iPhone |
+| Memória e bateria | **Não verificadas** |
 
 ## Como fazer o teste no iPhone
 

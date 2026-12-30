@@ -11,10 +11,10 @@ Arquivo de retomada. Quem continuar deve ler este arquivo antes do histórico da
 | Etapa | Situação |
 | --- | --- |
 | 1 e 2. Auditoria e recuperação | Feitas |
-| 3. TMDB real | **Falta a chave**, que só o dono do projeto pode criar |
+| 3. TMDB real | [Feito](QA_TMDB_REAL.md) em 30/12/2026 |
 | 4. Exportar diagnóstico | Feito e testado no computador |
 | 5. Linha de base | [Feita](QA_BASELINE.md), com o catálogo local |
-| 6 a 9. IA da Apple | [Pronta para comparar](QA_IA_COMPARISON.md). Depende do iPhone. Não integrada |
+| 6 a 9. IA da Apple | [Pronta para comparar](QA_IA_COMPARISON.md). Rodou em 4 Reels no iPhone; faltam uns 15. Não integrada |
 | 10 a 12. Voz, som e idioma | [Medidos](QA_TRANSCRIPTION.md). Só o som entrou |
 | 13. Transcrição da Apple | Compila. Depende do iPhone |
 | 14. Confiança | Feita. Exige confirmação para salvar sozinho |
@@ -27,6 +27,6 @@ Arquivo de retomada. Quem continuar deve ler este arquivo antes do histórico da
 
 ## Próxima ação
 
-1. Colocar a chave do TMDB em `.env.local` e rodar `npx tsx scripts/qa/evaluate.mts tmdb-real --tmdb`.
-2. Instalar o `.ipa` novo e rodar **Ajustes → Teste da IA do iPhone**.
+1. Compartilhar uns 15 Reels variados no iPhone e repetir **Ajustes → Teste da IA do iPhone**.
+2. Corrigir os erros listados em [QA_TMDB_REAL.md](QA_TMDB_REAL.md) e em [QA_IA_COMPARISON.md](QA_IA_COMPARISON.md). O dono do projeto pediu para esperar o passo 1.
 3. Só integrar a IA se ela superar as regras. Depois, medir com Reels inéditos novos.

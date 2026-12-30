@@ -6,8 +6,8 @@ Escrito em 29/12/2026 e executado na mesma noite. As seções 1 a 7 são o plano
 
 | Ideia | Situação |
 | --- | --- |
-| 1. TMDB real e diagnóstico | Diagnóstico pronto. **Falta a chave do TMDB** |
-| 2. IA do iPhone | Pronta para comparar em **Ajustes → Teste da IA do iPhone**. Sem resultado até rodar no aparelho. Não participa de nenhuma decisão |
+| 1. TMDB real e diagnóstico | Diagnóstico pronto. [Medição com o TMDB real](qa/QA_TMDB_REAL.md) feita em 30/12/2026: 55% em primeiro, e quase todos os erros são do app |
+| 2. IA do iPhone | Pronta para comparar em **Ajustes → Teste da IA do iPhone**. Rodou em 4 Reels no iPhone: [promissora em listas](qa/QA_IA_COMPARISON.md), ainda sem prova. Não participa de nenhuma decisão |
 | 3. Transcrição | Som entrou, só para sugerir. Modelo maior e português fixo foram medidos e não entraram. A da Apple depende do iPhone |
 | 4. Salvar com segurança | Entrou: salvar sozinho agora exige confirmação |
 | 5. Aprender com o uso | Entrou: cada correção registra o tipo de erro no aparelho |

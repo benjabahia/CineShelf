@@ -81,6 +81,10 @@ const MIGRATIONS: string[] = [
     created_at INTEGER NOT NULL
   );
   `,
+  `
+  ALTER TABLE links ADD COLUMN trace TEXT;
+  ALTER TABLE corrections ADD COLUMN detail TEXT;
+  `,
 ];
 
 export async function migrate(db: Db): Promise<void> {

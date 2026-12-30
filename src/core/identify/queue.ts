@@ -5,6 +5,7 @@ import { TmdbError } from '../tmdb/client';
 import type { LinkMethod, LinkPhase, SharedLink, SharedMedia, Title, TitleKey } from '../types';
 import type { PopularTitle, Source } from './clues';
 import { identify, type Catalog, type Identification } from './identify';
+import { ALGORITHM, explainDecision, recorded, traced, type Trace, type TracedQuery } from './trace';
 
 /** Leitura local de imagem e som. null = o aparelho não tem o recurso, ou o modelo não foi baixado. */
 export interface MediaReader {
@@ -108,11 +109,23 @@ export class IdentificationQueue {
       }
 
       const sources: Source[] = [];
+      const trace: Trace = { algorithm: ALGORITHM, stages: [] };
       let result: Identification = { kind: 'none', complete: false, matches: [], suggestedQuery: '' };
       const analyse = async () => {
         await step('tmdb');
         const [popular, corrections] = await Promise.all([this.d.popular(), this.d.store.corrections()]);
-        result = await identify(sources, this.d.catalog, { popular, corrections });
+        const queries: TracedQuery[] = [];
+        const start = this.now();
+        result = await identify(sources, recorded(this.d.catalog, queries), { popular, corrections });
+        trace.stages.push({
+          sources: sources.map((s) => s.kind),
+          kind: result.kind,
+          complete: result.complete,
+          why: explainDecision(result),
+          candidates: result.matches.map(traced),
+          queries,
+          ms: this.now() - start,
+        });
       };
 
       let page: ReelPage | null = null;
@@ -206,6 +219,7 @@ export class IdentificationQueue {
       const current = await this.d.store.link(link.id);
       if (!current || current.status !== 'pending') return;
 
+      await this.d.store.saveTrace(link.id, trace);
       const main = result.matches.filter((m) => !m.incidental);
       if (main.some((m) => m.via === 'context')) methods.add('context');
       if (result.matches.some((m) => m.reasons.some((r) => r.startsWith('Você')))) methods.add('learned');

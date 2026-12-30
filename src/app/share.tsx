@@ -13,6 +13,7 @@ import { app } from '@/state/app';
 import { useApp } from '@/state/hooks';
 import { toast, toastError } from '@/state/toast';
 import { Button } from '@/ui/controls';
+import { DiagnosticButton } from '@/ui/diagnostic-button';
 import { success } from '@/ui/haptics';
 import { LinkProgress } from '@/ui/link-status';
 import { Poster } from '@/ui/poster';
@@ -216,6 +217,7 @@ function MoreClues({ link, onBusy }: { link: SharedLink; onBusy: (action: () => 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {canReadMedia && <Button label="Print ou vídeo" icon="image-outline" onPress={() => void onBusy(pick)} />}
         <Button label="Colar legenda" icon="clipboard-outline" kind="quiet" onPress={() => void onBusy(paste)} />
+        <DiagnosticButton linkId={link.id} />
       </View>
       {silent && (
         <Text style={type.small} onPress={() => router.push('/settings')} accessibilityRole="link">
@@ -277,6 +279,7 @@ function Done({ link, repeated, onReject }: { link: SharedLink; repeated: boolea
           />
         )}
         <Button label={single ? 'Não é este' : 'Corrigir'} kind="quiet" onPress={() => onReject(single ? first : null)} />
+        <DiagnosticButton linkId={link.id} />
       </View>
     </ScrollView>
   );

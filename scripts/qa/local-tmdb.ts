@@ -1,5 +1,5 @@
 // Imita a busca do TMDB sem chave. Códigos, nomes originais e popularidade são REAIS (lista diária pública do TMDB);
-// nomes brasileiros, elenco e direção vêm do Wikidata. Sinopse, votos e palavras-chave não existem aqui.
+// elenco e direção vêm do Wikidata; nomes brasileiros, da Wikipédia em português. Sinopse, votos e palavras-chave não existem aqui.
 import { existsSync, readFileSync } from 'node:fs';
 import type { Catalog, Person } from '../../src/core/identify/identify';
 import type { PopularTitle } from '../../src/core/identify/clues';
@@ -23,8 +23,15 @@ export function localTmdb({ extras = true } = {}): LocalTmdb {
   const all: Entry[] = [];
   const added = existsSync('qa-local/catalog/extras.json') && extras ? (JSON.parse(readFileSync('qa-local/catalog/extras.json', 'utf8')) as Record<string, Partial<Row>>) : {};
   for (const media of ['movie', 'tv'] as const) {
+    const brPath = `qa-local/catalog/br-${media}.json`;
+    const br = existsSync(brPath) ? (JSON.parse(readFileSync(brPath, 'utf8')) as Record<string, { br?: string; pt?: string; article: string }>) : {};
     const rows = JSON.parse(readFileSync(`qa-local/catalog/${media}.json`, 'utf8')) as Row[];
     for (const r of rows) {
+      const wiki = br[r.id];
+      if (wiki) {
+        r['pt-br'] = wiki.br ?? r['pt-br'] ?? (wiki.pt ? undefined : wiki.article);
+        r.alt = [...(r.alt ?? []), ...[wiki.pt, wiki.article].filter((x): x is string => !!x)];
+      }
       const extra = added[`${media}:${r.id}`];
       if (extra) Object.assign(r, extra, { extra: true });
       if (r.p < 0.15 && !r['pt-br'] && !extra) continue;

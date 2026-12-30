@@ -14,6 +14,7 @@ import {
   type TitleKey,
 } from '../types';
 import type { Correction } from '../identify/learning';
+import type { Trace } from '../identify/trace';
 import { transaction, type Db, type SqlValue } from './db';
 import { migrate } from './schema';
 
@@ -372,6 +373,16 @@ export class Store {
         await this.db.run('INSERT OR IGNORE INTO link_titles (link_id, title_key) SELECT id, ? FROM links WHERE id = ?', [key, id]);
       }
     });
+  }
+
+  /** Registro da análise, usado só no diagnóstico. Fica fora de links() porque é grande. */
+  async saveTrace(id: string, trace: Trace): Promise<void> {
+    await this.db.run('UPDATE links SET trace = ? WHERE id = ?', [JSON.stringify(trace), id]);
+  }
+
+  async trace(id: string): Promise<Trace | null> {
+    const [row] = await this.db.all<{ trace: string | null }>('SELECT trace FROM links WHERE id = ?', [id]);
+    return row?.trace ? (JSON.parse(row.trace) as Trace) : null;
   }
 
   async deleteLink(id: string): Promise<void> {

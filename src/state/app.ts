@@ -4,6 +4,7 @@ import { recommend, type Recommendation } from '@/core/recommend/engine';
 import type { PopularTitle } from '@/core/identify/clues';
 import { contextOverlap, type Correction, type CorrectionKind } from '@/core/identify/learning';
 import { runLab, type LabReport } from '@/core/identify/lab';
+import { describeMistake } from '@/core/identify/mistakes';
 import { isWorking, resultMessage } from '@/core/identify/messages';
 import { IdentificationQueue, type QueueResult } from '@/core/identify/queue';
 import { parseShare } from '@/core/share/parse-share';
@@ -383,6 +384,7 @@ class CineShelf {
       wrongTitle: replaces?.title ?? null,
       right,
       createdAt: Date.now(),
+      detail: describeMistake(link, await this.store.trace(link.id), right, replaces?.title ?? null),
     });
   }
 

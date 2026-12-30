@@ -3,6 +3,8 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, StyleSheet, Text, View } from 'react-native';
 import { isWorking, methodsLabel, phaseLabel } from '@/core/identify/messages';
+import { MISTAKE_LABEL, mistakePatterns } from '@/core/identify/mistakes';
+import { ALGORITHM } from '@/core/identify/trace';
 import type { SharedLink, Title } from '@/core/types';
 import { app } from '@/state/app';
 import { useApp } from '@/state/hooks';
@@ -90,6 +92,12 @@ export default function History() {
           <Text style={type.small}>
             Ajudam a reconhecer Reels parecidos. Ficam só neste aparelho e não afetam outras pessoas.
           </Text>
+          {mistakePatterns(corrections, ALGORITHM).map((p) => (
+            <Text key={p.type} style={type.tiny}>
+              {p.count === 1 ? '1 vez' : `${p.count} vezes`}: {MISTAKE_LABEL[p.type]}
+              {p.state === 'fixed' ? ' (não aconteceu mais nesta versão)' : p.state === 'returned' ? ' (tinha parado e voltou)' : ''}
+            </Text>
+          ))}
           {corrections.map((c) => (
             <View key={c.id} style={styles.row}>
               <View style={{ flex: 1, gap: 2 }}>

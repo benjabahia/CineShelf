@@ -1,6 +1,7 @@
 import { normalize } from '../text';
 import type { TitleKey, TitleSummary } from '../types';
 import { stemsOf } from './clues';
+import type { MistakeDetail } from './mistakes';
 import { AUTO, clamp, levelOf, type Match } from './score';
 
 /** wrong: trocou um título salvo; missed: nada foi achado; ambiguous: escolheu entre candidatos. */
@@ -15,6 +16,8 @@ export interface Correction {
   wrongTitle: string | null;
   right: TitleSummary;
   createdAt: number;
+  /** Correções feitas em versões anteriores não têm. */
+  detail?: MistakeDetail | null;
 }
 
 /** Palavras que caracterizam um texto, incluindo hashtags e nomes curtos. */

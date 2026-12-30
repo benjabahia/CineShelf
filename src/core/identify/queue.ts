@@ -134,6 +134,7 @@ export class IdentificationQueue {
         await step('reel');
         page = await this.d.reel.open(link.url!);
         closed = page === null;
+        trace.profile = page?.author ?? null;
         if (page?.caption) {
           methods.add('caption');
           // Guardada com a partilha: aparece no histórico e serve às correções.

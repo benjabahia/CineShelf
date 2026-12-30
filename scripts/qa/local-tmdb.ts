@@ -16,6 +16,8 @@ export interface LocalTmdb extends Catalog {
   find(name: string): { key: string; title: string; year: number | null; popularity: number }[];
 }
 
+/** Votos não estão na lista pública. Quase todo título pouco procurado tem menos de 20 votos no TMDB; os famosos, milhares. */
+const votes = (popularity: number) => Math.round(8 * popularity ** 1.6);
 const latin = (s?: string) => (s && /\p{Script=Latin}|^\d+$/u.test(s) ? s : undefined);
 
 /** `extras`: nomes brasileiros que faltam no Wikidata, completados à mão. São marcados para o relatório. */
@@ -58,7 +60,7 @@ export function localTmdb({ extras = true } = {}): LocalTmdb {
   const shown = (e: Entry) => e['pt-br'] ?? latin(e.mul) ?? e.o;
   const summary = (e: Entry): TitleSummary => ({
     key: makeKey(e.media, e.id), mediaType: e.media, tmdbId: e.id, title: shown(e), originalTitle: e.o, year: e.y ?? null, overview: '', poster: null, backdrop: null,
-    genreIds: [], voteAverage: 7, voteCount: Math.round(e.p * 60), popularity: e.p,
+    genreIds: [], voteAverage: 7, voteCount: votes(e.p), popularity: e.p,
   });
   const lookup = (idx: Map<string, number[]>, words: string[]) => {
     const lists = words.map((w) => idx.get(w));

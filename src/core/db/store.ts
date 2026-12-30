@@ -451,15 +451,15 @@ export class Store {
 
   async addCorrection(c: Correction): Promise<void> {
     await this.db.run(
-      'INSERT OR REPLACE INTO corrections (id, link_id, text, kind, wrong_key, wrong_title, right_title, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      [c.id, c.linkId, c.text.slice(0, 4000), c.kind, c.wrongKey, c.wrongTitle, JSON.stringify(c.right), c.createdAt],
+      'INSERT OR REPLACE INTO corrections (id, link_id, text, kind, wrong_key, wrong_title, right_title, created_at, detail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [c.id, c.linkId, c.text.slice(0, 4000), c.kind, c.wrongKey, c.wrongTitle, JSON.stringify(c.right), c.createdAt, c.detail ? JSON.stringify(c.detail) : null],
     );
   }
 
   async corrections(): Promise<Correction[]> {
     const rows = await this.db.all<{
       id: string; link_id: string; text: string; kind: Correction['kind'];
-      wrong_key: TitleKey | null; wrong_title: string | null; right_title: string; created_at: number;
+      wrong_key: TitleKey | null; wrong_title: string | null; right_title: string; created_at: number; detail: string | null;
     }>('SELECT * FROM corrections ORDER BY created_at DESC');
     return rows.map((r) => ({
       id: r.id,
@@ -470,6 +470,7 @@ export class Store {
       wrongTitle: r.wrong_title,
       right: JSON.parse(r.right_title) as Correction['right'],
       createdAt: r.created_at,
+      detail: r.detail ? (JSON.parse(r.detail) as Correction['detail']) : null,
     }));
   }
 

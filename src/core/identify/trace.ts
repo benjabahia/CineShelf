@@ -42,6 +42,8 @@ export interface TracedStage {
 
 export interface Trace {
   algorithm: string;
+  /** Perfil público que postou o Reel. */
+  profile?: string | null;
   stages: TracedStage[];
 }
 

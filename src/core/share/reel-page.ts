@@ -10,6 +10,7 @@ export interface ReelPage {
   imageUrl: string | null;
   isVideo: boolean;
   seconds: number | null;
+  author?: string | null;
 }
 
 export const DOWNLOAD_PREFIX = 'reel-';
@@ -84,11 +85,13 @@ export function parseReelPage(html: string): ReelPage | null {
   const video = [media, ...(Array.isArray(children) ? children.map((c) => at(c, 'node')) : [])].find((m) => typeof at(m, 'video_url') === 'string');
   const url = at(video, 'video_url');
   const seconds = at(video, 'video_duration');
+  const author = at(media, 'owner', 'username');
   return {
     caption: typeof caption === 'string' ? caption.trim() : '',
     videoUrl: ownMedia(url),
     imageUrl: cover(html) ?? ownMedia(at(media, 'display_url')),
     isVideo: !!url || /data-media-type="GraphVideo"/.test(html),
     seconds: typeof seconds === 'number' ? seconds : null,
+    author: typeof author === 'string' ? author : null,
   };
 }

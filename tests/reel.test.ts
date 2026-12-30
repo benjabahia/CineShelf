@@ -11,12 +11,13 @@ const page = (media: unknown) => `<html><script>{"contextJSON":${JSON.stringify(
 const caption = (text: string) => ({ edge_media_to_caption: { edges: [{ node: { text } }] } });
 
 test('página do Reel: legenda, vídeo e duração', () => {
-  assert.deepEqual(parseReelPage(page({ ...caption('Filme "Duna" 🎬\nassista'), video_url: VIDEO_URL, video_duration: 41.5 })), {
+  assert.deepEqual(parseReelPage(page({ ...caption('Filme "Duna" 🎬\nassista'), video_url: VIDEO_URL, owner: { username: 'perfil' }, video_duration: 41.5 })), {
     caption: 'Filme "Duna" 🎬\nassista',
     videoUrl: VIDEO_URL,
     imageUrl: null,
     isVideo: true,
     seconds: 41.5,
+    author: 'perfil',
   });
 });
 

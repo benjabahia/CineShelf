@@ -21,6 +21,7 @@ const config: ExpoConfig = {
     infoPlist: {
       CineShelfAppGroup: appGroup,
       CFBundleDevelopmentRegion: 'pt-BR',
+      NSSpeechRecognitionUsageDescription: 'Para ouvir, no próprio aparelho, o nome de filmes e séries nos Reels que você compartilha.',
       ITSAppUsesNonExemptEncryption: false,
     },
   },

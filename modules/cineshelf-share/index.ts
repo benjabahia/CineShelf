@@ -17,6 +17,11 @@ interface InboxModule {
   extractAudio(uri: string, maxSeconds: number): Promise<string | null>;
   beginWork(): Promise<void>;
   endWork(): Promise<void>;
+  /** Só no iPhone, e só em versões do app compiladas com a IA. */
+  aiStatus?(): Promise<string>;
+  aiRead?(instructions: string, prompt: string): Promise<string>;
+  /** null = o aparelho não tem a transcrição da Apple neste idioma. */
+  appleTranscribe?(uri: string, language: string, names: string[]): Promise<string | null>;
 }
 
 /** null no Expo Go e na web, onde o módulo não existe; o app continua abrindo. */

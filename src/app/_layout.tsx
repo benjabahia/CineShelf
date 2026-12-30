@@ -75,6 +75,7 @@ export default function RootLayout() {
           <Stack.Screen name="convite" options={{ presentation: 'modal' }} />
           <Stack.Screen name="account" options={{ presentation: 'modal' }} />
           <Stack.Screen name="history" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="lab" options={{ presentation: 'modal' }} />
           <Stack.Screen name="library/[id]" options={{ presentation: 'modal' }} />
         </Stack>
         <Toaster />

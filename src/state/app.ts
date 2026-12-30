@@ -3,6 +3,7 @@ import { Store } from '@/core/db/store';
 import { recommend, type Recommendation } from '@/core/recommend/engine';
 import type { PopularTitle } from '@/core/identify/clues';
 import { contextOverlap, type Correction, type CorrectionKind } from '@/core/identify/learning';
+import { runLab, type LabReport } from '@/core/identify/lab';
 import { isWorking, resultMessage } from '@/core/identify/messages';
 import { IdentificationQueue, type QueueResult } from '@/core/identify/queue';
 import { parseShare } from '@/core/share/parse-share';
@@ -24,6 +25,7 @@ import {
 import { AccountService, type Account, type Server } from '@/services/account';
 import { BUILD_CONFIG } from '@/services/config';
 import { openAppDatabase } from '@/services/database';
+import { hearWithApple, phoneAi } from '@/services/lab';
 import { cleanMedia, mediaReader } from '@/services/media';
 import { reelReader } from '@/services/reel';
 import { notify, prepareNotifications } from '@/services/notify';
@@ -422,6 +424,18 @@ class CineShelf {
     await this.store.updateLink(linkId, { phase: 'queued', attempts: 0, nextTryAt: 0, error: null });
     await this.reload();
     this.identifySoon();
+  }
+
+  /** Teste voluntário em Ajustes. Lê as pistas guardadas e não grava nada. */
+  async compareWithAi(links: SharedLink[], options: { hear: boolean; onProgress(done: number, total: number): void; stopped(): boolean }): Promise<LabReport> {
+    return runLab(links, {
+      catalog: this.tmdb,
+      ai: phoneAi,
+      popular: await this.popular(),
+      ...(options.hear && { apple: hearWithApple }),
+      onProgress: options.onProgress,
+      stopped: options.stopped,
+    });
   }
 
   async dismissLink(id: string): Promise<void> {

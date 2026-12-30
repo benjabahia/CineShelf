@@ -33,6 +33,16 @@ public class CineShelfInboxModule: Module {
       try await AudioTrack.extract(from: url, maxSeconds: maxSeconds)?.absoluteString
     }
 
+    AsyncFunction("aiStatus") { () -> String in AppleIntelligence.status() }
+
+    AsyncFunction("aiRead") { (instructions: String, prompt: String) async throws -> String in
+      try await AppleIntelligence.read(instructions: instructions, prompt: prompt)
+    }
+
+    AsyncFunction("appleTranscribe") { (url: URL, language: String, names: [String]) async throws -> String? in
+      try await AppleSpeech.transcribe(url, language: language, names: names)
+    }
+
     // O iOS concede cerca de 30 segundos depois que o app sai da tela. Não há garantia de mais.
     AsyncFunction("beginWork") { () -> Void in
       guard self.background == .invalid else { return }

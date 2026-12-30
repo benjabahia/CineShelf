@@ -11,6 +11,8 @@ Pod::Spec.new do |s|
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
   s.frameworks = 'AVFoundation', 'ImageIO', 'Vision'
+  # Só existe a partir do iOS 26: sem 'weak', o app não abriria em aparelhos mais antigos.
+  s.weak_frameworks = 'FoundationModels', 'Speech'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
   s.source_files = '**/*.swift'
 end

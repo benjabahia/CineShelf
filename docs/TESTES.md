@@ -11,7 +11,10 @@ Situação em 29/12/2026. Só está em "Verificado" o que foi executado de fato.
 | Leitura do Reel pelo link: legenda, vídeo, capa, Reel fechado, limite de acessos, vídeo apagado no fim | `npm test`, com páginas simuladas |
 | Abrir Reels públicos reais sem login, transcrever e identificar | No computador, com 109 Reels. Resultados e ressalvas em [qa/QA_FINAL_REPORT.md](qa/QA_FINAL_REPORT.md) |
 | Reel compartilhado só pelo link **dentro do iPhone**, com o TMDB real: título certo salvo sozinho | Um Reel, conferido por quem usa o app em 29/12/2026 |
-| Os 35 tipos de erro vistos em Reels reais, um teste para cada | `npm test` |
+| Os 51 tipos de erro vistos em Reels reais, com teste para cada um | `npm test` |
+| Exportar diagnóstico, só com confirmação da pessoa | `npm test`. O botão ainda não foi tocado em um aparelho |
+| Leitura pela IA do iPhone: pedido, resposta, títulos inventados, texto longo e aparelho sem IA | `npm test`, com respostas simuladas. O código nativo compila no Xcode |
+| Tipo de erro registrado a cada correção, e erro que volta | `npm test` |
 | Fila: retomada, sem internet, sem chave, limite de tentativas, sem duplicar, notas preservadas, decisão da pessoa prevalece | `npm test`, com SQLite real e leitura de mídia simulada |
 | Aprendizado com correções, e migração do banco e do backup da versão anterior | `npm test` |
 | Transcrição com o mesmo modelo do app: português, inglês, ruído, música, fala rápida, sem fala, silêncio e arquivo inválido | `npm run bench:speech` no computador, com vozes sintéticas. Resultados em [IDENTIFICACAO.md](IDENTIFICACAO.md) |
@@ -34,7 +37,10 @@ Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 
 | O quê | Como verificar |
 | --- | --- |
-| Leitura do Reel pelo link no iPhone com **outros Reels** | Roteiro do iPhone, passo 2 |
+| Leitura do Reel pelo link no iPhone com **outros Reels** | Roteiro do iPhone, passo 2, e o [roteiro de precisão](#roteiro-de-precisão-no-iphone) |
+| Apple Intelligence: se está disponível, se responde em português, tempo e memória | Roteiro de precisão, parte 3 |
+| Transcrição da Apple em português do Brasil | Roteiro de precisão, parte 3 |
+| Botão **Exportar diagnóstico** no aparelho | Roteiro de precisão, parte 2 |
 | Leitura de 40 quadros do vídeo inteiro, dentro do iPhone e do Android | Compartilhar um "top 10" e conferir se a lista vem completa |
 | Leitura de imagem (Vision e ML Kit) e extração de áudio de um vídeo | Roteiro do iPhone, passos 9 a 11. Só existem no aparelho |
 | Whisper dentro do app: download, velocidade e bateria | Roteiro do iPhone, passo 11 |
@@ -65,6 +71,55 @@ Instale conforme [INSTALACAO.md](INSTALACAO.md) e salve a chave do TMDB em Ajust
 12. **Aviso.** Durante a análise de um vídeo, vá para a tela de início. O aviso deve chegar em até 30 segundos; se não der tempo, a análise continua ao reabrir.
 13. **Lista.** Print de um Reel com vários filmes. Deve abrir a lista para marcar.
 14. **Correção.** Em um título identificado, toque em **Não é este** e escolha outro. Confira em **Recebidos → Suas correções**.
+
+## Roteiro de precisão no iPhone
+
+Leva uns 40 minutos. Use a versão nova do app e o Wi-Fi. **Antes de começar**, faça um backup em **Ajustes → Exportar**.
+
+### Parte 1: dez Reels diferentes
+
+Compartilhe um Reel de cada tipo e anote o que apareceu.
+
+| # | Tipo de Reel | Esperado | Resultado |
+| --- | --- | --- | --- |
+| 1 | Título escrito na legenda | Salva sozinho | |
+| 2 | Título só falado | Salva ou mostra entre as opções | |
+| 3 | Título só na tela | Mostra opção. Salva só se o vídeo apresentar o nome | |
+| 4 | Lista do tipo "top 10" | Abre a lista para marcar | |
+| 5 | Cita outro filme como comparação | O filme citado aparece desmarcado | |
+| 6 | Montagem com vários filmes | Mostra opções, sem salvar um filme errado | |
+| 7 | Nome em inglês falado por brasileiro | Mostra entre as opções | |
+| 8 | Só o enredo, sem o nome | Mostra opções ou diz que não achou | |
+| 9 | Continuação, como "Parte 2" | Não salva o primeiro filme | |
+| 10 | Não é sobre filme | Não salva nada | |
+
+### Parte 2: exportar o diagnóstico
+
+1. Em um Reel com resultado errado, abra a tela do resultado e toque em **Exportar diagnóstico**.
+2. Leia o aviso e confirme.
+3. Guarde o arquivo onde quiser. Ele contém os textos do Reel, então não publique.
+4. No computador, coloque o arquivo em `qa-local/diagnosticos` e rode:
+
+```powershell
+npm run qa:diagnosticos
+```
+
+### Parte 3: Apple Intelligence
+
+1. No iPhone, abra **Ajustes → Apple Intelligence e Siri** e ligue. O modelo pode levar um tempo para baixar.
+2. No CineShelf, abra **Ajustes → Teste da IA do iPhone**. A tela diz se a IA está disponível.
+3. Toque em **Comparar … Reels com a IA** e espere.
+4. Repita com o **modo avião ligado**. A leitura da IA deve funcionar sem internet, mas a conferência no TMDB precisa dela.
+5. Toque em **Exportar comparação** e guarde o arquivo.
+6. Desligue o Apple Intelligence e compartilhe um Reel. O app deve funcionar como antes.
+
+### Parte 4: nada pode ter quebrado
+
+- [ ] A tela não travou durante uma análise. Role a estante enquanto ela roda.
+- [ ] Os filmes que já estavam na estante continuam lá.
+- [ ] Favoritos, notas e assistidos não mudaram.
+- [ ] Compartilhar o mesmo Reel duas vezes não cria título repetido.
+- [ ] O pôster e o ano vieram do TMDB.
 
 ## Roteiro do Android
 

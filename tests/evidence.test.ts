@@ -120,6 +120,9 @@ test('E47 "Parte 2" e "Parte II" são a mesma continuação', async () => {
   const second = title('Um Lugar Silencioso - Parte II', 'A Quiet Place Part II', 2020);
   const r = await identify([text('Filme: Um Lugar Silencioso Parte 2 (2020)')], catalog([second]));
   assert.deepEqual([r.kind, r.matches[0]?.title.key], ['auto', second.key]);
+  const sixth = title('Pânico VI', 'Scream VI', 2023);
+  const six = await identify([text('Filme: Pânico 6 (2023)')], catalog([sixth]));
+  assert.deepEqual([six.kind, six.matches[0]?.title.key], ['auto', sixth.key]);
 });
 
 test('E48 nome de gente ouvido na fala não é salvo como filme', async () => {

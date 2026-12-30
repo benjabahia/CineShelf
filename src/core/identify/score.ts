@@ -65,7 +65,7 @@ function sameButLinking(a: string, b: string): boolean {
 
 const NUMBERS: Record<string, string> = { dois: '2', duas: '2', two: '2', ii: '2', tres: '3', three: '3', iii: '3', quatro: '4', four: '4', iv: '4', cinco: '5', five: '5', v: '5', seis: '6', six: '6', vi: '6', sete: '7', seven: '7', vii: '7', oito: '8', eight: '8', viii: '8', nove: '9', nine: '9', ix: '9', dez: '10', ten: '10' };
 /** "Parte 3", "Parte Três" e "Part III" são o mesmo número. */
-const canon = (s: string) => normalize(s).split(' ').map((w) => NUMBERS[w] ?? w);
+export const canon = (s: string) => normalize(s).split(' ').map((w) => NUMBERS[w] ?? w);
 const numbersOf = (words: string[]) => words.filter((w) => /^\d+$/.test(w)).join(' ');
 
 function likeness(asked: string, title: string): number {

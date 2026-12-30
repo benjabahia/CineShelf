@@ -1,6 +1,6 @@
 # Identificação de filmes e séries
 
-Regras determinísticas, sem IA generativa e sem serviço pago. O TMDB é a única fonte de dados sobre títulos.
+Regras determinísticas, sem serviço pago. A IA do iPhone existe só em uma [tela de teste](#ia-do-iphone-em-teste) e não participa das decisões. O TMDB é a única fonte de dados sobre títulos.
 
 ## De onde vêm as pistas
 
@@ -38,6 +38,10 @@ Cada etapa só roda se a anterior não bastou, e a tela e o histórico mostram a
 | `score.ts` | Pontuação e limites |
 | `identify.ts` | Consulta o TMDB e decide |
 | `learning.ts` | Uso das correções |
+| `mistakes.ts` | Tipo de cada erro corrigido, e se ele voltou |
+| `phonetic.ts` | Nomes que soam parecido na fala |
+| `trace.ts` | Registro de cada etapa, para o diagnóstico. Guarda a versão das regras |
+| `ai.ts`, `lab.ts` | Leitura pela IA do iPhone e comparação com as regras |
 | `queue.ts` | Fila persistente, tentativas, recuperação |
 | `transcript.ts` | Opções do Whisper e limpeza da transcrição |
 | `../share/reel-page.ts` | Leitura da página pública do Reel |
@@ -55,6 +59,24 @@ Sem título explícito, o app combina ator ou direção, personagem e temas ("en
 | Média ou baixa: de 0,50 a 0,86 | Mostra opções com pôster, nome e ano |
 | Abaixo de 0,50 | "Não identificado": guarda o link e oferece busca, print, legenda e nova tentativa |
 | Vários títulos apresentados | Lista para marcar. Todos recebem o mesmo link |
+
+### Nota alta não basta para salvar
+
+Para salvar sozinho, o título também precisa de uma confirmação: o Reel apresentar a obra pelo nome, o nome aparecer em duas fontes, alguém do elenco ser citado ou o nome estar claro na legenda. Sem isso, o app pergunta.
+
+O app também pergunta quando:
+
+- o nome foi lido só uma vez na tela, sem destaque;
+- o assunto não é cinema, ou a legenda é publicidade e não cita a obra;
+- a legenda fala de uma continuação e o achado é o primeiro filme;
+- o nome é uma palavra só, ouvida na fala, que pode ser de uma pessoa;
+- outra obra tem o nome inteiro na legenda.
+
+Quando o nome completo está no Reel, ele vence o pedaço: "O Gângster, o Policial e o Diabo" ganha de "O Gângster".
+
+Se a legenda cita alguém do elenco e um filme dessa pessoa aparece no Reel, isso vale como confirmação.
+
+Nomes que apenas **soam** parecido na fala ("no esferato", "Nosferatu") viram sugestão e nunca são salvos sozinhos.
 
 Um título citado só como comparação ("melhor que Matrix") aparece à parte, desmarcado. Isso vale também quando a frase quebra em duas linhas na tela, ou quando o mesmo filme é lido com grafias diferentes.
 
@@ -103,6 +125,12 @@ A segunda linha é otimista: esses Reels serviram para ajustar as regras. O test
 
 Limites conhecidos: nomes só falados que a transcrição escreve errado, e montagens rápidas com muitos pôsteres.
 
+## IA do iPhone, em teste
+
+O app sabe pedir ao modelo da Apple que leia o Reel, tudo no aparelho. Por enquanto isso só acontece em **Ajustes → Teste da IA do iPhone**, que compara a resposta com a das regras sem mudar a estante.
+
+A IA não pode inventar: o título precisa estar no Reel e existir no TMDB. O que ela deduz só pelo enredo nunca chega ao limite de salvar. Situação e roteiro em [qa/QA_IA_COMPARISON.md](qa/QA_IA_COMPARISON.md).
+
 ## Imagem
 
 - **iPhone**: Vision, da Apple. Já vem no sistema.
@@ -123,7 +151,9 @@ Horário, curtidas, "Seguir" e outros textos da tela do Instagram são descartad
 - Uma correção vira **sugestão** em textos parecidos. Só duas correções iguais, vindas de Reels diferentes, permitem salvar sozinho.
 - Ficam só neste aparelho. Não entram no backup nem nas bibliotecas compartilhadas.
 - Podem ser vistas e apagadas em **Recebidos → Suas correções**.
+- Cada correção guarda o título errado, o certo, as evidências, o tipo do erro, o perfil do Reel e a versão das regras. A tela mostra quais tipos se repetem e quais voltaram.
+- Nenhuma regra muda sozinha por causa disso.
 
 ## Privacidade
 
-Áudio, imagem e transcrição não saem do aparelho. O Instagram recebe um pedido anônimo da página e do vídeo do Reel. O TMDB recebe apenas os termos pesquisados. O vídeo baixado pelo app é apagado ao fim da análise. A cópia do vídeo ou print é apagada quando o Reel é resolvido.
+Áudio, imagem e transcrição não saem do aparelho, a menos que a pessoa toque em **Exportar diagnóstico** e confirme. O Instagram recebe um pedido anônimo da página e do vídeo do Reel. O TMDB recebe apenas os termos pesquisados. O vídeo baixado pelo app é apagado ao fim da análise. A cópia do vídeo ou print é apagada quando o Reel é resolvido.

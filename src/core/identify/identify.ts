@@ -4,7 +4,7 @@ import type { MediaType, Named, TitleSummary } from '../types';
 import { isIncidental, matchPopular, readClues, type Clues, type PopularTitle, type Source, type TitleClue } from './clues';
 import type { Concept } from './lexicon';
 import { applyCorrections, type Correction } from './learning';
-import { AUTO, blends, levelOf, MARGIN, REVIEW, scoreContext, scoreTitle, searchable, supportOf, withSupport, type Evidence, type Match } from './score';
+import { AUTO, blends, canon, levelOf, MARGIN, REVIEW, scoreContext, scoreTitle, searchable, supportOf, withSupport, type Evidence, type Match } from './score';
 
 export interface Person extends Named {
   popularity: number;
@@ -122,9 +122,10 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
  */
 function grounded(m: Match, clues: Clues, sources: Source[], people: FoundPerson[]): boolean {
   // "O Alto da Compadecida 2" na legenda e "O Auto da Compadecida" na tela: a continuação é outra obra.
-  const bare = (s: string) => normalize(s).replace(/ \d{1,2}$/, '');
-  const name = normalize(m.title.title);
-  if (name === bare(name) && !/ (?:ii|iii|iv|v|dois|duas|tres|quatro|cinco)$/.test(name.split(' parte ').join(' ')) && !/ (?:parte|part|volume|vol|capitulo) /.test(` ${name} `) && clues.titles.some((t) => !t.incidental && t.strength >= 0.6 && bare(t.text) !== normalize(t.text) && similarity(bare(t.text), name) >= 0.8)) return false;
+  const numbered = (s: string) => /^\d{1,2}$/.test(canon(s).at(-1)!);
+  const bare = (s: string) => canon(s).filter((w, i, all) => i < all.length - 1 || !/^\d{1,2}$/.test(w)).join(' ');
+  const name = m.title.title;
+  if (!canon(name).some((w) => /^\d{1,2}$/.test(w)) && clues.titles.some((t) => !t.incidental && t.strength >= 0.6 && numbered(t.text) && similarity(bare(t.text), name) >= 0.8)) return false;
   const clue = clues.titles.find((t) => t.text === m.clue);
   if (m.named || m.via !== 'title') return true;
   // Cartão de trailer, "Shane Black, diretor de Homem de Ferro 3": nome e obra só na tela, juntos, não se confirmam.
@@ -387,11 +388,15 @@ async function searchBlend(clue: TitleClue, tmdb: Catalog): Promise<TitleSummary
   return tries.flat().filter((t) => blends(clue.text, t)).slice(0, 5);
 }
 
+const ROMAN = ['', '', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 /** "A Luz Entre os Oceanos" → "luz entre oceanos"; "Duna: Parte 3" → "duna parte": artigo e número mudam entre a fala e a ficha. */
 async function searchLoose(clue: TitleClue, tmdb: Catalog): Promise<TitleSummary[]> {
   const words = normalize(clue.text).split(' ');
   const kept = words.filter((w) => !/^(?:[oa]s?|\d{1,2}|tres|dois|ii|iii)$/.test(w));
-  if (kept.length < 2 || kept.length === words.length) return [];
+  // "Pânico 6" está no TMDB como "Pânico VI".
+  const roman = ROMAN[Number(words.at(-1))];
+  const numbered = roman && words.length > 1 ? (await tmdb.search([...words.slice(0, -1), roman].join(' '))).slice(0, 5) : [];
+  if (numbered.length || kept.length < 2 || kept.length === words.length) return numbered;
   return (await tmdb.search(kept.join(' '))).slice(0, 5);
 }
 

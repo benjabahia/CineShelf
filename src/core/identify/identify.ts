@@ -43,7 +43,7 @@ export interface IdentifyOptions {
 /** Soar parecido não prova nada: abaixo do limite de salvar, mesmo com elenco e tema a favor. */
 const SOUND_ONLY = 0.7;
 /** O que um nome visto só na tela precisa valer para dispensar outra confirmação. */
-const CLEAR_SCREEN = 0.85;
+const CLEAR_SCREEN = 0.88;
 const MAX_QUERIES = 12;
 /** Um "top 10" gera nomes vindos da tela e da fala. */
 const MAX_LIST_QUERIES = 32;
@@ -82,7 +82,7 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
     const loose = new Set(clues.titles.filter((t) => t.strength < 0.6).map((t) => t.text));
     matches = matches.filter((m) => m.via !== 'title' || !loose.has(m.clue));
   }
-  matches = settleNamesakes(matches, clues);
+  matches = settleNamesakes(preferWhole(matches, sources), clues);
   // "Piores de 2026" com um filme de 2006: pode ser o nome de uma continuação cortado na tela.
   const { year } = clues;
   if (clues.announced && year) {
@@ -101,7 +101,14 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
   const written = new Set(clues.titles.filter((t) => t.sources.includes('ocr') && !t.incidental && t.strength >= 0.64).map((t) => t.text));
   const shown = new Set(matches.filter((m) => !m.incidental && written.has(m.clue) && Math.max(similarity(m.clue, m.title.title), similarity(m.clue, m.title.originalTitle)) >= 0.9).map((m) => m.clue)).size >= 4;
   const listing = shown || !!clues.announced && !(clues.single && new Set(matches.filter((m) => !m.incidental && m.level !== 'low').map((m) => m.title.key)).size === 1 && matches.some((m) => m.named && m.level === 'high'));
-  if (!listing) matches = matches.map((m) => (m.level === 'high' && !grounded(m, clues, sources) ? { ...m, confidence: AUTO - 0.01, level: 'medium' as const } : m));
+  if (!listing) matches = matches.map((m) => (m.level === 'high' && !grounded(m, clues, sources, people) ? { ...m, confidence: AUTO - 0.01, level: 'medium' as const } : m));
+  // Outra obra, de nome inteiro na legenda, disputa com a primeira: quem decide é a pessoa.
+  if (!listing && decide(matches, listing) === 'auto') {
+    const best = matches.filter((m) => !m.incidental).sort((a, b) => Number(!!b.named && b.level === 'high') - Number(!!a.named && a.level === 'high'))[0]!;
+    const caption = sources.filter((s) => s.kind === 'text').map((s) => ` ${normalize(s.text)} `).join(' ');
+    const rival = !best.named && matches.some((m) => m !== best && !m.incidental && m.level === 'medium' && m.clue !== best.clue && normalize(m.title.title).includes(' ') && normalize(m.title.title) !== normalize(best.title.title) && caption.includes(` ${normalize(m.title.title)} `));
+    if (rival) matches = matches.map((m) => (m === best ? { ...m, confidence: AUTO - 0.01, level: 'medium' as const } : m));
+  }
   if (decide(matches, listing) === 'auto') matches = [...matches].sort((a, b) => Number(a.incidental) - Number(b.incidental) || Number(!!b.named && b.level === 'high') - Number(!!a.named && a.level === 'high'));
   const kind = decide(matches, listing);
   const sure = new Set(matches.filter((m) => m.level === 'high' && !m.incidental).map((m) => m.title.key)).size;
@@ -113,16 +120,53 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
  * Nota alta não basta para salvar: é preciso que o Reel apresente a obra, ou que uma segunda evidência
  * confirme. Um nome lido uma vez na tela pode ser de outro filme, do cenário ou de um anúncio.
  */
-function grounded(m: Match, clues: Clues, sources: Source[]): boolean {
-  if (m.named || m.confirmed || m.via !== 'title') return true;
+function grounded(m: Match, clues: Clues, sources: Source[], people: FoundPerson[]): boolean {
+  // "O Alto da Compadecida 2" na legenda e "O Auto da Compadecida" na tela: a continuação é outra obra.
+  const bare = (s: string) => normalize(s).replace(/ \d{1,2}$/, '');
+  const name = normalize(m.title.title);
+  if (name === bare(name) && !/ (?:ii|iii|iv|v|dois|duas|tres|quatro|cinco)$/.test(name.split(' parte ').join(' ')) && !/ (?:parte|part|volume|vol|capitulo) /.test(` ${name} `) && clues.titles.some((t) => !t.incidental && t.strength >= 0.6 && bare(t.text) !== normalize(t.text) && similarity(bare(t.text), name) >= 0.8)) return false;
   const clue = clues.titles.find((t) => t.text === m.clue);
+  if (m.named || m.via !== 'title') return true;
+  // Cartão de trailer, "Shane Black, diretor de Homem de Ferro 3": nome e obra só na tela, juntos, não se confirmam.
+  const spoken = clue?.sources.join() !== 'ocr' || sources.some((s) => s.kind !== 'ocr' && people.some((p) => ` ${normalize(s.text)} `.includes(` ${normalize(p.asked)} `)));
+  if (m.confirmed && spoken) return true;
   if (!clue) return true;
   if (clues.offTopic) return false;
   const inCaption = clue.sources.includes('text');
   // Legenda de publicidade que não cita a obra: ela só apareceu no vídeo.
   const sponsored = sources.some((s) => s.kind === 'text' && /\b(?:cupom|publi|publicidade|parceria paga)\b/i.test(s.text));
   if (sponsored && !inCaption) return false;
+  // "Paul foi o último filme": nome de gente. Uma palavra só, ouvida e não apresentada, não basta.
+  if (clue.sources.join() === 'speech' && !normalize(clue.text).includes(' ')) return false;
   return clue.sources.join() !== 'ocr' || clue.year !== null || clue.strength >= CLEAR_SCREEN;
+}
+
+/**
+ * "O Gângster" na capa e "O Gângster, o Policial e o Diabo" na fala: quando o nome inteiro está no Reel,
+ * a obra é a de nome completo, e a de nome curto é só um pedaço dele.
+ */
+function preferWhole(matches: Match[], sources: Source[]): Match[] {
+  const texts = sources.map((s) => ` ${normalize(s.text)} `);
+  const names = (m: Match) => [m.title.title, m.title.originalTitle].map(normalize).filter(Boolean);
+  const whole = matches.filter((m) => !m.incidental && m.via === 'title' && names(m).some((n) => n.includes(' ') && texts.some((t) => t.includes(` ${n} `))));
+  const raised = new Map<Match, number>();
+  const lower = new Set<Match>();
+  for (const long of whole) {
+    for (const short of matches) {
+      if (short === long || short.incidental || short.via !== 'title') continue;
+      const part = names(long).some((n) => texts.some((t) => t.includes(` ${n} `)) && names(short).some((s) => s !== n && s.length >= 3 && ` ${n} `.includes(` ${s} `)));
+      // A obra curta também citada sozinha, em outra parte, continua valendo na lista.
+      if (!part || names(short).some((s) => names(long).includes(s))) continue;
+      lower.add(short);
+      // Sem outra pista além do nome inteiro, a obra vira a primeira opção, sem ser salva.
+      if (short.confidence >= AUTO) raised.set(long, Math.max(long.confidence, raised.get(long) ?? 0, long.confidence >= 0.75 ? AUTO + 0.02 : AUTO - 0.04));
+    }
+  }
+  return matches.map((m) => {
+    if (lower.has(m)) return { ...m, confidence: Math.min(m.confidence, 0.66), level: 'low' as const };
+    const confidence = raised.get(m);
+    return confidence ? { ...m, confidence, level: levelOf(confidence) } : m;
+  });
 }
 
 /** O Reel cita alguém do elenco e, em outro ponto, o nome inteiro de uma obra dessa pessoa. */

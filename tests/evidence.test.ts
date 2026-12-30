@@ -98,3 +98,53 @@ test('E45 som parecido: "no esferato" sugere Nosferatu, mas nunca salva sozinho'
   assert.equal(r.matches[0]?.title.key, film.key);
   assert.notEqual(r.kind, 'auto');
 });
+
+// Erros vistos no grupo de 67 Reels inéditos, depois da medição.
+
+test('E46 "O Gângster" na capa, nome inteiro na fala: vale o nome inteiro', async () => {
+  const short = title('O Gângster', 'American Gangster', 2007, 'movie', 60);
+  const full = title('O Gângster, o Policial e o Diabo', '악인전', 2019);
+  const sources = [ocr(...talk, 'O GANGSTER', 'O GANGSTER'), speech('Esse filmaço está no streaming. O Gângster, o Policial e o Diabo acaba de chegar.')];
+  const r = await identify(sources, catalog([short, full]));
+  assert.equal(r.matches[0]?.title.key, full.key);
+  assert.ok(!r.matches.some((m) => m.title.key === short.key && m.level === 'high'));
+});
+
+test('E47 continuação escrita na legenda: não salva o primeiro filme', async () => {
+  const first = title('O Auto da Compadecida', 'O Auto da Compadecida', 2000, 'movie', 40);
+  const r = await identify([text('“O Alto da Compadecida 2” foi oficialmente confirmado'), ocr(...talk, 'O AUTO DA\nCOMPADECIDA')], catalog([first]));
+  assert.notEqual(r.kind, 'auto');
+});
+
+test('E47 "Parte 2" e "Parte II" são a mesma continuação', async () => {
+  const second = title('Um Lugar Silencioso - Parte II', 'A Quiet Place Part II', 2020);
+  const r = await identify([text('Filme: Um Lugar Silencioso - Parte 2 (2020)')], catalog([second]));
+  assert.deepEqual([r.kind, r.matches[0]?.title.key], ['auto', second.key]);
+});
+
+test('E48 nome de gente ouvido na fala não é salvo como filme', async () => {
+  const film = title('Paul - O Alien Fugitivo', 'Paul', 2011);
+  const r = await identify([text('Qual foi o último filme que te fez chorar?'), speech('Grande louco, esse filme Paul foi o último filme que te fez chorar?')], catalog([film]));
+  assert.notEqual(r.kind, 'auto');
+});
+
+test('E49 cartão de trailer: o outro filme do diretor, só na tela, não é salvo', async () => {
+  const other = title('Homem de Ferro 3', 'Iron Man 3', 2013);
+  const base = catalog([other], { name: 'Shane Black', titles: [other] });
+  const withCrew: Catalog = { ...base, evidence: async () => ({ overview: '', keywords: [], cast: [], crew: ['Shane Black'], otherTitles: [] }) };
+  const r = await identify([text('A filha de uma funcionária é sequestrada, e o detetive investiga.'), ocr(...talk, 'Shane Black\n"Homem de Ferro 3"', 'Aqui te machucar')], withCrew);
+  assert.notEqual(r.kind, 'auto');
+});
+
+test('E50 legenda que começa pelo nome: "Menina de Ouro, um filme com…"', async () => {
+  const film = title('Menina de Ouro', 'Million Dollar Baby', 2004);
+  const r = await identify([text('Menina de Ouro, um filme com um roteiro absurdo!')], catalog([film]));
+  assert.deepEqual([r.kind, r.matches[0]?.title.key], ['auto', film.key]);
+});
+
+test('E51 duas obras na legenda, sem dizer qual é a do Reel: pergunta', async () => {
+  const film = title('Ted 2', 'Ted 2', 2015, 'movie', 30);
+  const series = title('Ted: A Série Animada', 'Ted: The Animated Series', 2026, 'tv');
+  const r = await identify([text("Ted: A Série Animada continua a história dos filmes e conta com o elenco de 'Ted 2'.")], catalog([film, series]));
+  assert.notEqual(r.kind, 'auto');
+});

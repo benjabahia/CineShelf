@@ -57,7 +57,7 @@ const PRAISE = /\b(?:pouc[oa]s?|nenhum\w*|nunca|nada|rar[oa]s?)\b.*\bquanto\s*["
 
 const TITLE_CUE =
   /(?:filmes?|s[eé]ries?|movie|film|show|series|chama(?:d[oa]|-se)?|nome (?:é|dele é|dela é)|t[ií]tulo é|favorit[oa] é|assist\w*|ver|vejam?|viu|vi|recomendo|indico|watch(?:ed|ing)?|called|epis[oó]dio de|temporada de|(?:primeira|segunda|terceira|quarta|quinta|nova|[uú]ltima)\s+de|final de|cena de|trailer de|explica(?:ndo|do|ção de)|an[aá]lise de|resumo de|impress[oõ]es d[aeo])(?:\s+(?:o|a|os|as|é|ao|à|um|uma|the|filme|s[eé]rie|movie|chamad[oa]|se chama|hoje|já|também|agora|favorit[oa]))*\s*["“‘']?$/iu;
-const AFTER_CUE = /^["”’']?\s*(?:,\s*)?(?:é|foi|is|was)\s+(?:um|uma|o|a|simplesmente|the|an?)?\s*(?:[\p{L}]+\s+){0,2}(?:filme|s[eé]rie|obra|movie|show|film)/iu;
+const AFTER_CUE = /^["”’']?\s*(?:(?:,\s*)?(?:é|foi|is|was)\s+|,\s*(?=(?:um|uma|an?)\s))(?:um|uma|o|a|simplesmente|the|an?)?\s*(?:[\p{L}]+\s+){0,2}(?:filme|s[eé]rie|obra|movie|show|film)/iu;
 /** Verbos que também servem para gente e lugares: "vi a Maria", "recomendo Paraty". */
 const WEAK_CUE = /(?:ver|vejam?|viu|vi|recomendo|indico|chama(?:d[oa]|-se)?|called|final de|nome (?:é|dele é|dela é))(?:\s+(?:o|a|os|as|é|ao|à|um|uma|the|hoje|já|também|agora))*\s*["“‘']?$/iu;
 export const SCREEN_WORLD = /\b(?:filmes?|s[eé]ries?|cinemas?|temporadas?|epis[oó]dios?|netflix|hbo|prime video|disney\+?|movies?|films?|tv show|imax|streaming|oscar)\b/iu;

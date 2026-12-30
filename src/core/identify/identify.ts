@@ -1,7 +1,7 @@
 import type { DiscoverParams } from '../tmdb/client';
 import { normalize, similarity } from '../text';
 import type { MediaType, Named, TitleSummary } from '../types';
-import { matchPopular, readClues, type Clues, type PopularTitle, type Source, type TitleClue } from './clues';
+import { isIncidental, matchPopular, readClues, type Clues, type PopularTitle, type Source, type TitleClue } from './clues';
 import type { Concept } from './lexicon';
 import { applyCorrections, type Correction } from './learning';
 import { AUTO, blends, levelOf, MARGIN, REVIEW, scoreContext, scoreTitle, searchable, supportOf, withSupport, type Evidence, type Match } from './score';
@@ -36,8 +36,14 @@ export interface Identification {
 export interface IdentifyOptions {
   popular?: PopularTitle[];
   corrections?: Correction[];
+  /** Procura na fala nomes conhecidos que soam parecido. */
+  bySound?: boolean;
 }
 
+/** Soar parecido não prova nada: abaixo do limite de salvar, mesmo com elenco e tema a favor. */
+const SOUND_ONLY = 0.7;
+/** O que um nome visto só na tela precisa valer para dispensar outra confirmação. */
+const CLEAR_SCREEN = 0.85;
 const MAX_QUERIES = 12;
 /** Um "top 10" gera nomes vindos da tela e da fala. */
 const MAX_LIST_QUERIES = 32;
@@ -48,13 +54,13 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
   const text = sources.map((s) => s.text).join('\n').trim();
   if (!text) return { kind: 'none', complete: false, matches: [], suggestedQuery: '' };
 
-  const clues = matchPopular(readClues(sources), sources, options.popular ?? []);
+  const clues = matchPopular(readClues(sources), sources, options.popular ?? [], options.bySound);
   const people = await findPeople(clues, tmdb);
   // "Christopher Nolan" também é nome de documentário; se é uma pessoa, não é o título.
   const personNames = new Set(people.map((p) => normalize(p.asked)));
   // Muitos nomes na tela, mesmo sem número: "os melhores e piores do ano".
   const crowded = clues.titles.filter((t) => t.sources.includes('ocr') && t.strength >= 0.64).length >= 6;
-  const titles = distinct(clues.titles.filter((t) => !personNames.has(normalize(t.text)) || t.strength >= 0.85)).slice(0, clues.announced || crowded ? MAX_LIST_QUERIES : MAX_QUERIES);
+  const titles = distinct(clues.titles.filter((t) => (!personNames.has(normalize(t.text)) || t.strength >= 0.85) && (t.strength >= 0.6 || normalize(t.text).length > 3))).slice(0, clues.announced || crowded ? MAX_LIST_QUERIES : MAX_QUERIES);
 
   let matches = await matchTitles(titles, clues, people, tmdb);
   const named = matches.some((m) => !m.incidental && m.confidence >= AUTO);
@@ -64,6 +70,11 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
     const byKey = new Map(matches.map((m) => [m.title.key, m]));
     // O filme da comparação tem o mesmo clima e até o mesmo elenco: a descrição não o torna o assunto.
     for (const m of described) if (!byKey.get(m.title.key)?.incidental && (byKey.get(m.title.key)?.confidence ?? 0) < m.confidence) byKey.set(m.title.key, m);
+    matches = [...byKey.values()];
+  }
+  if (people.length && !matches.some((m) => m.level === 'high' && (m.named || m.confirmed))) {
+    const byKey = new Map(matches.map((m) => [m.title.key, m]));
+    for (const m of await fromFilmography(sources, people, tmdb)) if (!byKey.get(m.title.key)?.incidental && (byKey.get(m.title.key)?.confidence ?? 0) < m.confidence) byKey.set(m.title.key, m);
     matches = [...byKey.values()];
   }
   // Receita, viagem, compras: um nome de lugar ou marca solto na conversa não é o assunto.
@@ -90,11 +101,50 @@ export async function identify(sources: Source[], tmdb: Catalog, options: Identi
   const written = new Set(clues.titles.filter((t) => t.sources.includes('ocr') && !t.incidental && t.strength >= 0.64).map((t) => t.text));
   const shown = new Set(matches.filter((m) => !m.incidental && written.has(m.clue) && Math.max(similarity(m.clue, m.title.title), similarity(m.clue, m.title.originalTitle)) >= 0.9).map((m) => m.clue)).size >= 4;
   const listing = shown || !!clues.announced && !(clues.single && new Set(matches.filter((m) => !m.incidental && m.level !== 'low').map((m) => m.title.key)).size === 1 && matches.some((m) => m.named && m.level === 'high'));
+  if (!listing) matches = matches.map((m) => (m.level === 'high' && !grounded(m, clues, sources) ? { ...m, confidence: AUTO - 0.01, level: 'medium' as const } : m));
   if (decide(matches, listing) === 'auto') matches = [...matches].sort((a, b) => Number(a.incidental) - Number(b.incidental) || Number(!!b.named && b.level === 'high') - Number(!!a.named && a.level === 'high'));
   const kind = decide(matches, listing);
   const sure = new Set(matches.filter((m) => m.level === 'high' && !m.incidental).map((m) => m.title.key)).size;
   const complete = kind === 'auto' || (kind === 'list' && sure >= (clues.announced?.total ?? 2));
   return { kind, complete, matches, suggestedQuery: titles.find((t) => !t.incidental)?.text ?? '' };
+}
+
+/**
+ * Nota alta não basta para salvar: é preciso que o Reel apresente a obra, ou que uma segunda evidência
+ * confirme. Um nome lido uma vez na tela pode ser de outro filme, do cenário ou de um anúncio.
+ */
+function grounded(m: Match, clues: Clues, sources: Source[]): boolean {
+  if (m.named || m.confirmed || m.via !== 'title') return true;
+  const clue = clues.titles.find((t) => t.text === m.clue);
+  if (!clue) return true;
+  if (clues.offTopic) return false;
+  const inCaption = clue.sources.includes('text');
+  // Legenda de publicidade que não cita a obra: ela só apareceu no vídeo.
+  const sponsored = sources.some((s) => s.kind === 'text' && /\b(?:cupom|publi|publicidade|parceria paga)\b/i.test(s.text));
+  if (sponsored && !inCaption) return false;
+  return clue.sources.join() !== 'ocr' || clue.year !== null || clue.strength >= CLEAR_SCREEN;
+}
+
+/** O Reel cita alguém do elenco e, em outro ponto, o nome inteiro de uma obra dessa pessoa. */
+async function fromFilmography(sources: Source[], people: FoundPerson[], tmdb: Catalog): Promise<Match[]> {
+  const found = new Map<string, Match>();
+  await Promise.all(
+    people.map(async (p) => {
+      for (const title of await tmdb.personTitles(p.id)) {
+        for (const name of new Set([title.title, title.originalTitle])) {
+          const flat = normalize(name);
+          if (flat.length < 8 || !flat.includes(' ')) continue;
+          const where = sources.find((s) => ` ${normalize(s.text)} `.includes(` ${flat} `));
+          if (!where || isIncidental(where.text, name, where.kind)) continue;
+          // Só a legenda diz de quem o Reel fala; numa montagem, elenco e obra citados podem não ser o assunto.
+          const about = sources.some((s) => s.kind === 'text' && ` ${normalize(s.text)} `.includes(` ${normalize(p.asked)} `));
+          const confidence = about ? AUTO + 0.04 : AUTO - 0.04;
+          found.set(title.key, { title, confidence, level: levelOf(confidence), clue: name, incidental: false, via: 'title', confirmed: true, reasons: [`Título ${WHERE[where.kind]}`, `Com ${p.name}`] });
+        }
+      }
+    }),
+  );
+  return [...found.values()];
 }
 
 /**
@@ -231,7 +281,8 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
         const { otherTitles } = await tmdb.evidence(results[0].mediaType, results[0].tmdbId);
         scored = scored.map((s, i) => (i ? s : { ...s, score: scoreTitle(clue, s.title, clues.mediaType, otherTitles) }));
       }
-      for (const { title, score } of scored) {
+      for (let { title, score } of scored) {
+        if (clue.sound) score = Math.min(score, SOUND_ONLY);
         if (score < REVIEW) continue;
         if (clue.incidental) compared.add(title.key);
         else if (clue.strength >= 0.7 && score >= 0.68) presented.add(title.key);
@@ -257,6 +308,7 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
     return ![...strongClues].some((c) => c !== mine && ` ${c} `.includes(` ${mine} `));
   });
 
+  const heard = new Set(titles.filter((t) => t.sound).map((t) => t.text));
   const asked = people.map((p) => p.name);
   const worth = asked.length > 0 || clues.concepts.length > 0 || clues.names.length > 1;
   if (!worth) return list;
@@ -266,7 +318,7 @@ async function matchTitles(titles: TitleClue[], clues: Clues, people: FoundPerso
       .map(async (m, i) => {
         if (i >= MAX_CHECKS || m.incidental) return m;
         const s = supportOf(clues, asked, await tmdb.evidence(m.title.mediaType, m.title.tmdbId));
-        const confidence = withSupport(m.confidence, s, asked.length);
+        const confidence = Math.min(withSupport(m.confidence, s, asked.length), heard.has(m.clue) ? AUTO - 0.01 : 1);
         return { ...m, confidence, level: levelOf(confidence), confirmed: s.people.length + s.characters.length > 0, reasons: [...m.reasons, ...explain(s)] };
       }),
   );
@@ -314,10 +366,10 @@ async function searchMisspelled(clue: TitleClue, tmdb: Catalog): Promise<TitleSu
   return tries.flatMap((list) => list.slice(0, 5));
 }
 
+const WHERE = { text: 'no texto', ocr: 'na imagem', speech: 'no áudio' };
 function reasonFor(clue: TitleClue): string {
   if (clue.via) return `Citado no Reel: ${clue.via}`;
-  const where = { text: 'no texto', ocr: 'na imagem', speech: 'no áudio' };
-  return `Título ${clue.sources.map((s) => where[s]).join(' e ')}`;
+  return `Título ${clue.sources.map((s) => WHERE[s]).join(' e ')}`;
 }
 
 function explain(s: { people: string[]; characters: string[]; concepts: string[] }): string[] {

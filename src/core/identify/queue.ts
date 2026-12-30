@@ -37,6 +37,8 @@ export interface QueueDeps {
   /** Chamado quando a fila começa e termina, para pedir tempo extra ao sistema. */
   onBusy?(busy: boolean): void;
   now?(): number;
+  /** Ver IdentifyOptions. */
+  bySound?: boolean;
 }
 
 /** Vídeos longos não são recomendações rápidas; só a legenda é usada. */
@@ -116,7 +118,7 @@ export class IdentificationQueue {
         const [popular, corrections] = await Promise.all([this.d.popular(), this.d.store.corrections()]);
         const queries: TracedQuery[] = [];
         const start = this.now();
-        result = await identify(sources, recorded(this.d.catalog, queries), { popular, corrections });
+        result = await identify(sources, recorded(this.d.catalog, queries), { popular, corrections, bySound: this.d.bySound ?? true });
         trace.stages.push({
           sources: sources.map((s) => s.kind),
           kind: result.kind,

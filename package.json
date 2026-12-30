@@ -14,6 +14,7 @@
     "test": "tsx --test tests/*.test.ts",
     "calibrate": "tsx scripts/calibrate.mts",
     "bench:speech": "tsx scripts/speech-bench.mts",
+    "qa:diagnosticos": "tsx scripts/qa/diagnostics.mts",
     "mock": "node scripts/mock-tmdb.mjs",
     "test:supabase": "tsx --test tests/live/supabase.test.ts",
     "test:tmdb": "tsx --env-file-if-exists=.env.local --test tests/live/tmdb.test.ts",

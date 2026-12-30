@@ -2,6 +2,7 @@ import { extractTitles, type Candidate } from '../share/extract-titles';
 import { normalize, similarity } from '../text';
 import type { MediaType } from '../types';
 import { COMMON, CONCEPTS, FILLER, KNOWN, type Concept } from './lexicon';
+import { heardNames } from './phonetic';
 import { readScreen } from './screen';
 
 export type SourceKind = 'text' | 'ocr' | 'speech';
@@ -22,6 +23,8 @@ export interface TitleClue extends Candidate {
   original?: string;
   /** O Reel apresenta esta obra pelo nome: "ele se chama…", "assista…". */
   named?: boolean;
+  /** Só soa parecido com a fala: pode ser sugerido, nunca salvo sozinho. */
+  sound?: boolean;
 }
 
 export interface Clues {
@@ -129,11 +132,11 @@ function isFragment(line: string): boolean {
 
 const COUNT: Record<string, number> = { dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10 };
 const ANNOUNCED = new RegExp(
-  `\\b(?:top ?(\\d{1,2})(?! (?:atores|atrizes|lugares|cidades|restaurantes|receitas|looks))|(\\d{1,2}|${Object.keys(COUNT).join('|')}) (?:\\w+ ){0,2}(?:filmes|filma\\w+|series|movies|shows|dicas|indicac\\w+|documentarios|doramas|animes|terrores|suspenses|desenhos|novelas|minisseries|cenas))\\b`,
+  `\\b(?:top ?(\\d{1,2})(?! (?:atores|atrizes|lugares|cidades|restaurantes|receitas|looks))|(\\d{1,2}|${Object.keys(COUNT).join('|')}) (?:(?!primeir|ultim|proxim)\\w+ ){0,2}(?:filmes|filma\\w+|series|movies|shows|dicas|indicac\\w+|documentarios|doramas|animes|terrores|suspenses|desenhos|novelas|minisseries|cenas))\\b`,
   'g',
 );
 /** "Não está no meu top 10", "se quiserem ver esse top 10": fala de outra lista, não deste Reel. */
-const OTHER_LIST = /\b(?:nao (?:\w+ ){0,3}n[oa]s?(?: meus?| minhas?)?|(?:quiser\w*|querem?) (?:ver|saber)(?: o| ess[ea]| meu)*) $/;
+const OTHER_LIST = /\b(?:nao (?:\w+ ){0,3}n[oa]s?(?: meus?| minhas?)?|(?:esta|ta|entra|entrou|fica|ficou) n[oa]s? (?:meus?|minhas?)|(?:montando|fazendo|preparando|criando) (?:um|uma|o|a|meu|minha)|(?:ver|conferir|acompanhar|postar) (?:o |a )?(?:minha |meu )?(?:lista|ranking) (?:com|de|d)? ?(?:as|os)?|(?:quiser\w*|querem?) (?:ver|saber)(?: o| ess[ea]| meu)*) $/;
 
 function announcedList(text: string): Clues['announced'] {
   const flat = normalize(text);
@@ -142,7 +145,8 @@ function announcedList(text: string): Clues['announced'] {
     const n = Number(m[1] ?? m[2]) || COUNT[m[2] ?? ''] || 0;
     if (n >= 2 && n <= 30) return { total: n };
   }
-  return null;
+  // "Melhores e piores de 2026": uma lista, mesmo sem dizer de quantos.
+  return /\b(?:melhores e (?:os )?piores|(?:os |as )(?:melhores|piores) (?:filmes|series) d[eo] (?:ano|20\d\d))\b/.test(flat) ? { total: null } : null;
 }
 
 /** O nome vem logo depois, seja qual for: "ele se chama em nome do outro". */
@@ -243,7 +247,7 @@ function mentions(text: string): Mention[] {
 }
 
 /** Verdadeiro se todas as vezes em que o título aparece são comparações. */
-function isIncidental(source: string, title: string, kind: SourceKind): boolean {
+export function isIncidental(source: string, title: string, kind: SourceKind): boolean {
   // Na tela a frase continua na linha de baixo: "bem parecido com" + "Um Contratempo".
   // A hashtag no rodapé repete os nomes citados sem dizer de qual deles o Reel fala.
   const text = (kind === 'ocr' ? source.replace(/\n/g, ' ') : source).replace(/#\S+/g, ' ');
@@ -304,6 +308,63 @@ export function stemsOf(text: string): Set<string> {
       .filter((w) => w.length >= 5 && !FILLER.has(w) && !COMMON.has(w))
       .map(stem),
   );
+}
+
+/** Vídeo com a fala escrita na tela: coincidir com o áudio não prova nada, porque tudo coincide. */
+function isSubtitled(lines: string[], speech: string): boolean {
+  const flat = ` ${normalize(speech)} `;
+  const long = lines.filter((l) => normalize(l).split(' ').length >= 3);
+  return long.filter((l) => flat.includes(` ${normalize(l)} `)).length > 0.35 * long.length;
+}
+
+/** O mesmo nome na tela e na fala, ainda que um dos dois tenha saído errado: "A ARTEIDA AUTODEFESA" e "a arte da auto defesa". */
+function agreeWithSpeech(titles: Map<string, TitleClue>, all: Source[]): void {
+  const speech = all.filter((s) => s.kind === 'speech').map((s) => s.text).join('\n');
+  const lines = all.filter((s) => s.kind === 'ocr').flatMap((s) => s.text.split('\n'));
+  if (!speech || !lines.length || isSubtitled(lines, speech)) return;
+  for (const t of titles.values()) {
+    if (!t.sources.includes('ocr') || t.sources.includes('speech') || t.incidental || t.position !== undefined) continue;
+    if (!heardNames(speech, [t.text], 0.84).length) continue;
+    t.sources = [...t.sources, 'speech'];
+    t.strength = Math.max(t.strength, 0.8);
+  }
+  for (const line of lines) {
+    const words = normalize(line).split(' ');
+    if (words.length < 2 || words.length > 6 || titles.has(words.join(' ')) || /[#@]/.test(line) || isFragment(line) || words.every((w) => COMMON.has(w) || FILLER.has(w))) continue;
+    if (normalize(line).length < 12 || !heardNames(speech, [line], 0.9).length) continue;
+    titles.set(words.join(' '), { text: line.replace(/^[\s"“”']+|[\s"“”',.;:]+$/gu, ''), year: null, mediaType: null, strength: 0.72, sources: ['ocr', 'speech'], incidental: isIncidental(speech, line, 'speech') });
+  }
+}
+
+const SEQUEL = /^\s*[:\-–]?\s*(?:parte|part|vol(?:ume)?\.?|cap[ií]tulo)\s*(?:\d{1,2}|[ivx]{1,4}|um|dois|duas|tr[eê]s|quatro|cinco)\b/iu;
+/** "Duna" na hashtag e "Duna: Parte 3" na tela: o Reel fala da continuação. "Doomsday" e "Vingadores: Doomsday" são a mesma menção. */
+function preferLonger(titles: Map<string, TitleClue>, all: Source[]): void {
+  for (const [key, t] of [...titles]) {
+    for (const { kind, text } of all) {
+      for (const line of text.split('\n')) {
+        if (key.length < 3 || !line.toLowerCase().startsWith(t.text.toLowerCase())) continue;
+        const part = SEQUEL.exec(line.slice(t.text.length))?.[0];
+        const longer = part && t.text + part;
+        if (!longer || titles.has(normalize(longer))) continue;
+        titles.set(normalize(longer), { ...t, text: longer, strength: Math.max(0.8, t.strength), sources: [...new Set([...t.sources, kind])] });
+      }
+    }
+  }
+  for (const [key, short] of [...titles]) {
+    if (key.length < 4) continue;
+    for (const [other, long] of titles) {
+      if (long === short || long.incidental !== short.incidental || !` ${other} `.includes(` ${key} `) || other.split(' ').length > key.split(' ').length + 5) continue;
+      const sequel = long.text.toLowerCase().startsWith(short.text.toLowerCase()) && SEQUEL.test(long.text.slice(short.text.length));
+      const parts = long.text.split(/\s*[:–]\s*|\s+-\s+/).map(normalize);
+      // "Filme: A Origem" é rótulo, não nome mais longo.
+      const label = /\b(?:nome|titulo|filme|serie|temporada|episodio|plataforma|genero|ano|onde)\b/;
+      const named = parts.length === 2 && !parts.some((p) => label.test(p)) && parts.includes(key) && parts.every((p) => p.split(' ').some((w) => w.length > 2 && !COMMON.has(w) && !FILLER.has(w)));
+      if (!sequel && !named) continue;
+      long.sources = [...new Set([...long.sources, ...short.sources])];
+      long.strength = Math.max(long.strength, Math.min(0.8, short.strength + 0.2));
+      short.strength = Math.min(short.strength, 0.4);
+    }
+  }
 }
 
 export function readClues(sources: Source[]): Clues {
@@ -433,6 +494,9 @@ export function readClues(sources: Source[]): Clues {
     titles.delete(key);
   }
 
+  agreeWithSpeech(titles, all);
+  preferLonger(titles, all);
+
   const joined = all.map((s) => s.text).join('\n');
   // Transcrições partem palavras raras: "Metan-Fetamina".
   const padded = `${pad(joined)}${pad(joined.replace(/(\p{L})-(\p{L})/gu, '$1$2'))}`;
@@ -473,11 +537,11 @@ export interface PopularTitle {
  * Completa as pistas com uma lista local de títulos conhecidos: acha nomes em
  * transcrições sem maiúsculas e corrige erros de grafia, que a busca do TMDB não perdoa.
  */
-export function matchPopular(clues: Clues, sources: Source[], popular: PopularTitle[]): Clues {
+export function matchPopular(clues: Clues, sources: Source[], popular: PopularTitle[], bySound = false): Clues {
   const titles = clues.titles.map((t) => ({ ...t }));
   const has = (name: string) => titles.some((t) => normalize(t.text) === normalize(name));
 
-  for (const t of titles) {
+  for (const t of [...titles]) {
     const length = normalize(t.text).length;
     if (t.strength < 0.6 || length < 5) continue;
     let best: { name: string; score: number } | null = null;
@@ -489,9 +553,8 @@ export function matchPopular(clues: Clues, sources: Source[], popular: PopularTi
       }
     }
     if (best && best.score < 1 && best.score >= 0.72 && !has(best.name)) {
-      // A grafia corrigida vale um pouco menos que a escrita certa.
-      t.strength = Math.max(0.5, t.strength - 0.08);
-      t.text = best.name;
+      // A grafia corrigida vale um pouco menos, e a original continua: "Zona de Interesse" não é "Pessoa de Interesse".
+      titles.push({ ...t, text: best.name, strength: Math.max(0.5, t.strength - 0.08), named: false });
     }
   }
 
@@ -515,6 +578,17 @@ export function matchPopular(clues: Clues, sources: Source[], popular: PopularTi
           incidental: COMPARISON.test(before.slice(-70)),
         });
       }
+    }
+  }
+  // "no esferato": a transcrição partiu o nome, e a busca do TMDB não o encontraria.
+  const speech = bySound && !clues.offTopic ? sources.filter((s) => s.kind === 'speech').map((s) => s.text).join('\n') : '';
+  if (speech) {
+    const known = [...new Set(popular.flatMap((p) => [p.title, p.original]))].filter((n) => !has(n));
+    for (const h of heardNames(speech, known, 0.84).slice(0, 3)) {
+      if (similarity(h.heard, h.name) === 1) continue;
+      const flat = normalize(speech);
+      const before = flat.slice(0, flat.indexOf(h.heard));
+      titles.push({ text: h.name, year: null, mediaType: null, strength: 0.6, sources: ['speech'], incidental: COMPARISON.test(before.slice(-70)), sound: true });
     }
   }
   return { ...clues, titles: titles.sort((a, b) => b.strength - a.strength) };

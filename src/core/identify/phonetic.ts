@@ -15,19 +15,31 @@ export function soundOf(text: string): string {
     .replace(/e$/, 'i').replace(/o$/, 'u').replace(/l(?=[^aeiou]|$)/g, 'u');
 }
 
+const row = new Uint8Array(64);
 function distance(a: string, b: string, limit: number): number {
-  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let j = 0; j <= b.length; j++) row[j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1]! + 1, row[j]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
-    if (Math.min(...next) > limit) return limit + 1;
-    row = next;
+    const letter = a.charCodeAt(i - 1);
+    let corner = row[0]!;
+    let least = (row[0] = i);
+    for (let j = 1; j <= b.length; j++) {
+      const up = row[j]!;
+      let d = letter === b.charCodeAt(j - 1) ? corner : corner + 1;
+      if (up + 1 < d) d = up + 1;
+      if (row[j - 1]! + 1 < d) d = row[j - 1]! + 1;
+      corner = up;
+      row[j] = d;
+      if (d < least) least = d;
+    }
+    if (least > limit) return limit + 1;
   }
   return row[b.length]!;
 }
 
 /** 0 a 1, a partir dos sons já calculados. */
-export function soundLikeness(a: string, b: string): number {
+export function soundLikeness(first: string, second: string): number {
+  const a = first.slice(0, 60);
+  const b = second.slice(0, 60);
   const longest = Math.max(a.length, b.length);
   if (!longest) return 0;
   return Math.max(0, 1 - distance(a, b, Math.ceil(longest * 0.4)) / longest);
@@ -41,26 +53,68 @@ export interface HeardName {
   likeness: number;
 }
 
-/** Procura nomes conhecidos dentro de uma fala, mesmo quando a transcrição os partiu ou juntou. */
-export function heardNames(speech: string, names: string[], least = 0.8): HeardName[] {
+/** Quantas vezes cada letra aparece: descarta quase tudo antes da conta cara. */
+function lettersOf(sound: string): Uint8Array {
+  const count = new Uint8Array(27);
+  for (let i = 0; i < sound.length; i++) {
+    const at = sound.charCodeAt(i) - 97;
+    count[at >= 0 && at < 26 ? at : 26]!++;
+  }
+  return count;
+}
+
+interface Heard {
+  heard: string;
+  sound: string;
+  size: number;
+  letters: Uint8Array;
+}
+let last: { speech: string; parts: Heard[] } = { speech: '', parts: [] };
+
+/** Todos os trechos de até sete palavras. A mesma fala é comparada com muitos nomes, então a última fica guardada. */
+function partsOf(speech: string): Heard[] {
+  if (last.speech === speech) return last.parts;
   const words = normalize(speech).split(' ').filter(Boolean);
-  const wanted = names
-    .map((name) => ({ name, sound: soundOf(name), size: normalize(name).split(' ').length }))
-    // Nomes curtos soam como qualquer palavra.
-    .filter((n) => n.sound.length >= 7);
-  const best = new Map<string, HeardName>();
+  const parts: Heard[] = [];
   for (let i = 0; i < words.length; i++) {
-    for (let n = 1; n <= 7 && i + n <= words.length; n++) {
-      const heard = words.slice(i, i + n).join(' ');
+    for (let size = 1; size <= 7 && i + size <= words.length; size++) {
+      const heard = words.slice(i, i + size).join(' ');
       const sound = soundOf(heard);
       if (sound.length < 5) continue;
       if (sound.length > 40) break;
-      for (const w of wanted) {
-        if (Math.abs(n - w.size) > 2 || Math.abs(sound.length - w.sound.length) > 3) continue;
-        const likeness = soundLikeness(sound, w.sound);
-        if (likeness >= least && likeness > (best.get(w.name)?.likeness ?? 0)) best.set(w.name, { name: w.name, heard, likeness });
-      }
+      parts.push({ heard, sound, size, letters: lettersOf(sound) });
     }
   }
-  return [...best.values()].sort((a, b) => b.likeness - a.likeness);
+  last = { speech, parts };
+  return parts;
+}
+
+/** Procura nomes conhecidos dentro de uma fala, mesmo quando a transcrição os partiu ou juntou. */
+export function heardNames(speech: string, names: string[], least = 0.8): HeardName[] {
+  const parts = partsOf(speech);
+  const found: HeardName[] = [];
+  for (const name of names) {
+    const sound = soundOf(name);
+    // Nomes curtos soam como qualquer palavra.
+    if (sound.length < 7) continue;
+    const size = normalize(name).split(' ').length;
+    const letters = lettersOf(sound);
+    let best: HeardName | null = null;
+    for (const p of parts) {
+      if (Math.abs(p.size - size) > 2 || Math.abs(p.sound.length - sound.length) > 3) continue;
+      const allowed = (1 - least) * Math.max(p.sound.length, sound.length) + 0.001;
+      let extra = 0;
+      let missing = 0;
+      for (let k = 0; k < 27; k++) {
+        const gap = p.letters[k]! - letters[k]!;
+        if (gap > 0) extra += gap;
+        else missing -= gap;
+      }
+      if (extra > allowed || missing > allowed) continue;
+      const likeness = soundLikeness(p.sound, sound);
+      if (likeness >= least && likeness > (best?.likeness ?? 0)) best = { name, heard: p.heard, likeness };
+    }
+    if (best) found.push(best);
+  }
+  return found.sort((a, b) => b.likeness - a.likeness);
 }

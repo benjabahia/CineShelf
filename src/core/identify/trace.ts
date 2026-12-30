@@ -5,7 +5,7 @@ import type { SourceKind } from './clues';
 import { AUTO, MARGIN, type Match } from './score';
 
 /** Mude sempre que uma regra de identificação mudar: os resultados de versões diferentes não se comparam. */
-export const ALGORITHM = '2026.12.29-a';
+export const ALGORITHM = '2026.12.29-b';
 
 export interface TracedCandidate {
   key: TitleKey;

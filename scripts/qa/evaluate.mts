@@ -1,5 +1,5 @@
 // Passa os Reels de teste pela fila e pelo banco reais do app e compara com a resposta certa.
-// Uso: npx tsx scripts/qa/evaluate.mts <rótulo> [--voz etiqueta] [--so codigos.txt] [--gabarito arquivo.json] [--tmdb] [--sem-extras] [--detalhes]
+// Uso: npx tsx scripts/qa/evaluate.mts <rótulo> [--voz etiqueta] [--so codigos.txt] [--gabarito arquivo.json] [--tmdb] [--sem-extras] [--sem-som] [--reserva etiqueta] [--detalhes]
 // --tmdb usa o TMDB real, com a chave de .env.local. As respostas ficam guardadas em qa-local/tmdb-cache.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -80,11 +80,11 @@ for (const t of truth) {
   const saved = JSON.parse(read(`${base}.json`) ?? '{}') as { page?: ReelPage & { videoUrl: boolean }; file?: string };
   if (!saved.page) { skipped.push(t.code); continue; }
   const page: ReelPage = { ...saved.page, videoUrl: saved.file?.endsWith('mp4') ? 'x' : null, imageUrl: saved.file ? 'x' : null };
-  const heard = read(`${base}.${voice}.json`);
+  const heard = read(`${base}.${voice}.json`) ?? read(`${base}.${option('--reserva', voice)}.json`);
   const store = await openStore();
   const url = `https://www.instagram.com/reel/${t.code}/`;
   const { queue, results } = await setup({
-    catalog, popular,
+    catalog, popular, bySound: !flag('--sem-som'),
     reel: { open: async () => page, download: async (p) => (p.videoUrl || p.imageUrl ? { uri: `reel-${t.code}`, kind: p.videoUrl ? 'video' : 'image' } : null) },
     media: { ocr: async () => read(`${base}.ocr.txt`), speech: async () => (heard ? cleanTranscript((JSON.parse(heard) as { text: string }).text) : null), discard: async () => undefined },
     save: async (keys, link) => { for (const key of keys) { const p = parseKey(key)!; await store.addItem(link.libraryId, await catalog.details(p.mediaType, p.tmdbId), { reelUrl: link.url }); } return 'added'; },

@@ -97,7 +97,8 @@ A versão final das regras é a `2026.12.29-d`.
 | `npm run typecheck` | Sem erros |
 | `npm run calibrate` | Nenhum salvo errado no limite usado |
 | Fila e banco reais com 211 Reels, no computador | Feito |
-| Compilação do iPhone e do Android | Ver a seção H |
+| Compilação do iPhone e do Android | As duas passaram |
+| Abertura no simulador do iPhone | Passou, sem exercitar a identificação |
 | **iPhone físico** | **Não feito** |
 | **TMDB real** | **Não feito. Falta a chave** |
 
@@ -116,7 +117,7 @@ Um dos envios da noite (`df6318c`) subiu com um teste falhando, por erro na orde
 ## G. O que depende de você
 
 1. **Chave do TMDB:** crie a chave gratuita e coloque em `C:\CineShelf\.env.local`, em uma linha `TMDB_TOKEN=sua-chave`. O Git ignora esse arquivo.
-2. **Instalar a versão nova** no iPhone, pelo Wi-Fi, com o Sideloadly.
+2. **Instalar a versão nova** no iPhone, pelo Wi-Fi, com o Sideloadly: `C:\CineShelf\artifacts\CineShelf-precisao-5.ipa`.
 3. **Ligar o Apple Intelligence** e abrir **Ajustes → Teste da IA do iPhone** no CineShelf.
 4. **Fazer o [roteiro de precisão](../TESTES.md#roteiro-de-precisão-no-iphone)**, de uns 40 minutos.
 
@@ -126,7 +127,9 @@ O passo 3 é o mais importante: ele decide se vale integrar a IA.
 
 - **Branch:** `feat/precisao`, no repositório público. A `main` não foi alterada.
 - **Código final do app:** commit `849d743`. Os envios seguintes só mudam documentos.
-- **[Compilação do iPhone](https://github.com/benjabahia/CineShelf/actions/runs/52666573017):** AGUARDANDO.
-- **[Compilação do Android](https://github.com/benjabahia/CineShelf/actions/runs/52666592083):** AGUARDANDO.
+- **Relatórios:** commit `4087f7a`, conferido no GitHub. O envio seguinte só completa esta seção.
+- **[Compilação do iPhone](https://github.com/benjabahia/CineShelf/actions/runs/52666573017):** `.ipa` gerado na segunda tentativa. Na primeira, o GitHub não conseguiu uma máquina. No computador, ele está em `artifacts/CineShelf-precisao-5.ipa`. Ainda não foi instalado.
+- **Simulador do iPhone:** o app abre, e o link compartilhado chama o CineShelf. O teste para no aviso "Abrir com CineShelf?" e não exercita a identificação.
+- **[Compilação do Android](https://github.com/benjabahia/CineShelf/actions/runs/52666592083):** APK gerado, em `artifacts/CineShelf-android-arm64-precisao.apk`. Não foi aberto em nenhum aparelho.
 - **Conferência do envio:** nenhuma chave, transcrição, vídeo ou diagnóstico foi publicado.
 - **Desligamento:** o comando `shutdown /s /t 60` é o último passo, depois deste envio. Este arquivo é salvo antes, então não comprova que o computador desligou.

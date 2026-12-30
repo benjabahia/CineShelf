@@ -13,3 +13,15 @@ Nenhuma regra liga uma palavra a um filme específico. Todas tratam a forma como
 | `MediaText.kt` | Até 40 quadros em intervalos regulares, com a mesma marca | E04 |
 
 Os limites de confiança não mudaram: 0,86 para salvar sozinho e folga de 0,08.
+
+## Correções da missão de precisão
+
+| Arquivo | O que mudou | Erros |
+| --- | --- | --- |
+| `src/core/identify/identify.ts` | Para salvar sozinho, a nota alta não basta: o nome precisa ser confirmado por outra evidência ou estar claro na legenda | E38, E39, E48, E49 |
+| `src/core/identify/identify.ts` | Prefere o nome inteiro ao pedaço, usa o elenco e percebe obras rivais na legenda | E37, E41, E44, E46, E51 |
+| `src/core/identify/identify.ts` e `score.ts` | Procura e compara continuações com número romano | E47 |
+| `src/core/identify/clues.ts` | Novas frases de lista, anúncio e apresentação; mantém a grafia lida ao lado da corrigida | E36, E40, E42, E43, E50 |
+| `src/core/identify/phonetic.ts` | Compara nomes pelo som, só para sugerir | E45 |
+
+O limite de 0,86 e a folga de 0,08 continuam iguais.

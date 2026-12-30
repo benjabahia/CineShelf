@@ -1,6 +1,6 @@
 # Erros encontrados
 
-Cada código tem um teste com o mesmo nome em `tests/screen.test.ts` e a correção em [QA_FIXES.md](QA_FIXES.md).
+Cada código tem um teste com o mesmo nome: E01 a E35 em `tests/screen.test.ts`, os demais em `tests/evidence.test.ts` e a correção em [QA_FIXES.md](QA_FIXES.md).
 
 | Código | O que acontecia | Causa | Exemplo |
 | --- | --- | --- | --- |
@@ -51,3 +51,40 @@ Cada código tem um teste com o mesmo nome em `tests/screen.test.ts` e a correç
 | [DgqYSp_v6zs](https://www.instagram.com/reel/DgqYSp_v6zs/) | Uma série aparece marcada sem ser assunto do vídeo |
 | [DgBQR4KMGwB](https://www.instagram.com/reel/DgBQR4KMGwB/) | Montagem com 12 filmes; salva só 1, que está certo |
 | Montagens rápidas e jogos de adivinhar | Muitos pôsteres pequenos, sem nome legível: 39 de 98 títulos |
+
+## Erros da missão de precisão (E36 a E51)
+
+Os testes estão em `tests/evidence.test.ts`. E36 a E45 vieram dos 109 Reels antigos. E46 a E51 vieram do primeiro grupo inédito, **depois** de ele ser medido.
+
+| Código | O que acontecia | Exemplo |
+| --- | --- | --- |
+| E36 | Um nome certo era trocado por outro parecido e mais famoso: "Zona de Interesse" virava "Pessoa de Interesse" | |
+| E37 | Salvava "Duna" quando o Reel falava de "Duna: Parte Três" | |
+| E38 | Um nome visto uma única vez na tela era salvo sozinho | [De-O97eMvZQ](https://www.instagram.com/reel/De-O97eMvZQ/) |
+| E39 | Uma palavra fora do assunto, "Pix", era salva como filme | [DhbhL5tBuVB](https://www.instagram.com/reel/DhbhL5tBuVB/) |
+| E40 | A legenda era um anúncio, e o título só aparecia no vídeo | [DhBjwfoPvj-](https://www.instagram.com/reel/DhBjwfoPvj-/) |
+| E41 | O elenco na legenda não ajudava o nome visto na tela | [DhRAuWmMcb_](https://www.instagram.com/reel/DhRAuWmMcb_/) |
+| E42 | Frases como "outra lista" e "primeiros episódios" confundiam a leitura | [DgDE64jsZ33](https://www.instagram.com/reel/DgDE64jsZ33/) |
+| E43 | "Melhores e piores de 2026" não era visto como lista | [DfxDY_HMb77](https://www.instagram.com/reel/DfxDY_HMb77/) |
+| E44 | Uma palavra curta e solta, "Me", virava título | [DdzGwRFBbvK](https://www.instagram.com/reel/DdzGwRFBbvK/) |
+| E45 | "No esferato" não levava a "Nosferatu" | [Df0U1nPsJ7i](https://www.instagram.com/reel/Df0U1nPsJ7i/) |
+| E46 | Um pedaço do nome ganhava do nome completo: "O Gângster" | [Dhd-j-AIVmb](https://www.instagram.com/reel/Dhd-j-AIVmb/) |
+| E47 | O número da continuação era ignorado, inclusive em algarismo romano | [CptYAoOAnvh](https://www.instagram.com/reel/CptYAoOAnvh/) |
+| E48 | O nome de uma pessoa, ouvido na fala, virava filme: "Paul" | [Dhi_lMSh1tD](https://www.instagram.com/reel/Dhi_lMSh1tD/) |
+| E49 | O nome de outro filme, mostrado no vídeo, era salvo | [DOyUGgFEcOx](https://www.instagram.com/reel/DOyUGgFEcOx/) |
+| E50 | "Menina de Ouro, um filme…" não era lido como apresentação | [Dhi8zLih_N3](https://www.instagram.com/reel/Dhi8zLih_N3/) |
+| E51 | Duas obras parecidas na legenda, e a errada era salva | [DhOWQidT2GD](https://www.instagram.com/reel/DhOWQidT2GD/) |
+
+## O que ainda erra nos Reels inéditos
+
+Nos dois grupos, 28 dos 64 Reels de um título não puseram o certo em primeiro na medição oficial. Em 21 deles o app precisou ir até a fala, em 5 parou na tela e em 2 parou na legenda. Os principais motivos:
+
+| Motivo | Exemplo |
+| --- | --- |
+| O nome não é dito nem escrito; só a cena aparece | [DhgjVAVSV5_](https://www.instagram.com/reel/DhgjVAVSV5_/) |
+| O nome está em uma hashtag ou frase que o app não aproveita | [DhghpsMl1zt](https://www.instagram.com/reel/DhghpsMl1zt/) |
+| O nome aparece quebrado na tela | [Dhd2Am_T3Ti](https://www.instagram.com/reel/Dhd2Am_T3Ti/) |
+| Existem duas obras com o mesmo nome | [DhiZyZIBNt2](https://www.instagram.com/reel/DhiZyZIBNt2/) |
+| Falta no catálogo do teste | [Dhjh87gnSfT](https://www.instagram.com/reel/Dhjh87gnSfT/) |
+
+A lista completa está em [QA_RESULTS.csv](QA_RESULTS.csv), na coluna `origem_do_erro`.

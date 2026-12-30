@@ -9,7 +9,7 @@ Situação em 29/12/2026. Só está em "Verificado" o que foi executado de fato.
 | Estante: salvar, persistir, impedir duplicatas, histórico de links, backup, filtros e ordenação | `npm test`, com SQLite real |
 | Identificação: 59 textos de legenda, print e fala, com título explícito, contexto, listas, comparações e ruído | `npm test` e `npm run calibrate`, com TMDB simulado |
 | Leitura do Reel pelo link: legenda, vídeo, capa, Reel fechado, limite de acessos, vídeo apagado no fim | `npm test`, com páginas simuladas |
-| Abrir Reels públicos reais sem login, transcrever e identificar | No computador, com 109 Reels. Resultados e ressalvas em [qa/QA_FINAL_REPORT.md](qa/QA_FINAL_REPORT.md) |
+| Abrir Reels públicos reais sem login, transcrever e identificar | No computador, com 211 Reels. Resultados e ressalvas em [qa/QA_FINAL_REPORT.md](qa/QA_FINAL_REPORT.md) |
 | Reel compartilhado só pelo link **dentro do iPhone**, com o TMDB real: título certo salvo sozinho | Um Reel, conferido por quem usa o app em 29/12/2026 |
 | Os 51 tipos de erro vistos em Reels reais, com teste para cada um | `npm test` |
 | Exportar diagnóstico, só com confirmação da pessoa | `npm test`. O botão ainda não foi tocado em um aparelho |

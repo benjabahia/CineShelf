@@ -1,88 +1,132 @@
-# Relatório final do teste com Reels reais
+# Relatório final da missão de precisão
+
+Noite de 29/12/2026, na branch `feat/precisao`. A `main` não foi alterada. O relatório da rodada da tarde está em [QA_FINAL_REPORT_PRIMEIRA_RODADA.md](QA_FINAL_REPORT_PRIMEIRA_RODADA.md).
 
 ## A. Resumo
 
-- Início: 29/12/2026, 12h04. Fim das medições: 13h18 (horário de Brasília).
-- 109 Reels avaliados, de oito perfis ou mais; 80 são do @ailtonjvnior.
-- 35 tipos de erro registrados, cada um com correção e teste automático.
-- **A meta de 90% não foi atingida em Reels inéditos.** O app melhorou muito nos Reels usados para corrigi-lo, e pouco nos que ele nunca tinha visto.
+- **As metas não foram atingidas.** Em Reels nunca vistos, o título certo ficou em primeiro em 36 de 64 (56%). A meta é 90%.
+- **Não há prova de que as regras novas acertem mais** que as antigas em Reels nunca vistos. A diferença medida é pequena.
+- **A IA do iPhone está pronta para teste, mas sem resultado.** Ela só roda em um iPhone com Apple Intelligence.
+- O app ganhou o diagnóstico exportável, o registro de erros e a tela que compara a IA com as regras.
+- Os 203 testes automáticos passam. **Nada foi testado em um iPhone físico.**
 
-## B. Resultados
+## B. Resultado em Reels nunca vistos
 
-### O número que mais importa: Reels nunca vistos
+Dois grupos, com a resposta certa anotada antes de rodar o app. Cada grupo foi medido uma vez com a versão pronta naquele momento. As regras antigas passaram pelos mesmos Reels.
 
-Medidos com o código congelado, antes de qualquer correção por causa deles. Só Reels sobre um título:
-
-| Medição | Salvou sozinho o certo | Certo em primeiro lugar | Salvou errado (todos os Reels) |
-| --- | --- | --- | --- |
-| Validação 1 (11 Reels) | 2 (18%) | 6 (55%) | 1 |
-| Inéditos (8 Reels) | 3 (38%) | 5 (62%) | 1 |
-| **Soma (19 Reels)** | **5 (26%)** | **11 (58%)** | **2** |
-| Versão antiga, nos mesmos 19 | 3 (16%) | 5 (26%) | 1 |
-
-São poucos Reels, então a margem de erro é grande. Os dois erros de salvamento foram corrigidos depois.
-
-### Versão final, em todos os conjuntos
-
-**Estes números são otimistas**: as falhas de todos os conjuntos já serviram para ajustar o código.
-
-| Conjunto | Salvou sozinho o certo | Certo em primeiro | Salvou errado | Títulos de listas encontrados | Outros títulos encontrados | Sem título: não sugeriu nada |
-| --- | --- | --- | --- | --- | --- | --- |
-| Desenvolvimento (54) | 21/24 | 23/24 | 0 | 54/61 | 21/53 | 10/12 |
-| Validação 1 (26) | 8/11 | 9/11 | 0 | 27/29 | 18/42 | 3/5 |
-| Regressão (14) | 4/6 | 5/6 | 0 | 27/51 | | |
-| Inéditos (15) | 4/8 | 7/8 | 0 | 5/5 | 0/3 | 1/5 |
-| **Total (109)** | **37/49 (76%)** | **44/49 (90%)** | **0** | **113/146 (77%)** | **39/98 (40%)** | **14/22 (64%)** |
-| Versão antiga | 11/49 (22%) | 17/49 (35%) | 2 | 55/146 (38%) | 29/98 (30%) | 7/22 (32%) |
-
-"Outros títulos" são montagens, jogos de adivinhar e notícias. Quatro títulos ainda aparecem marcados por engano em listas, que pedem confirmação. Uma montagem com 12 filmes salva só um, que está certo.
-
-Com os quadros do Android (intervalos regulares), nos 80 Reels do @ailtonjvnior: 27/35 salvos certos, contra 29/35 no iPhone, e 74/90 títulos de listas, contra 81/90.
-
-## C. Erros
-
-Lista completa, com causas e o que continua sem solução, em [QA_ERRORS.md](QA_ERRORS.md).
-
-## D. Alterações
-
-Em [QA_FIXES.md](QA_FIXES.md). A principal: o app agora lê até 40 quadros do vídeo inteiro, em vez dos 12 primeiros, e entende o papel de cada texto na tela.
-
-## E. Testes finais
-
-| O quê | Tipo | Resultado |
+| Reels de um título | Regras antigas | Regras novas |
 | --- | --- | --- |
-| `npm test` | Unitário e integração, TMDB simulado | 164 de 164 |
-| `npx tsc --noEmit` | Tipos | Sem erros |
-| `npm run calibrate` | Textos escritos para teste | 0 salvos errados no limite usado |
-| Empacotamento do app para iPhone | Montagem do JavaScript | Concluído |
-| 109 Reels reais | **Integração no computador**: fila e SQLite do app, com legenda, quadros e áudio reais | Tabela acima. Link original preservado nos 109, sem duplicidade |
-| Compartilhar pelo Instagram no iPhone | Teste real | **Não feito nesta versão.** Exige instalar o novo `.ipa` |
+| Grupo 1 (40): certo em primeiro | 16 (40%) | 19 (48%) |
+| Grupo 1: salvou sozinho o certo | 6 (15%) | 7 (18%) |
+| Grupo 2 (24): certo em primeiro | 17 (71%) | 17 (71%) |
+| Grupo 2: salvou sozinho o certo | 12 (50%) | 11 (46%) |
+| **Soma (64): certo em primeiro** | **33 (52%)** | **36 (56%)** |
+| **Soma: salvou sozinho o certo** | **18 (28%)** | **18 (28%)** |
 
-### O que muda entre este teste e o iPhone
+| Todos os tipos de Reel | Regras antigas | Regras novas |
+| --- | --- | --- |
+| Grupo 1: salvou errado | 6 de 12 salvos | 6 de 13 salvos |
+| Grupo 2: salvou errado | 1 de 13 salvos | 1 de 12 salvos |
+| Grupo 1: títulos marcados por engano | 3 | 4 |
+| Grupo 2: títulos marcados por engano | 4 | 0 |
+| Grupo 1: títulos achados em listas e montagens | 40 de 87 | 44 de 87 |
+| Grupo 2: títulos achados em listas e montagens | 14 de 32 | 15 de 32 |
 
-- A tela foi lida com o OCR do Windows, não com o Vision da Apple.
-- No lugar do TMDB foi usado um catálogo de 52 mil títulos do Wikidata, porque não há chave no computador. Títulos brasileiros que faltavam foram completados à mão, o que favorece o resultado. Nos Reels de regressão, sete títulos continuam faltando e contam como não encontrados.
-- A busca por elenco, tema e sinopse não pôde ser testada com esse catálogo.
-- A resposta certa foi definida por quem fez o teste, a partir de quadros, legenda e fala, sem conferir cada nome no TMDB.
-- O áudio usou o mesmo modelo de voz do app.
-- O Instagram foi acessado sem login e com pausas. O site do TMDB foi aberto uma vez no começo; como ele não permite robôs, não voltou a ser usado.
+**Como ler:** com 64 Reels, a margem de erro é de uns 12 pontos para mais ou para menos. A diferença de 4 pontos em primeiro lugar pode ser acaso.
 
-## F. GitHub
+### Outras medidas, com as regras novas
 
-O código e estes relatórios vão no mesmo envio à branch `main`. Vídeos, áudios e transcrições dos Reels não foram publicados. 
+| Medida | Grupo 1 (61) | Grupo 2 (35) | Meta |
+| --- | --- | --- | --- |
+| Acerto quando salva sozinho | 54% | 92% | 98% |
+| Certo entre as opções, um título | 65% | 75% | |
+| Salva sozinho, qualquer Reel | 21% | 34% | |
+| Pede confirmação | 49% | 46% | |
+| Não acha nada | 30% | 20% | |
+| Sugere algo em Reel sem título | 3 de 9 | 2 de 6 | |
 
-- Commit principal: `6ae479e`, enviado à `main` e conferido no repositório remoto. Os testes do GitHub passaram.
-- [Compilação do iPhone](https://github.com/benjabahia/CineShelf/actions/runs/52562140455): `.ipa` gerado. O teste no simulador falhou na primeira vez porque o GitHub não conseguiu uma máquina; repetido, passou.
-- [Compilação do Android](https://github.com/benjabahia/CineShelf/actions/runs/52562146007): APK gerado. Não foi aberto em nenhum aparelho.
-- No simulador, o app abre na tela inicial, e o link de compartilhamento chama o CineShelf. O teste para no aviso "Abrir com CineShelf?" do iOS: a identificação não foi exercitada ali.
+O grupo 1 tem 67 Reels; 6 foram marcados como inconclusivos antes da medição e não contam.
 
-## G. Pendências
+### Onde o app acerta
 
-1. Instalar o novo `.ipa` e testar no iPhone, com o TMDB real, seguindo o roteiro em [TESTES.md](../TESTES.md).
-2. Medir com um lote novo de 30 Reels ou mais, sem corrigir nada antes. É a única forma de saber a taxa real.
-3. Nomes que só são falados, quando a transcrição erra ("no esferato").
-4. Montagens rápidas com muitos pôsteres.
+Certo em primeiro lugar, nos dois grupos somados, conforme a última evidência que o app precisou ler:
 
-## H. Desligamento
+| Última evidência | Certo em primeiro |
+| --- | --- |
+| Legenda | 20 de 22 (91%) |
+| Tela | 5 de 10 (50%) |
+| Fala | 11 de 32 (34%) |
 
-O comando `shutdown /s /t 60` é iniciado como último passo, depois de confirmado o envio deste relatório. Como o arquivo é salvo antes, ele não comprova que o computador desligou.
+Quando a legenda basta, o app já chega à meta. **O problema está nos Reels em que o nome só aparece no vídeo**, e é ali que a IA pode ajudar.
+
+## C. Resultado nos Reels já conhecidos
+
+Números **otimistas**: esses Reels orientaram as correções. Servem para ver que nada piorou.
+
+| Conjunto | Medida | Antes | Versão final |
+| --- | --- | --- | --- |
+| 109 antigos | Certo em primeiro | 37 de 49 | 41 de 49 |
+| 109 antigos | Salvou sozinho o certo | 29 de 49 | 33 de 49 |
+| 109 antigos | Salvou errado | 4 | 0 |
+| Grupo 1, depois de corrigir | Salvou sozinho o certo | 7 de 40 | 11 de 40 |
+| Grupo 1, depois de corrigir | Salvou errado | 6 | 0 |
+| Grupo 2, depois de corrigir | Salvou sozinho o certo | 11 de 24 | 12 de 24 |
+
+## D. O que foi feito
+
+| Etapa do plano | Situação |
+| --- | --- |
+| Diagnóstico exportável, só com confirmação | Feito, testado no computador |
+| Linha de base antes das mudanças | [Feita](QA_BASELINE.md), sem o TMDB real |
+| Leitura pela IA do iPhone | Código pronto e compilado. [Sem resultado](QA_IA_COMPARISON.md) |
+| Modelo de voz maior | [Medido](QA_TRANSCRIPTION.md). Não entrou |
+| Comparação pelo som | Entrou, só para sugerir |
+| Idioma | Medido. Fica automático |
+| Transcrição da Apple | Código pronto. Sem resultado |
+| Confiança com confirmação obrigatória | Entrou. O limite de 0,86 não mudou |
+| Registro dos erros corrigidos pela pessoa | Feito, testado no computador |
+| Erros viram testes | 16 tipos novos, [E36 a E51](QA_ERRORS.md) |
+
+A versão final das regras é a `2026.12.29-d`.
+
+## E. Testes
+
+| Teste | Resultado |
+| --- | --- |
+| `npm test` | 203 passaram, nenhum falhou |
+| `npm run typecheck` | Sem erros |
+| `npm run calibrate` | Nenhum salvo errado no limite usado |
+| Fila e banco reais com 211 Reels, no computador | Feito |
+| Compilação do iPhone e do Android | Ver a seção H |
+| **iPhone físico** | **Não feito** |
+| **TMDB real** | **Não feito. Falta a chave** |
+
+Um dos envios da noite (`df6318c`) subiu com um teste falhando, por erro na ordem dos comandos. Foi corrigido no envio seguinte (`9d797e2`).
+
+## F. Limitações
+
+- O catálogo é uma cópia local, não o TMDB. Ele não tem sinopses nem palavras-chave.
+- Alguns nomes brasileiros foram completados à mão no catálogo, inclusive de títulos dos grupos inéditos, sempre antes da medição. **Isso favorece o app.** Sem esses nomes, o certo em primeiro cai de 19 para 18 no grupo 1 e de 17 para 15 no grupo 2.
+- O texto da tela foi lido pelo Windows, não pelo iPhone.
+- As respostas certas foram anotadas por quem fez o teste, a partir da legenda, da tela e da fala, sem conferência de outra pessoa.
+- No [DhgokBwpeS4](https://www.instagram.com/reel/DhgokBwpeS4/), a anotação errou: a legenda recomenda mesmo a série "The Kingdom", que o app salvou. O número oficial **não foi mudado** e conta como erro do app.
+- O grupo 2 tem muitos perfis de plataformas e cinemas, com o nome na legenda. Por isso ele é mais fácil que o grupo 1.
+- Cinco perfis aparecem nos dois grupos, com Reels diferentes. O perfil dos 109 antigos não foi guardado, então não dá para descartar repetição com eles.
+
+## G. O que depende de você
+
+1. **Chave do TMDB:** crie a chave gratuita e coloque em `C:\CineShelf\.env.local`, em uma linha `TMDB_TOKEN=sua-chave`. O Git ignora esse arquivo.
+2. **Instalar a versão nova** no iPhone, pelo Wi-Fi, com o Sideloadly.
+3. **Ligar o Apple Intelligence** e abrir **Ajustes → Teste da IA do iPhone** no CineShelf.
+4. **Fazer o [roteiro de precisão](../TESTES.md#roteiro-de-precisão-no-iphone)**, de uns 40 minutos.
+
+O passo 3 é o mais importante: ele decide se vale integrar a IA.
+
+## H. Entrega
+
+- **Branch:** `feat/precisao`, no repositório público. A `main` não foi alterada.
+- **Código final do app:** commit `849d743`. Os envios seguintes só mudam documentos.
+- **[Compilação do iPhone](https://github.com/benjabahia/CineShelf/actions/runs/52666573017):** AGUARDANDO.
+- **[Compilação do Android](https://github.com/benjabahia/CineShelf/actions/runs/52666592083):** AGUARDANDO.
+- **Conferência do envio:** nenhuma chave, transcrição, vídeo ou diagnóstico foi publicado.
+- **Desligamento:** o comando `shutdown /s /t 60` é o último passo, depois deste envio. Este arquivo é salvo antes, então não comprova que o computador desligou.

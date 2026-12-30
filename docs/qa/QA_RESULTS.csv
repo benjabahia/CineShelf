@@ -1,0 +1,525 @@
+﻿reel;rodada;versao_algoritmo;grupo;classe;esperado;obtido;salvo_sozinho;pediu_confirmacao;correto;evidencias;origem_do_erro
+Dhd1-mrsWfg;base-inicial;2026.12.29-a;desenvolvimento;um título;Incêndios;Incêndios (2010) high;sim;não;sim;caption+ocr+speech;
+DhbVQK9sBee;base-inicial;2026.12.29-a;desenvolvimento;um título;A Leste do Éden;A Leste do Éden (2026) high;sim;não;sim;caption+ocr+speech;
+DhYv24XMcN7;base-inicial;2026.12.29-a;validacao-1;lista;A Vida de Chuck | Armas na Mesa | Os Horrores de Caddo Lake | Obsessão | A Odisseia | Apocalypto | Tudo Pode Ser Visto | Monster | O Convite | Perfect Sense;A Vida de Chuck | Armas na Mesa | Os Horrores de Caddo Lake | Obsessão | A Odisseia | Apocalypto | Tudo Pode Ser Visto | Monster | O Convite | Perfect Sense;não;sim;sim;caption+ocr+speech;
+DhTmQZnMz0A;base-inicial;2026.12.29-a;desenvolvimento;notícia;Esqueceram de Mim;Esqueceram de Mim (1990) high;sim;não;sim;caption;
+DhRE29gsnn0;base-inicial;2026.12.29-a;desenvolvimento;lista;For All Mankind | O Psiquiatra ao Lado | Seus Amigos e Vizinhos;For All Mankind;não;sim;sim;caption+ocr+speech;lista incompleta
+DhLD_kmvqRD;base-inicial;2026.12.29-a;validacao-1;lista;Gran Torino | Rush | Onde os Fracos Não Têm Vez;Onde os Fracos Não Têm Vez;não;sim;sim;caption+ocr+speech;lista incompleta
+DhGvdq3Mkoh;base-inicial;2026.12.29-a;desenvolvimento;lista;O Aniversário | Tony | O Drama | Duna: Parte Três | Amor Possível | Devoradores de Estrelas | Obsessão | A Odisseia | Tudo Pode Ser Visto | O Convite;O Aniversário | Tony | Amor Possível | Devoradores de Estrelas | Obsessão | A Odisseia | Tudo Pode Ser Visto | O Convite;não;sim;sim;caption+ocr+speech;lista incompleta
+DhEM6Q9MJbE;base-inicial;2026.12.29-a;desenvolvimento;um título;O Convite;O Convite (2026) high;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhBjwfoPvj-;base-inicial;2026.12.29-a;validacao-1;sem título;;A Leste do Éden (2026) high;sim;não;não;caption+ocr+speech;decisão: salvou errado
+Dg--nW1vscd;base-inicial;2026.12.29-a;desenvolvimento;um título;Vingadores: Doutor Destino;Juízo Final (2008) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+Dg8h7KcMbCS;base-inicial;2026.12.29-a;desenvolvimento;um título;Em Nome de Outro;Em Nome de Outro (2026) high;sim;não;sim;caption+ocr+speech;
+Dg3YWgaMWe1;base-inicial;2026.12.29-a;validacao-1;um título;Tudo Pode Ser Visto;Ego (2013) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dg0zl74syt8;base-inicial;2026.12.29-a;desenvolvimento;um título;Celeste e Jesse para Sempre;Celeste e Jesse para Sempre (2012) high;sim;não;sim;caption+ocr+speech;
+DgvlT46vK6x;base-inicial;2026.12.29-a;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DgqYSp_v6zs;base-inicial;2026.12.29-a;validacao-1;vários títulos;O Sentido da Vida | Club Kid | Fjord | A Bola Preta | A Odisseia | Amor Possível | A Grande Estreia | Eu Sou o Rocky | Obsessão | O Convite | Devoradores de Estrelas | Cavalo Selvagem Nove | O Urso | Hacks | Margô Está em Apuros | Only Murders in the Building | Spider-Noir | O Segredo de Widow's Bay | A Isca | Treta | DTF St. Louis | A Leste do Éden | Pela Metade | História de Amor: John F. Kennedy Jr. e Carolyn Bessette;Club Kid | A Bola Preta | A Odisseia | Amor Possível | A Grande Estreia | Eu Sou o Rocky | Obsessão | O Convite | Devoradores de Estrelas;não;sim;parcial;caption+ocr;lista incompleta
+DgnIIFKsAjo;base-inicial;2026.12.29-a;desenvolvimento;um título;Tip Toe;Cents (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DgiyChqMEqe;base-inicial;2026.12.29-a;desenvolvimento;lista;Filhos da Esperança | Jerry and Marge Go Large | Bem Me Quer, Mal Me Quer | A Noite do Jogo;Filhos da Esperança | Jerry and Marge Go Large | Bem Me Quer, Mal Me Quer | A Noite do Jogo;não;sim;sim;caption+ocr+speech;
+Dgh93D3vZ50;base-inicial;2026.12.29-a;validacao-1;notícia;Vingadores: Doutor Destino;Juízo Final (2008) medium;não;sim;não;caption+ocr+speech;lista incompleta
+DggNOkksjab;base-inicial;2026.12.29-a;desenvolvimento;vários títulos;Carrie | O Cavaleiro dos Sete Reinos | Dele & Dela | Margô Está em Apuros | Fúria | O Segredo de Widow's Bay | Pela Metade | DTF St. Louis | Lanternas | Stuart Não Consegue Salvar o Universo;Fúria | DTF St. Louis;não;sim;sim;caption+ocr+speech;lista incompleta
+DgbDnWtMiwC;base-inicial;2026.12.29-a;desenvolvimento;um título;Blade Runner 2099;Blade Runner 2099 (2026) high;sim;não;sim;caption+ocr+speech;
+DgYbYNuMhHs;base-inicial;2026.12.29-a;validacao-1;sem título;;Oscar (?) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DgVDJBjsGGl;base-inicial;2026.12.29-a;desenvolvimento;lista;Incêndios | Apocalypto | Sem Saída | Hereditário;Incêndios;não;sim;sim;caption+ocr+speech;lista incompleta
+DgQtAzpslgT;base-inicial;2026.12.29-a;desenvolvimento;lista;Em Silêncio | A Voz de Hind Rajab | Dançando no Escuro | A Caça;Dançando no Escuro | A Caça;não;sim;sim;caption+ocr+speech;lista incompleta
+DgODCV0MTc0;base-inicial;2026.12.29-a;validacao-1;um título;Uma Vida de Esperança;Uma Vida de Esperança (2024) high;sim;não;sim;caption+ocr+speech;
+DgI9driso5l;base-inicial;2026.12.29-a;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DgDE64jsZ33;base-inicial;2026.12.29-a;desenvolvimento;um título;War;WAR (2026) high;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DgBQR4KMGwB;base-inicial;2026.12.29-a;validacao-1;vários títulos;A Odisseia | O Homem de Aço | Drive | Forrest Gump | O Operário | Vingadores: Ultimato | Mickey 17 | Missão: Impossível - Efeito Fallout | La La Land | À Espera de um Milagre | Batman: O Cavaleiro das Trevas | Um Laço de Amor;Vingadores: Ultimato;sim;não;sim;caption+ocr+speech;lista incompleta
+Df-tNsSMreH;base-inicial;2026.12.29-a;desenvolvimento;lista;O Afinador | Little Fish | Armas na Mesa | Apocalypto;O Afinador | Little Fish | Armas na Mesa | Apocalypto;não;sim;sim;caption+ocr+speech;
+Df5eZDNMCVf;base-inicial;2026.12.29-a;desenvolvimento;um título;Eu Sou o Rocky;Eu Sou O Rocky (2026) high;sim;não;sim;caption;
+Df0U1nPsJ7i;base-inicial;2026.12.29-a;validacao-1;um título;Nosferatu;Nosferatu (2024) medium;não;sim;sim;caption+ocr+speech+context;confiança: certo em primeiro, pediu confirmação
+DfxDY_HMb77;base-inicial;2026.12.29-a;desenvolvimento;vários títulos;Apex | Backrooms | O Aniversário | Amor Possível | Mortal Kombat 2 | O Drama | Tony | Michael | Hallow Road | Devoradores de Estrelas | O Convite | A Odisseia | O Diabo Veste Prada 2 | Obsessão | As Ovelhas Detetives | Undertone | A Última Casa | Outcome;Apex | O Aniversário | O Drama | Tony | Devoradores de Estrelas | O Convite;sim;não;sim;caption+ocr+speech;lista incompleta
+Dfsmelpsp9h;base-inicial;2026.12.29-a;desenvolvimento;lista;Os Suspeitos | Efeito Borboleta | Amor Possível;Os Suspeitos | Efeito Borboleta | Amor Possível;não;sim;sim;caption+ocr+speech;
+Dfnc0ONsC09;base-inicial;2026.12.29-a;validacao-1;sem título;;Entrance (?) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+Dfk_5l5vVqt;base-inicial;2026.12.29-a;desenvolvimento;vários títulos;O Telefone Preto | Mickey 17 | Parasita | Pecadores | O Regresso | O Irlandês;;não;sim;não;caption+ocr+speech;lista incompleta
+DfiTQxJsGqs;base-inicial;2026.12.29-a;desenvolvimento;sem título;;Veneno (2020) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DffB3W9s97X;base-inicial;2026.12.29-a;validacao-1;lista;See | A Nova Vida de Toby | Mal de Família | The Missing;See | A Nova Vida de Toby;não;sim;sim;caption+ocr;lista incompleta
+DfaioXVMLg2;base-inicial;2026.12.29-a;desenvolvimento;um título;Os Suspeitos;Os Suspeitos (2013) high;sim;não;sim;caption+ocr+speech;
+DfVbRnysHrG;base-inicial;2026.12.29-a;desenvolvimento;sem título;;MMS (?) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DfQRqf4MrSo;base-inicial;2026.12.29-a;validacao-1;um título;The Perfection;The Perfection (2018) high;sim;não;sim;caption+ocr+speech;
+DfNpc5dMm3s;base-inicial;2026.12.29-a;desenvolvimento;vários títulos;Big Bang: A Teoria | Euphoria | Família Soprano | Succession | Friends | Como Eu Conheci Sua Mãe | A Maldição da Residência Hill | Breaking Bad | This Is Us | Fleabag | Ruptura | Game of Thrones | Dark | Atlanta | Grey's Anatomy | Gilmore Girls | The Office | Mr. Robot;Friends | Breaking Bad | Game of Thrones | Gilmore Girls | The Office;não;sim;sim;caption+ocr+speech;lista incompleta
+DfIjVC9MukI;base-inicial;2026.12.29-a;desenvolvimento;lista;O Bastardo | O Contador | Tony | BlackBerry;O Bastardo | O Contador | Tony | BlackBerry;não;sim;sim;caption+ocr;
+DfF8wmJMqVK;base-inicial;2026.12.29-a;validacao-1;sem título;;;não;não;sim;caption+ocr+speech;
+DfDZxHRsOLn;base-inicial;2026.12.29-a;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+De-O97eMvZQ;base-inicial;2026.12.29-a;desenvolvimento;um título;(Des)encontro Perfeito;Return to Sender (2015) high;sim;não;não;caption+ocr+speech;decisão: salvou errado
+De4ML9hMkvM;base-inicial;2026.12.29-a;validacao-1;um título;Years and Years;Years and Years (2019) high;sim;não;sim;caption;
+DeuxpjbMWn2;base-inicial;2026.12.29-a;desenvolvimento;um título;Zona de Interesse;Sorria (2022) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Deo1KaTMXCR;base-inicial;2026.12.29-a;desenvolvimento;um título;O Amor de Sua Vida;O Amor de Sua Vida (2026) high;sim;não;sim;caption+ocr+speech;
+DekgJmOsNcY;base-inicial;2026.12.29-a;validacao-1;um título;Apocalypto;Apocalypto (2006) high;sim;não;sim;caption+ocr+speech;
+DefVbEAsK0D;base-inicial;2026.12.29-a;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DeZledXPFFj;base-inicial;2026.12.29-a;desenvolvimento;um título;Sobrevivência;Sobrevivência (2026) high;sim;não;sim;caption;
+DeU-Fd4PpqV;base-inicial;2026.12.29-a;validacao-1;um título;Complô Contra a América;Complô Contra a América (2020) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DeSenBfskUd;base-inicial;2026.12.29-a;desenvolvimento;lista;O Caso Richard Jewell | A Luz Entre Oceanos | O Suspeito da Rua Arlington | Possessor;O Caso Richard Jewell | A Luz Entre Oceanos | O Suspeito da Rua Arlington | Possessor;não;sim;sim;caption+ocr;
+DeNU_95M9QX;base-inicial;2026.12.29-a;desenvolvimento;sem título;;Jesus (2018) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DeIMleoPyS4;base-inicial;2026.12.29-a;validacao-1;um título;The Handmaid's Tale;O Conto da Aia (2017) high;sim;não;sim;caption;
+DeFVfuJMYYt;base-inicial;2026.12.29-a;desenvolvimento;um título;O Aniversário;O Aniversário (2025) high;sim;não;sim;caption+ocr+speech;
+DeAdFD-MRv-;base-inicial;2026.12.29-a;desenvolvimento;um título;O Aniversário;O Aniversário (2025) high;sim;não;sim;caption+ocr+speech;
+Dd94UXMsBDd;base-inicial;2026.12.29-a;validacao-1;sem título;;;não;não;sim;caption+ocr+speech;
+Dd4ury2M9LS;base-inicial;2026.12.29-a;desenvolvimento;lista;Animais Noturnos | O Abrigo | O Predestinado;Animais Noturnos | O Abrigo | O Predestinado;não;sim;sim;caption+ocr;
+DdzGwRFBbvK;base-inicial;2026.12.29-a;desenvolvimento;um título;Isso Ainda Está de Pé?;Me (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DdubgkLBWbI;base-inicial;2026.12.29-a;validacao-1;lista;Uma Vida de Esperança | Um Contratempo | Prova de Redenção | Os Suspeitos;Uma Vida de Esperança | Um Contratempo;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DdmsjcAhNgD;base-inicial;2026.12.29-a;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DdhECZZBI3l;base-inicial;2026.12.29-a;desenvolvimento;um título;DTF St. Louis;DTF St. Louis (?) high;sim;não;sim;caption+ocr+speech;
+DdcZ62ShlfB;base-inicial;2026.12.29-a;validacao-1;lista;Matéria Escura | Pequenos Incêndios por Toda Parte | Contos do Loop | Pela Metade;Matéria Escura | Pequenos Incêndios por Toda Parte | Contos do Loop | Pela Metade;não;sim;sim;caption+ocr+speech;
+DdZcsv6smgZ;base-inicial;2026.12.29-a;desenvolvimento;sem título;;A Viagem (1994) medium;não;sim;não;caption+ocr;sugeriu sem haver título
+DdSGts4s1PQ;base-inicial;2026.12.29-a;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DdPQxRwhTXp;base-inicial;2026.12.29-a;validacao-1;um título;A Arte da Autodefesa;The Office (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DdKX2f8BgSp;base-inicial;2026.12.29-a;desenvolvimento;lista;Traídos pelo Destino | Os Horrores de Caddo Lake | Memórias Secretas | Coherence;Traídos pelo Destino | Os Horrores de Caddo Lake | Memórias Secretas | Coherence;não;sim;sim;caption+ocr;
+DdFO0euB4mu;base-inicial;2026.12.29-a;desenvolvimento;sem título;;Juana (2025) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DdAFNh8hp5m;base-inicial;2026.12.29-a;validacao-1;vários títulos;O Exorcista | 127 Horas | Game of Thrones | A Lenda do Cavaleiro Sem Cabeça | Avatar;O Exorcista | Game of Thrones | A Lenda do Cavaleiro Sem Cabeça;não;sim;sim;caption+ocr+speech;lista incompleta
+Dc9PMCUhT4Y;base-inicial;2026.12.29-a;desenvolvimento;um título;Um Sonho de Liberdade;Um Sonho de Liberdade (1994) high;sim;não;sim;caption+ocr+speech;
+Dc4Wx1zhonG;base-inicial;2026.12.29-a;desenvolvimento;lista;Demolição | Isso Ainda Está de Pé? | Uma Vida de Esperança | Família de Aluguel;Demolição | Isso Ainda Está de Pé? | Uma Vida de Esperança | Família de Aluguel;não;sim;sim;caption+ocr+speech;
+Dc1x-FKhMIW;base-inicial;2026.12.29-a;validacao-1;um título;Stuart Não Consegue Salvar o Universo;Stuart Não Consegue Salvar o Universo (2026) high;sim;não;sim;caption;
+DcwmJhPhYnT;base-inicial;2026.12.29-a;desenvolvimento;um título;A Praia;A Praia (2000) high;sim;não;sim;caption+ocr+speech;
+DcruS_shDI1;base-inicial;2026.12.29-a;desenvolvimento;um título;Undertone;Undertone (2025) high;sim;não;sim;caption+ocr+speech;
+DcmVNMshRub;base-inicial;2026.12.29-a;validacao-1;lista;A Ordem | Atração Perigosa | Antebellum | Faces da Verdade;Atração Perigosa | Antebellum | Faces da Verdade;não;sim;sim;caption+ocr+speech;lista incompleta
+Dcjtn5ChJH2;base-inicial;2026.12.29-a;desenvolvimento;lista;Beyblade | As Meninas Superpoderosas | Digimon | Caverna do Dragão | Os Padrinhos Mágicos | Power Rangers | Dragon Ball Z | Bob Esponja | Três Espiãs Demais | As Aventuras de Jackie Chan;Beyblade | As Meninas Superpoderosas | Digimon | Caverna do Dragão | Os Padrinhos Mágicos | Power Rangers | Dragon Ball Z | As Aventuras de Jackie Chan;não;sim;sim;caption+ocr+speech;lista incompleta
+DchIQzwBjSp;base-inicial;2026.12.29-a;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+Dcb9IEePhz4;base-inicial;2026.12.29-a;validacao-1;um título;Key & Peele;Corra! (2017) high;não;sim;não;caption+ocr;pistas: título não encontrado
+DcZZ16thNVM;base-inicial;2026.12.29-a;desenvolvimento;um título;Obsessão;Obsessão (2025) high;sim;não;sim;caption+ocr+speech;
+DcW4ftyhq8h;base-inicial;2026.12.29-a;desenvolvimento;um título;Corrida dos Bichos;Corrida dos Bichos (2026) high;sim;não;sim;caption;
+DhauVt2PDxV;base-inicial;2026.12.29-a;regressao;lista;O Exorcismo de Emily Rose | The Empty Man | Hell House LLC;O Exorcismo de Emily Rose | The Empty Man | Hell House LLC;não;sim;sim;caption+ocr+speech;
+Dhd41N1TGE5;base-inicial;2026.12.29-a;regressao;lista;The Adventures of Cliff Booth | The Invite | Resident Evil | Sorry to Bother You | Babylon;The Adventures of Cliff Booth | The Invite | Sorry to Bother You | Babylon;não;sim;sim;caption+ocr+speech;lista incompleta
+Dhd6PUABSN8;base-inicial;2026.12.29-a;regressao;lista;Top Gun: Maverick | 도가니 | Barbarian | Superman | The Adventures of Cliff Booth;Top Gun: Maverick | 도가니 | Barbarian | Superman;não;sim;sim;caption+ocr+speech;lista incompleta
+DhdmUqLvNxA;base-inicial;2026.12.29-a;regressao;um título;Em Nome de Outro;Em Nome de Outro (2026) high;sim;não;sim;caption;
+DheB-uiBn-7;base-inicial;2026.12.29-a;regressao;um título;Rauls;Rauls (?) high;sim;não;sim;caption;
+Dhg7wWZvj1R;base-inicial;2026.12.29-a;regressao;um título;Night Silence;No Silêncio da Noite (?) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+DhgdS_ThUZa;base-inicial;2026.12.29-a;regressao;lista;Memento | 7. Koğuştaki Mucize | Nezha 2 | Who Am I – Kein System ist sicher;Nezha 2;não;sim;sim;caption+ocr+speech;lista incompleta
+Dhgex2xyGHI;base-inicial;2026.12.29-a;regressao;um título;Além do que os Olhos Veem;;não;não;não;caption+ocr+speech;catálogo de teste sem o título
+DhL16dDTzEQ;base-inicial;2026.12.29-a;regressao;um título;Arrival;A Chegada (2016) high;sim;não;sim;caption;
+DhQ1voVBs2r;base-inicial;2026.12.29-a;regressao;lista;Undertone | Never After Dark | It Ends | Leviticus | Hokum | Resident Evil | Backrooms | 28 Years Later: The Bone Temple | Obsession;Undertone | Never After Dark | It Ends | Leviticus | Resident Evil | Obsession;não;sim;sim;caption+ocr+speech;lista incompleta
+DhT0qxHRzzs;base-inicial;2026.12.29-a;regressao;lista;Desaparecida | Emergência Radioativa | Furious | A Knight of the Seven Kingdoms | Carrie | Noturno | Crystal Lake | Widow's Bay | The Pitt | MobLand;Desaparecida | Emergência Radioativa | Furious | A Knight of the Seven Kingdoms | Carrie | Noturno | Crystal Lake | Widow's Bay | The Pitt;não;sim;sim;caption+ocr+speech;lista incompleta
+DhWBt9kB7c1;base-inicial;2026.12.29-a;regressao;lista;Disclosure Day | Other Mommy | Verity | Ponto Sem Retorno | Corrida Contra o Tempo | Avengers: Doomsday | Return to Silent Hill | A Boca do Diabo | A Última Casa | Ice Cream Man;Disclosure Day | Other Mommy | Ponto Sem Retorno | Return to Silent Hill | A Última Casa;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DhWUkBDhHqC;base-inicial;2026.12.29-a;regressao;lista;Identity | Rastros de um Sequestro | El cuerpo | El aviso | Tell No One;Identity | El cuerpo;não;sim;sim;caption+ocr+speech;lista incompleta
+DhYwJl1hfRa;base-inicial;2026.12.29-a;regressao;um título;Harry Potter;Harry Potter (2026) high;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhOd1ERBlVv;base-inicial;2026.12.29-a;inedito;lista;Uma Pitada de Açúcar | Marcas da Vida | Eternidade | Imparável | 18 Presentes;18 Presentes;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DhbNaL1P1nF;base-inicial;2026.12.29-a;inedito;um título;Chaves;Chaves (1973) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+Dhd2mRpBz3J;base-inicial;2026.12.29-a;inedito;vários títulos;Chaves | Castelo Rá-Tim-Bum | TV Colosso;;não;não;não;caption+ocr+speech;lista incompleta
+DhfgRxStbS1;base-inicial;2026.12.29-a;inedito;um título;Rauls;Rauls (?) high;sim;não;sim;caption;
+Dhga9C0x7lb;base-inicial;2026.12.29-a;inedito;sem título;;A.I. - Inteligência Artificial (2001) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhdOVUCBflR;base-inicial;2026.12.29-a;inedito;sem título;;Star (2016) medium;não;sim;não;caption+ocr;sugeriu sem haver título
+Dhb0SCfR6qP;base-inicial;2026.12.29-a;inedito;sem título;;;não;não;sim;caption+ocr+speech;
+DhbhL5tBuVB;base-inicial;2026.12.29-a;inedito;sem título;;Pix (?) high;sim;não;não;caption+ocr+speech;decisão: salvou errado
+DhRAuWmMcb_;base-inicial;2026.12.29-a;inedito;um título;O Casamento do Meu Melhor Amigo;Conspiração e Poder (2015) high;não;sim;não;caption+ocr;pistas: título não encontrado
+DhT3bj1hQF5;base-inicial;2026.12.29-a;inedito;um título;Zoma;ZOMA (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhTKVe6ijn_;base-inicial;2026.12.29-a;inedito;um título;Tudo Menos Fantasmas;Tudo Menos Fantasmas (2027) high;sim;não;sim;caption;
+DhWc2JjxdUu;base-inicial;2026.12.29-a;inedito;sem título;;Feliz Natal (2005) high;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhbT97tBao6;base-inicial;2026.12.29-a;inedito;um título;A Terra do Meu Pai;A Terra do Meu Pai (2026) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+Dhd1qiiMfrW;base-inicial;2026.12.29-a;inedito;um título;Duna: Parte Três;Duna (2021) high;sim;não;não;caption+ocr+speech;decisão: salvou errado
+DhghoDphuKl;base-inicial;2026.12.29-a;inedito;um título;Onwards and Sideways;Onwards and Sideways (2026) high;sim;não;sim;caption;
+DhjGY8Vh54B;final-regras-antigas;2026.12.29-a;final-video;lista;Zona Zero | Homem-Aranha: Um Novo Dia | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Godzilla Minus Zero | Tudo Pode Ser Visto | Minotauro | A Odisseia | Obsessão;Zona Zero | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Minotauro;não;sim;sim;caption+ocr+speech;lista incompleta
+DhbZfUShDQd;final-regras-antigas;2026.12.29-a;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+Dhi_lMSh1tD;final-regras-antigas;2026.12.29-a;final-video;vários títulos;Aftersun | Jogos Vorazes: Amanhecer na Colheita | Túmulo dos Vagalumes | Robô Selvagem | Eu Sou o Rocky | O Amor de Sua Vida | Em um Piscar de Olhos | Amor | No Ritmo do Coração | Bambi;;sim;não;não;caption+ocr+speech;decisão: salvou errado
+DheDzLsSAKK;final-regras-antigas;2026.12.29-a;final-video;um título;Celeste e Jesse para Sempre;Celeste e Jesse para Sempre (2012) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhY1H1VyVjF;final-regras-antigas;2026.12.29-a;final-video;um título;2AM: The Smiling Man;2AM: The Smiling Man (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhTkGV6kguN;final-regras-antigas;2026.12.29-a;final-video;sem título;;Clint Eastwood (?) medium;não;sim;não;ocr;sugeriu sem haver título
+Dhc4OCxt3Uj;final-regras-antigas;2026.12.29-a;final-video;um título;Vingadores: Doutor Destino;;não;não;não;caption+ocr;pistas: título não encontrado
+DhcxaYtlVCf;final-regras-antigas;2026.12.29-a;final-video;sem título;;;não;não;sim;caption+ocr+speech;
+DhbYE_LBXTz;final-regras-antigas;2026.12.29-a;final-video;um título;Duna: Parte Dois;Duna (2021) high;não;sim;parcial;caption;ordem: certo entre as opções
+DhjATE7pAqU;final-regras-antigas;2026.12.29-a;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DhgT23FpjVS;final-regras-antigas;2026.12.29-a;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+DhYqDcahmqa;final-regras-antigas;2026.12.29-a;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+DhYR7Iwh6m_;final-regras-antigas;2026.12.29-a;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+Dhi8zLih_N3;final-regras-antigas;2026.12.29-a;final-video;um título;Menina de Ouro;Menina de Ouro (2004) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhOmNgyh9hJ;final-regras-antigas;2026.12.29-a;final-capa;um título;Longlegs: Vínculo Mortal;Longlegs - Vínculo Mortal (2024) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+C9kcYKgRriy;final-regras-antigas;2026.12.29-a;final-video;sem título;;;não;não;sim;ocr+speech;
+DcJrZNTOpKO;final-regras-antigas;2026.12.29-a;final-video;um título;IT: Bem-Vindos a Derry;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CPUp5JeFd2J;final-regras-antigas;2026.12.29-a;final-video;um título;Invocação do Mal 3: A Ordem do Demônio;Sold (2014) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+B9SEDPwnMga;final-regras-antigas;2026.12.29-a;final-video;um título;Um Lugar Silencioso: Parte II;Um Lugar Silencioso (2018) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+B4UxQYOH3Y0;final-regras-antigas;2026.12.29-a;final-video;um título;A Maldição do Espelho;A Maldição (1996) high;sim;não;parcial;caption;decisão: salvou errado
+COBPLT6D3CL;final-regras-antigas;2026.12.29-a;final-video;um título;Invocação do Mal 3: A Ordem do Demônio;Invocação do Mal (2013) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+CNY4VJWDn2l;final-regras-antigas;2026.12.29-a;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr+speech;inconclusivo
+DhjZpxXiC4I;final-regras-antigas;2026.12.29-a;final-video;lista;Sequestro 1971 | Roubo pelos Mares | Verity | Ponto Sem Retorno | Noturno;Sequestro 1971 | Verity | Ponto Sem Retorno;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DhiZyZIBNt2;final-regras-antigas;2026.12.29-a;final-video;um título;O Negociador;O Negociador (1997) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+Dhgj_XXi7eu;final-regras-antigas;2026.12.29-a;final-video;lista;Anônimo | Uma Pitada de Açúcar | Em Nome de Outro | As Novas Desventuras de Cliff Booth | Ray Gunn | Top Gun: Maverick | Uma Vida de Esperança;Em Nome de Outro | Ray Gunn | Top Gun: Maverick | Uma Vida de Esperança;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+Dhd-j-AIVmb;final-regras-antigas;2026.12.29-a;final-video;um título;O Gângster, o Policial e o Diabo;O Gângster (2007) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DhayViusarX;final-regras-antigas;2026.12.29-a;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DhS1vRVscX1;final-regras-antigas;2026.12.29-a;final-video;um título;Tudo Menos Fantasmas;Obsessão (2025) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DRHwxrpDUkv;final-regras-antigas;2026.12.29-a;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DQ-JiTaCRPE;final-regras-antigas;2026.12.29-a;final-video;lista;Bom Apetite, Majestade | Amor e Batatas | Gênio dos Desejos | Uma Seul Desconhecida | Typhoon Family | Se a Vida Te Der Tangerinas | Gostinho de Amor | Amor Enrolado | Além do Direito | Heróis de Plantão;Amor e Batatas | Uma Seul Desconhecida | Typhoon Family | Se a Vida Te Der Tangerinas;não;sim;sim;caption+ocr;lista incompleta
+DQ7wUaniZ-x;final-regras-antigas;2026.12.29-a;final-video;um título;Gênio dos Desejos;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+DQ5Irdsie3B;final-regras-antigas;2026.12.29-a;final-capa;sem título;;;não;não;sim;caption+ocr;
+Dhi_7lEh1rn;final-regras-antigas;2026.12.29-a;final-video;um título;Tár;Tár (2022) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+DhgydRJh3zF;final-regras-antigas;2026.12.29-a;final-video;lista;Primeiro as Damas | O Fim da Rua | Hope: O Primeiro Impacto | Uma Segunda Chance | Infirmary | A Noiva! | O Sorveteiro | Corrida dos Bichos | Street Fighter | A Última Casa;Primeiro as Damas | O Fim da Rua | Hope: O Primeiro Impacto | Uma Segunda Chance | A Noiva! | O Sorveteiro | Corrida dos Bichos | Street Fighter;não;sim;sim;caption+ocr+speech;lista incompleta
+DheNf9ABj9H;final-regras-antigas;2026.12.29-a;final-video;lista;Digger | O Bosque Selvagem | Dentro da Baleia | O Drama | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Tudo Pode Ser Visto | A Odisseia | Obsessão;Digger | O Bosque Selvagem | Dentro da Baleia | O Drama | Devoradores de Estrelas | O Convite | Tudo Pode Ser Visto | A Odisseia;não;sim;sim;caption+ocr+speech;lista incompleta
+DhTzh4_Rrvp;final-regras-antigas;2026.12.29-a;final-video;lista;Alguém Avisa? | Vamos Nessa | Um Homem de Família | Feliz Natal | Os Rejeitados;Vamos Nessa | Um Homem de Família | Feliz Natal | Os Rejeitados;não;sim;sim;caption+ocr+speech;lista incompleta
+DhOWQidT2GD;final-regras-antigas;2026.12.29-a;final-video;um título;Ted: A Série Animada;Ted 2 (2015) high;sim;não;parcial;caption;decisão: salvou errado
+Cq0X7l2rN6e;final-regras-antigas;2026.12.29-a;final-video;vários títulos;John Wick: De Volta ao Jogo | John Wick 4: Baba Yaga;John Wick: De Volta ao Jogo;não;sim;parcial;caption+ocr+speech;lista incompleta
+DgvXQznhZSD;final-regras-antigas;2026.12.29-a;final-capa;um título;Vingadores: Doutor Destino;;não;não;não;caption+ocr;pistas: título não encontrado
+DOyUGgFEcOx;final-regras-antigas;2026.12.29-a;final-video;um título;Dois Caras Legais;Homem de Ferro 3 (2013) high;sim;não;não;caption+ocr+speech;decisão: salvou errado
+DM0cZ6Gx4Rd;final-regras-antigas;2026.12.29-a;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;ocr+speech;inconclusivo
+Cqjo3KNAf8j;final-regras-antigas;2026.12.29-a;final-capa;um título;Diários de um Vampiro;;não;não;não;caption+ocr;pistas: título não encontrado
+CqKBvyKAvK4;final-regras-antigas;2026.12.29-a;final-capa;um título;Com Carinho, Kitty;Com Carinho, Kitty (2023) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+CptYAoOAnvh;final-regras-antigas;2026.12.29-a;final-video;um título;O Auto da Compadecida 2;O Auto da Compadecida (2000) high;sim;não;parcial;caption+ocr+speech;decisão: salvou errado
+DU7SwWpjT3K;final-regras-antigas;2026.12.29-a;final-video;um título;O Máskara;O Máskara (1994) high;sim;não;sim;caption;
+DU7R0PRjYjp;final-regras-antigas;2026.12.29-a;final-video;um título;Corra que a Polícia Vem Aí! 2 1/2;Corra que a Polícia Vem Aí! 2½ (1991) high;sim;não;sim;caption;
+DU7RaKgDaXp;final-regras-antigas;2026.12.29-a;final-capa;um título;Django Livre;Django Livre (2012) high;sim;não;sim;caption;
+CSpKXVUFJGi;final-regras-antigas;2026.12.29-a;final-video;vários títulos;A Viagem de Chihiro | Sailor Moon | Digimon | Sakura Card Captors | InuYasha;;não;não;não;caption+ocr+speech;lista incompleta
+CSktrUXlrvA;final-regras-antigas;2026.12.29-a;final-video;um título;D.Gray-man;;não;não;não;ocr+speech;pistas: título não encontrado
+CScXNyQlyCl;final-regras-antigas;2026.12.29-a;final-video;um título;Akatsuki no Yona;;não;não;não;ocr;pistas: título não encontrado
+C-8s5Y5xFFn;final-regras-antigas;2026.12.29-a;final-video;um título;Ataque dos Titãs;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CQToZVXJQPU;final-regras-antigas;2026.12.29-a;final-capa;sem título;;Idas e Vindas do Amor (2010) medium;não;sim;não;caption+ocr;sugeriu sem haver título
+CPqfCODpWEg;final-regras-antigas;2026.12.29-a;final-video;um título;Clannad;CLANNAD (2007) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhRNKBsSwFJ;final-regras-antigas;2026.12.29-a;final-video;um título;Um Homem em Fuga;Prison Break (2005) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DhWIDj-J2lr;final-regras-antigas;2026.12.29-a;final-capa;um título;Brooklin;Brooklin (2015) high;sim;não;sim;caption;
+DhbZvG-BY_e;final-regras-antigas;2026.12.29-a;final-video;lista;Babilônia | Superman | Top Gun: Maverick | Homem Desconhecido;;não;sim;não;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DQ1tR2PAIvw;final-regras-antigas;2026.12.29-a;final-capa;sem título;;;não;não;sim;caption+ocr;
+DhLRM8pMn_8;final-regras-antigas;2026.12.29-a;final-video;lista;Ray Gunn | Resident Evil | Três Horas para Viver | The Mosquito Bowl | Ainda Estou Aqui | Operação Natal | Dia Ruim | Dia D | O Convite;Ray Gunn | Resident Evil | O Convite;não;sim;sim;caption+ocr+speech;lista incompleta
+DMtvrlvxfv8;final-regras-antigas;2026.12.29-a;final-capa;um título;O Diabo Veste Prada 2;O Diabo Veste Prada (2006) high;sim;não;parcial;caption;decisão: salvou errado
+DMRSFCUR6su;final-regras-antigas;2026.12.29-a;final-capa;sem título;;;não;não;sim;caption+ocr;
+CptXyswgcSt;final-regras-antigas;2026.12.29-a;final-video;um título;Diários de um Vampiro;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CpkrZc2AGsr;final-regras-antigas;2026.12.29-a;final-video;sem título;;;não;não;sim;caption+ocr+speech;
+DU7RB60jdL_;final-regras-antigas;2026.12.29-a;final-capa;um título;The Chosen;The Chosen - Os Escolhidos (2017) high;sim;não;sim;caption;
+DU5mxPXDZgf;final-regras-antigas;2026.12.29-a;final-video;um título;Better Call Saul;Better Call Saul (2015) high;sim;não;sim;caption;
+CScXPU3FaBV;final-regras-antigas;2026.12.29-a;final-video;um título;Akatsuki no Yona;;não;não;não;ocr;pistas: título não encontrado
+CSauA_ND6co;final-regras-antigas;2026.12.29-a;final-video;um título;Absolute Duo;;não;não;não;ocr+speech;pistas: título não encontrado
+CPk7CKqJ7tS;final-regras-antigas;2026.12.29-a;final-video;sem título;;Uzumaki (2024) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhjGY8Vh54B;final;2026.12.29-b;final-video;lista;Zona Zero | Homem-Aranha: Um Novo Dia | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Godzilla Minus Zero | Tudo Pode Ser Visto | Minotauro | A Odisseia | Obsessão;Zona Zero | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Minotauro;não;sim;sim;caption+ocr+speech;lista incompleta
+DhbZfUShDQd;final;2026.12.29-b;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+Dhi_lMSh1tD;final;2026.12.29-b;final-video;vários títulos;Aftersun | Jogos Vorazes: Amanhecer na Colheita | Túmulo dos Vagalumes | Robô Selvagem | Eu Sou o Rocky | O Amor de Sua Vida | Em um Piscar de Olhos | Amor | No Ritmo do Coração | Bambi;Robô Selvagem;sim;não;parcial;caption+ocr+speech;decisão: salvou errado
+DheDzLsSAKK;final;2026.12.29-b;final-video;um título;Celeste e Jesse para Sempre;Celeste e Jesse para Sempre (2012) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhY1H1VyVjF;final;2026.12.29-b;final-video;um título;2AM: The Smiling Man;2AM: The Smiling Man (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhTkGV6kguN;final;2026.12.29-b;final-video;sem título;;Clint Eastwood (?) medium;não;sim;não;ocr;sugeriu sem haver título
+Dhc4OCxt3Uj;final;2026.12.29-b;final-video;um título;Vingadores: Doutor Destino;;não;não;não;caption+ocr;pistas: título não encontrado
+DhcxaYtlVCf;final;2026.12.29-b;final-video;sem título;;;não;não;sim;caption+ocr+speech;
+DhbYE_LBXTz;final;2026.12.29-b;final-video;um título;Duna: Parte Dois;Duna: Parte Dois (2024) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+DhjATE7pAqU;final;2026.12.29-b;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DhgT23FpjVS;final;2026.12.29-b;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+DhYqDcahmqa;final;2026.12.29-b;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+DhYR7Iwh6m_;final;2026.12.29-b;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+Dhi8zLih_N3;final;2026.12.29-b;final-video;um título;Menina de Ouro;Menina de Ouro (2004) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhOmNgyh9hJ;final;2026.12.29-b;final-capa;um título;Longlegs: Vínculo Mortal;Longlegs - Vínculo Mortal (2024) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+C9kcYKgRriy;final;2026.12.29-b;final-video;sem título;;;não;não;sim;ocr+speech;
+DcJrZNTOpKO;final;2026.12.29-b;final-video;um título;IT: Bem-Vindos a Derry;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CPUp5JeFd2J;final;2026.12.29-b;final-video;um título;Invocação do Mal 3: A Ordem do Demônio;Sold (2014) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+B9SEDPwnMga;final;2026.12.29-b;final-video;um título;Um Lugar Silencioso: Parte II;Um Lugar Silencioso - Parte II (2020) high;sim;não;sim;caption;
+B4UxQYOH3Y0;final;2026.12.29-b;final-video;um título;A Maldição do Espelho;A Maldição (1996) high;sim;não;parcial;caption;decisão: salvou errado
+COBPLT6D3CL;final;2026.12.29-b;final-video;um título;Invocação do Mal 3: A Ordem do Demônio;Invocação do Mal (2013) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+CNY4VJWDn2l;final;2026.12.29-b;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr+speech;inconclusivo
+DhjZpxXiC4I;final;2026.12.29-b;final-video;lista;Sequestro 1971 | Roubo pelos Mares | Verity | Ponto Sem Retorno | Noturno;Sequestro 1971 | Verity | Ponto Sem Retorno;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DhiZyZIBNt2;final;2026.12.29-b;final-video;um título;O Negociador;O Negociador (1997) high;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+Dhgj_XXi7eu;final;2026.12.29-b;final-video;lista;Anônimo | Uma Pitada de Açúcar | Em Nome de Outro | As Novas Desventuras de Cliff Booth | Ray Gunn | Top Gun: Maverick | Uma Vida de Esperança;Em Nome de Outro | Ray Gunn | Top Gun: Maverick | Uma Vida de Esperança;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+Dhd-j-AIVmb;final;2026.12.29-b;final-video;um título;O Gângster, o Policial e o Diabo;O Gângster (2007) high;sim;não;parcial;caption+ocr+speech;decisão: salvou errado
+DhayViusarX;final;2026.12.29-b;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DhS1vRVscX1;final;2026.12.29-b;final-video;um título;Tudo Menos Fantasmas;Obsessão (2025) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+DRHwxrpDUkv;final;2026.12.29-b;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DQ-JiTaCRPE;final;2026.12.29-b;final-video;lista;Bom Apetite, Majestade | Amor e Batatas | Gênio dos Desejos | Uma Seul Desconhecida | Typhoon Family | Se a Vida Te Der Tangerinas | Gostinho de Amor | Amor Enrolado | Além do Direito | Heróis de Plantão;Bom Apetite, Majestade | Amor e Batatas | Uma Seul Desconhecida | Typhoon Family | Se a Vida Te Der Tangerinas | Heróis de Plantão;não;sim;sim;caption+ocr+speech;lista incompleta
+DQ7wUaniZ-x;final;2026.12.29-b;final-video;um título;Gênio dos Desejos;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+DQ5Irdsie3B;final;2026.12.29-b;final-capa;sem título;;;não;não;sim;caption+ocr;
+Dhi_7lEh1rn;final;2026.12.29-b;final-video;um título;Tár;Tár (2022) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+DhgydRJh3zF;final;2026.12.29-b;final-video;lista;Primeiro as Damas | O Fim da Rua | Hope: O Primeiro Impacto | Uma Segunda Chance | Infirmary | A Noiva! | O Sorveteiro | Corrida dos Bichos | Street Fighter | A Última Casa;Primeiro as Damas | O Fim da Rua | Hope: O Primeiro Impacto | Uma Segunda Chance | A Noiva! | O Sorveteiro | Corrida dos Bichos | Street Fighter;não;sim;sim;caption+ocr+speech;lista incompleta
+DheNf9ABj9H;final;2026.12.29-b;final-video;lista;Digger | O Bosque Selvagem | Dentro da Baleia | O Drama | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Tudo Pode Ser Visto | A Odisseia | Obsessão;Digger | O Bosque Selvagem | Dentro da Baleia | O Drama | Devoradores de Estrelas | O Convite | Tudo Pode Ser Visto | A Odisseia;não;sim;sim;caption+ocr+speech;lista incompleta
+DhTzh4_Rrvp;final;2026.12.29-b;final-video;lista;Alguém Avisa? | Vamos Nessa | Um Homem de Família | Feliz Natal | Os Rejeitados;Vamos Nessa | Um Homem de Família | Feliz Natal | Os Rejeitados;não;sim;sim;caption+ocr+speech;lista incompleta
+DhOWQidT2GD;final;2026.12.29-b;final-video;um título;Ted: A Série Animada;Ted 2 (2015) high;sim;não;parcial;caption;decisão: salvou errado
+Cq0X7l2rN6e;final;2026.12.29-b;final-video;vários títulos;John Wick: De Volta ao Jogo | John Wick 4: Baba Yaga;John Wick: De Volta ao Jogo;não;sim;parcial;caption+ocr+speech;lista incompleta
+DgvXQznhZSD;final;2026.12.29-b;final-capa;um título;Vingadores: Doutor Destino;;não;não;não;caption+ocr;pistas: título não encontrado
+DOyUGgFEcOx;final;2026.12.29-b;final-video;um título;Dois Caras Legais;Homem de Ferro 3 (2013) high;sim;não;não;caption+ocr+speech;decisão: salvou errado
+DM0cZ6Gx4Rd;final;2026.12.29-b;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;ocr+speech;inconclusivo
+Cqjo3KNAf8j;final;2026.12.29-b;final-capa;um título;Diários de um Vampiro;;não;não;não;caption+ocr;pistas: título não encontrado
+CqKBvyKAvK4;final;2026.12.29-b;final-capa;um título;Com Carinho, Kitty;Com Carinho, Kitty (2023) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+CptYAoOAnvh;final;2026.12.29-b;final-video;um título;O Auto da Compadecida 2;O Auto da Compadecida (2000) high;sim;não;parcial;caption+ocr+speech;decisão: salvou errado
+DU7SwWpjT3K;final;2026.12.29-b;final-video;um título;O Máskara;O Máskara (1994) high;sim;não;sim;caption;
+DU7R0PRjYjp;final;2026.12.29-b;final-video;um título;Corra que a Polícia Vem Aí! 2 1/2;Corra que a Polícia Vem Aí! 2½ (1991) high;sim;não;sim;caption;
+DU7RaKgDaXp;final;2026.12.29-b;final-capa;um título;Django Livre;Django Livre (2012) high;sim;não;sim;caption;
+CSpKXVUFJGi;final;2026.12.29-b;final-video;vários títulos;A Viagem de Chihiro | Sailor Moon | Digimon | Sakura Card Captors | InuYasha;;não;não;não;caption+ocr+speech;lista incompleta
+CSktrUXlrvA;final;2026.12.29-b;final-video;um título;D.Gray-man;;não;não;não;ocr+speech;pistas: título não encontrado
+CScXNyQlyCl;final;2026.12.29-b;final-video;um título;Akatsuki no Yona;;não;não;não;ocr;pistas: título não encontrado
+C-8s5Y5xFFn;final;2026.12.29-b;final-video;um título;Ataque dos Titãs;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CQToZVXJQPU;final;2026.12.29-b;final-capa;sem título;;Idas e Vindas do Amor (2010) medium;não;sim;não;caption+ocr;sugeriu sem haver título
+CPqfCODpWEg;final;2026.12.29-b;final-video;um título;Clannad;CLANNAD (2007) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhRNKBsSwFJ;final;2026.12.29-b;final-video;um título;Um Homem em Fuga;Prison Break (2005) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DhWIDj-J2lr;final;2026.12.29-b;final-capa;um título;Brooklin;Brooklin (2015) high;sim;não;sim;caption;
+DhbZvG-BY_e;final;2026.12.29-b;final-video;lista;Babilônia | Superman | Top Gun: Maverick | Homem Desconhecido;Top Gun: Maverick;não;sim;parcial;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DQ1tR2PAIvw;final;2026.12.29-b;final-capa;sem título;;;não;não;sim;caption+ocr;
+DhLRM8pMn_8;final;2026.12.29-b;final-video;lista;Ray Gunn | Resident Evil | Três Horas para Viver | The Mosquito Bowl | Ainda Estou Aqui | Operação Natal | Dia Ruim | Dia D | O Convite;Ray Gunn | Resident Evil | O Convite;não;sim;sim;caption+ocr+speech;lista incompleta
+DMtvrlvxfv8;final;2026.12.29-b;final-capa;um título;O Diabo Veste Prada 2;O Diabo Veste Prada 2 (2026) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+DMRSFCUR6su;final;2026.12.29-b;final-capa;sem título;;;não;não;sim;caption+ocr;
+CptXyswgcSt;final;2026.12.29-b;final-video;um título;Diários de um Vampiro;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CpkrZc2AGsr;final;2026.12.29-b;final-video;sem título;;;não;não;sim;caption+ocr+speech;
+DU7RB60jdL_;final;2026.12.29-b;final-capa;um título;The Chosen;The Chosen - Os Escolhidos (2017) high;sim;não;sim;caption;
+DU5mxPXDZgf;final;2026.12.29-b;final-video;um título;Better Call Saul;Better Call Saul (2015) high;sim;não;sim;caption;
+CScXPU3FaBV;final;2026.12.29-b;final-video;um título;Akatsuki no Yona;;não;não;não;ocr;pistas: título não encontrado
+CSauA_ND6co;final;2026.12.29-b;final-video;um título;Absolute Duo;;não;não;não;ocr+speech;pistas: título não encontrado
+CPk7CKqJ7tS;final;2026.12.29-b;final-video;sem título;;Uzumaki (2024) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+Dhd1-mrsWfg;d-109;2026.12.29-d;desenvolvimento;um título;Incêndios;Incêndios (2010) high;sim;não;sim;caption+ocr+speech;
+DhbVQK9sBee;d-109;2026.12.29-d;desenvolvimento;um título;A Leste do Éden;A Leste do Éden (2026) high;sim;não;sim;caption+ocr+speech;
+DhYv24XMcN7;d-109;2026.12.29-d;validacao-1;lista;A Vida de Chuck | Armas na Mesa | Os Horrores de Caddo Lake | Obsessão | A Odisseia | Apocalypto | Tudo Pode Ser Visto | Monster | O Convite | Perfect Sense;A Vida de Chuck | Armas na Mesa | Os Horrores de Caddo Lake | Obsessão | A Odisseia | Apocalypto | Tudo Pode Ser Visto | Monster | O Convite | Perfect Sense;não;sim;sim;caption+ocr+speech;
+DhTmQZnMz0A;d-109;2026.12.29-d;desenvolvimento;notícia;Esqueceram de Mim;Esqueceram de Mim (1990) high;sim;não;sim;caption;
+DhRE29gsnn0;d-109;2026.12.29-d;desenvolvimento;lista;For All Mankind | O Psiquiatra ao Lado | Seus Amigos e Vizinhos;For All Mankind;não;sim;sim;caption+ocr+speech;lista incompleta
+DhLD_kmvqRD;d-109;2026.12.29-d;validacao-1;lista;Gran Torino | Rush | Onde os Fracos Não Têm Vez;Onde os Fracos Não Têm Vez;não;sim;sim;caption+ocr+speech;lista incompleta
+DhGvdq3Mkoh;d-109;2026.12.29-d;desenvolvimento;lista;O Aniversário | Tony | O Drama | Duna: Parte Três | Amor Possível | Devoradores de Estrelas | Obsessão | A Odisseia | Tudo Pode Ser Visto | O Convite;O Aniversário | Tony | Duna: Parte Três | Amor Possível | Devoradores de Estrelas | Obsessão | A Odisseia | Tudo Pode Ser Visto | O Convite;não;sim;sim;caption+ocr+speech;lista incompleta
+DhEM6Q9MJbE;d-109;2026.12.29-d;desenvolvimento;um título;O Convite;O Convite (2026) high;sim;não;sim;caption+ocr+speech;
+DhBjwfoPvj-;d-109;2026.12.29-d;validacao-1;sem título;;A Leste do Éden (2026) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+Dg--nW1vscd;d-109;2026.12.29-d;desenvolvimento;um título;Vingadores: Doutor Destino;Vingadores: Doutor Destino (2026) high;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+Dg8h7KcMbCS;d-109;2026.12.29-d;desenvolvimento;um título;Em Nome de Outro;Em Nome de Outro (2026) high;sim;não;sim;caption+ocr+speech;
+Dg3YWgaMWe1;d-109;2026.12.29-d;validacao-1;um título;Tudo Pode Ser Visto;Ego (2013) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dg0zl74syt8;d-109;2026.12.29-d;desenvolvimento;um título;Celeste e Jesse para Sempre;Celeste e Jesse para Sempre (2012) high;sim;não;sim;caption+ocr+speech;
+DgvlT46vK6x;d-109;2026.12.29-d;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DgqYSp_v6zs;d-109;2026.12.29-d;validacao-1;vários títulos;O Sentido da Vida | Club Kid | Fjord | A Bola Preta | A Odisseia | Amor Possível | A Grande Estreia | Eu Sou o Rocky | Obsessão | O Convite | Devoradores de Estrelas | Cavalo Selvagem Nove | O Urso | Hacks | Margô Está em Apuros | Only Murders in the Building | Spider-Noir | O Segredo de Widow's Bay | A Isca | Treta | DTF St. Louis | A Leste do Éden | Pela Metade | História de Amor: John F. Kennedy Jr. e Carolyn Bessette;Club Kid | Fjord | A Bola Preta | A Odisseia | Eu Sou o Rocky | Devoradores de Estrelas | Cavalo Selvagem Nove | História de Amor: John F. Kennedy Jr. e Carolyn Bessette;não;sim;parcial;caption+ocr;lista incompleta
+DgnIIFKsAjo;d-109;2026.12.29-d;desenvolvimento;um título;Tip Toe;Cents (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DgiyChqMEqe;d-109;2026.12.29-d;desenvolvimento;lista;Filhos da Esperança | Jerry and Marge Go Large | Bem Me Quer, Mal Me Quer | A Noite do Jogo;Filhos da Esperança | Jerry and Marge Go Large | Bem Me Quer, Mal Me Quer | A Noite do Jogo;não;sim;sim;caption+ocr+speech;
+Dgh93D3vZ50;d-109;2026.12.29-d;validacao-1;notícia;Vingadores: Doutor Destino;Juízo Final (2008) medium;não;sim;não;caption+ocr+speech;lista incompleta
+DggNOkksjab;d-109;2026.12.29-d;desenvolvimento;vários títulos;Carrie | O Cavaleiro dos Sete Reinos | Dele & Dela | Margô Está em Apuros | Fúria | O Segredo de Widow's Bay | Pela Metade | DTF St. Louis | Lanternas | Stuart Não Consegue Salvar o Universo;Fúria | DTF St. Louis;não;sim;sim;caption+ocr+speech;lista incompleta
+DgbDnWtMiwC;d-109;2026.12.29-d;desenvolvimento;um título;Blade Runner 2099;Blade Runner 2099 (2026) high;sim;não;sim;caption;
+DgYbYNuMhHs;d-109;2026.12.29-d;validacao-1;sem título;;Oscar (?) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DgVDJBjsGGl;d-109;2026.12.29-d;desenvolvimento;lista;Incêndios | Apocalypto | Sem Saída | Hereditário;Incêndios;não;sim;sim;caption+ocr+speech;lista incompleta
+DgQtAzpslgT;d-109;2026.12.29-d;desenvolvimento;lista;Em Silêncio | A Voz de Hind Rajab | Dançando no Escuro | A Caça;Dançando no Escuro | A Caça;não;sim;sim;caption+ocr+speech;lista incompleta
+DgODCV0MTc0;d-109;2026.12.29-d;validacao-1;um título;Uma Vida de Esperança;Uma Vida de Esperança (2024) high;sim;não;sim;caption+ocr+speech;
+DgI9driso5l;d-109;2026.12.29-d;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DgDE64jsZ33;d-109;2026.12.29-d;desenvolvimento;um título;War;WAR (2026) high;sim;não;sim;caption+ocr+speech;
+DgBQR4KMGwB;d-109;2026.12.29-d;validacao-1;vários títulos;A Odisseia | O Homem de Aço | Drive | Forrest Gump | O Operário | Vingadores: Ultimato | Mickey 17 | Missão: Impossível - Efeito Fallout | La La Land | À Espera de um Milagre | Batman: O Cavaleiro das Trevas | Um Laço de Amor;Vingadores: Ultimato;sim;não;sim;caption+ocr+speech;lista incompleta
+Df-tNsSMreH;d-109;2026.12.29-d;desenvolvimento;lista;O Afinador | Little Fish | Armas na Mesa | Apocalypto;O Afinador | Little Fish | Armas na Mesa | Apocalypto;não;sim;sim;caption+ocr+speech;
+Df5eZDNMCVf;d-109;2026.12.29-d;desenvolvimento;um título;Eu Sou o Rocky;Eu Sou O Rocky (2026) high;sim;não;sim;caption;
+Df0U1nPsJ7i;d-109;2026.12.29-d;validacao-1;um título;Nosferatu;Nosferatu (2024) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DfxDY_HMb77;d-109;2026.12.29-d;desenvolvimento;vários títulos;Apex | Backrooms | O Aniversário | Amor Possível | Mortal Kombat 2 | O Drama | Tony | Michael | Hallow Road | Devoradores de Estrelas | O Convite | A Odisseia | O Diabo Veste Prada 2 | Obsessão | As Ovelhas Detetives | Undertone | A Última Casa | Outcome;O Aniversário | Amor Possível | Mortal Kombat 2 | O Drama | Tony | Devoradores de Estrelas | O Convite | As Ovelhas Detetives | A Última Casa;não;sim;sim;caption+ocr+speech;lista incompleta
+Dfsmelpsp9h;d-109;2026.12.29-d;desenvolvimento;lista;Os Suspeitos | Efeito Borboleta | Amor Possível;Os Suspeitos | Efeito Borboleta | Amor Possível;não;sim;sim;caption+ocr+speech;
+Dfnc0ONsC09;d-109;2026.12.29-d;validacao-1;sem título;;Entrance (?) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+Dfk_5l5vVqt;d-109;2026.12.29-d;desenvolvimento;vários títulos;O Telefone Preto | Mickey 17 | Parasita | Pecadores | O Regresso | O Irlandês;Parasita;não;sim;parcial;caption+ocr+speech;lista incompleta
+DfiTQxJsGqs;d-109;2026.12.29-d;desenvolvimento;sem título;;Veneno (2020) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DffB3W9s97X;d-109;2026.12.29-d;validacao-1;lista;See | A Nova Vida de Toby | Mal de Família | The Missing;See | A Nova Vida de Toby;não;sim;sim;caption+ocr;lista incompleta
+DfaioXVMLg2;d-109;2026.12.29-d;desenvolvimento;um título;Os Suspeitos;Os Suspeitos (2013) high;sim;não;sim;caption+ocr+speech;
+DfVbRnysHrG;d-109;2026.12.29-d;desenvolvimento;sem título;;MMS (?) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DfQRqf4MrSo;d-109;2026.12.29-d;validacao-1;um título;The Perfection;The Perfection (2018) high;sim;não;sim;caption+ocr+speech;
+DfNpc5dMm3s;d-109;2026.12.29-d;desenvolvimento;vários títulos;Big Bang: A Teoria | Euphoria | Família Soprano | Succession | Friends | Como Eu Conheci Sua Mãe | A Maldição da Residência Hill | Breaking Bad | This Is Us | Fleabag | Ruptura | Game of Thrones | Dark | Atlanta | Grey's Anatomy | Gilmore Girls | The Office | Mr. Robot;Friends | Breaking Bad | Game of Thrones | Gilmore Girls | The Office;não;sim;sim;caption+ocr+speech;lista incompleta
+DfIjVC9MukI;d-109;2026.12.29-d;desenvolvimento;lista;O Bastardo | O Contador | Tony | BlackBerry;O Bastardo | O Contador | Tony | BlackBerry;não;sim;sim;caption+ocr;
+DfF8wmJMqVK;d-109;2026.12.29-d;validacao-1;sem título;;;não;não;sim;caption+ocr+speech;
+DfDZxHRsOLn;d-109;2026.12.29-d;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+De-O97eMvZQ;d-109;2026.12.29-d;desenvolvimento;um título;(Des)encontro Perfeito;Return to Sender (2015) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+De4ML9hMkvM;d-109;2026.12.29-d;validacao-1;um título;Years and Years;Years and Years (2019) high;sim;não;sim;caption;
+DeuxpjbMWn2;d-109;2026.12.29-d;desenvolvimento;um título;Zona de Interesse;Zona de Interesse (2023) high;sim;não;sim;caption+ocr+speech;
+Deo1KaTMXCR;d-109;2026.12.29-d;desenvolvimento;um título;O Amor de Sua Vida;O Amor de Sua Vida (2026) high;sim;não;sim;caption+ocr+speech;
+DekgJmOsNcY;d-109;2026.12.29-d;validacao-1;um título;Apocalypto;Apocalypto (2006) high;sim;não;sim;caption+ocr+speech;
+DefVbEAsK0D;d-109;2026.12.29-d;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DeZledXPFFj;d-109;2026.12.29-d;desenvolvimento;um título;Sobrevivência;Sobrevivência (2026) high;sim;não;sim;caption;
+DeU-Fd4PpqV;d-109;2026.12.29-d;validacao-1;um título;Complô Contra a América;Complô Contra a América (2020) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DeSenBfskUd;d-109;2026.12.29-d;desenvolvimento;lista;O Caso Richard Jewell | A Luz Entre Oceanos | O Suspeito da Rua Arlington | Possessor;O Caso Richard Jewell | A Luz Entre Oceanos | O Suspeito da Rua Arlington | Possessor;não;sim;sim;caption+ocr;
+DeNU_95M9QX;d-109;2026.12.29-d;desenvolvimento;sem título;;Jesus (2018) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DeIMleoPyS4;d-109;2026.12.29-d;validacao-1;um título;The Handmaid's Tale;O Conto da Aia (2017) high;sim;não;sim;caption;
+DeFVfuJMYYt;d-109;2026.12.29-d;desenvolvimento;um título;O Aniversário;O Aniversário (2025) high;sim;não;sim;caption+ocr+speech;
+DeAdFD-MRv-;d-109;2026.12.29-d;desenvolvimento;um título;O Aniversário;O Aniversário (2025) high;sim;não;sim;caption+ocr+speech;
+Dd94UXMsBDd;d-109;2026.12.29-d;validacao-1;sem título;;;não;não;sim;caption+ocr+speech;
+Dd4ury2M9LS;d-109;2026.12.29-d;desenvolvimento;lista;Animais Noturnos | O Abrigo | O Predestinado;Animais Noturnos | O Abrigo | O Predestinado;não;sim;sim;caption+ocr;
+DdzGwRFBbvK;d-109;2026.12.29-d;desenvolvimento;um título;Isso Ainda Está de Pé?;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+DdubgkLBWbI;d-109;2026.12.29-d;validacao-1;lista;Uma Vida de Esperança | Um Contratempo | Prova de Redenção | Os Suspeitos;Uma Vida de Esperança | Um Contratempo;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DdmsjcAhNgD;d-109;2026.12.29-d;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DdhECZZBI3l;d-109;2026.12.29-d;desenvolvimento;um título;DTF St. Louis;DTF St. Louis (?) high;sim;não;sim;caption+ocr+speech;
+DdcZ62ShlfB;d-109;2026.12.29-d;validacao-1;lista;Matéria Escura | Pequenos Incêndios por Toda Parte | Contos do Loop | Pela Metade;Matéria Escura | Pequenos Incêndios por Toda Parte | Contos do Loop | Pela Metade;não;sim;sim;caption+ocr+speech;
+DdZcsv6smgZ;d-109;2026.12.29-d;desenvolvimento;sem título;;A Viagem (1994) medium;não;sim;não;caption+ocr;sugeriu sem haver título
+DdSGts4s1PQ;d-109;2026.12.29-d;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+DdPQxRwhTXp;d-109;2026.12.29-d;validacao-1;um título;A Arte da Autodefesa;The Office (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DdKX2f8BgSp;d-109;2026.12.29-d;desenvolvimento;lista;Traídos pelo Destino | Os Horrores de Caddo Lake | Memórias Secretas | Coherence;Traídos pelo Destino | Os Horrores de Caddo Lake | Memórias Secretas | Coherence;não;sim;sim;caption+ocr;
+DdFO0euB4mu;d-109;2026.12.29-d;desenvolvimento;sem título;;Youth First Morning (1979) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DdAFNh8hp5m;d-109;2026.12.29-d;validacao-1;vários títulos;O Exorcista | 127 Horas | Game of Thrones | A Lenda do Cavaleiro Sem Cabeça | Avatar;O Exorcista | 127 Horas | Game of Thrones | A Lenda do Cavaleiro Sem Cabeça;não;sim;sim;caption+ocr+speech;lista incompleta
+Dc9PMCUhT4Y;d-109;2026.12.29-d;desenvolvimento;um título;Um Sonho de Liberdade;Um Sonho de Liberdade (1994) high;sim;não;sim;caption+ocr+speech;
+Dc4Wx1zhonG;d-109;2026.12.29-d;desenvolvimento;lista;Demolição | Isso Ainda Está de Pé? | Uma Vida de Esperança | Família de Aluguel;Demolição | Isso Ainda Está de Pé? | Uma Vida de Esperança | Família de Aluguel;não;sim;sim;caption+ocr+speech;
+Dc1x-FKhMIW;d-109;2026.12.29-d;validacao-1;um título;Stuart Não Consegue Salvar o Universo;Stuart Não Consegue Salvar o Universo (2026) high;sim;não;sim;caption;
+DcwmJhPhYnT;d-109;2026.12.29-d;desenvolvimento;um título;A Praia;A Praia (2000) high;sim;não;sim;caption+ocr+speech;
+DcruS_shDI1;d-109;2026.12.29-d;desenvolvimento;um título;Undertone;Undertone (2025) high;sim;não;sim;caption+ocr+speech;
+DcmVNMshRub;d-109;2026.12.29-d;validacao-1;lista;A Ordem | Atração Perigosa | Antebellum | Faces da Verdade;Atração Perigosa | Antebellum | Faces da Verdade;não;sim;sim;caption+ocr+speech;lista incompleta
+Dcjtn5ChJH2;d-109;2026.12.29-d;desenvolvimento;lista;Beyblade | As Meninas Superpoderosas | Digimon | Caverna do Dragão | Os Padrinhos Mágicos | Power Rangers | Dragon Ball Z | Bob Esponja | Três Espiãs Demais | As Aventuras de Jackie Chan;Beyblade | As Meninas Superpoderosas | Digimon | Caverna do Dragão | Os Padrinhos Mágicos | Power Rangers | Dragon Ball Z | As Aventuras de Jackie Chan;não;sim;sim;caption+ocr+speech;lista incompleta
+DchIQzwBjSp;d-109;2026.12.29-d;desenvolvimento;sem título;;;não;não;sim;caption+ocr+speech;
+Dcb9IEePhz4;d-109;2026.12.29-d;validacao-1;um título;Key & Peele;Corra! (2017) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DcZZ16thNVM;d-109;2026.12.29-d;desenvolvimento;um título;Obsessão;Obsessão (2025) high;sim;não;sim;caption+ocr+speech;
+DcW4ftyhq8h;d-109;2026.12.29-d;desenvolvimento;um título;Corrida dos Bichos;Corrida dos Bichos (2026) high;sim;não;sim;caption;
+DhauVt2PDxV;d-109;2026.12.29-d;regressao;lista;O Exorcismo de Emily Rose | The Empty Man | Hell House LLC;O Exorcismo de Emily Rose | The Empty Man | Hell House LLC;não;sim;sim;caption+ocr+speech;
+Dhd41N1TGE5;d-109;2026.12.29-d;regressao;lista;The Adventures of Cliff Booth | The Invite | Resident Evil | Sorry to Bother You | Babylon;The Adventures of Cliff Booth | The Invite | Sorry to Bother You | Babylon;não;sim;sim;caption+ocr+speech;lista incompleta
+Dhd6PUABSN8;d-109;2026.12.29-d;regressao;lista;Top Gun: Maverick | 도가니 | Barbarian | Superman | The Adventures of Cliff Booth;Top Gun: Maverick | 도가니 | Barbarian | Superman;não;sim;sim;caption+ocr+speech;lista incompleta
+DhdmUqLvNxA;d-109;2026.12.29-d;regressao;um título;Em Nome de Outro;Em Nome de Outro (2026) high;sim;não;sim;caption;
+DheB-uiBn-7;d-109;2026.12.29-d;regressao;um título;Rauls;Rauls (?) high;sim;não;sim;caption;
+Dhg7wWZvj1R;d-109;2026.12.29-d;regressao;um título;Night Silence;No Silêncio da Noite (?) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+DhgdS_ThUZa;d-109;2026.12.29-d;regressao;lista;Memento | 7. Koğuştaki Mucize | Nezha 2 | Who Am I – Kein System ist sicher;Nezha 2;não;sim;sim;caption+ocr+speech;lista incompleta
+Dhgex2xyGHI;d-109;2026.12.29-d;regressao;um título;Além do que os Olhos Veem;;não;não;não;caption+ocr+speech;catálogo de teste sem o título
+DhL16dDTzEQ;d-109;2026.12.29-d;regressao;um título;Arrival;A Chegada (2016) high;sim;não;sim;caption;
+DhQ1voVBs2r;d-109;2026.12.29-d;regressao;lista;Undertone | Never After Dark | It Ends | Leviticus | Hokum | Resident Evil | Backrooms | 28 Years Later: The Bone Temple | Obsession;Undertone | Never After Dark | It Ends | Leviticus | Resident Evil | Obsession;não;sim;sim;caption+ocr+speech;lista incompleta
+DhT0qxHRzzs;d-109;2026.12.29-d;regressao;lista;Desaparecida | Emergência Radioativa | Furious | A Knight of the Seven Kingdoms | Carrie | Noturno | Crystal Lake | Widow's Bay | The Pitt | MobLand;Desaparecida | Emergência Radioativa | Furious | A Knight of the Seven Kingdoms | Carrie | Noturno | Crystal Lake | Widow's Bay | The Pitt;não;sim;sim;caption+ocr+speech;lista incompleta
+DhWBt9kB7c1;d-109;2026.12.29-d;regressao;lista;Disclosure Day | Other Mommy | Verity | Ponto Sem Retorno | Corrida Contra o Tempo | Avengers: Doomsday | Return to Silent Hill | A Boca do Diabo | A Última Casa | Ice Cream Man;Disclosure Day | Other Mommy | Ponto Sem Retorno | Return to Silent Hill | A Última Casa | Ice Cream Man;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DhWUkBDhHqC;d-109;2026.12.29-d;regressao;lista;Identity | Rastros de um Sequestro | El cuerpo | El aviso | Tell No One;Identity | El cuerpo;não;sim;sim;caption+ocr+speech;lista incompleta
+DhYwJl1hfRa;d-109;2026.12.29-d;regressao;um título;Harry Potter;Harry Potter (2026) high;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhOd1ERBlVv;d-109;2026.12.29-d;inedito;lista;Uma Pitada de Açúcar | Marcas da Vida | Eternidade | Imparável | 18 Presentes;18 Presentes;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DhbNaL1P1nF;d-109;2026.12.29-d;inedito;um título;Chaves;Chaves (1973) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+Dhd2mRpBz3J;d-109;2026.12.29-d;inedito;vários títulos;Chaves | Castelo Rá-Tim-Bum | TV Colosso;;não;não;não;caption+ocr+speech;lista incompleta
+DhfgRxStbS1;d-109;2026.12.29-d;inedito;um título;Rauls;Rauls (?) high;sim;não;sim;caption;
+Dhga9C0x7lb;d-109;2026.12.29-d;inedito;sem título;;A.I. - Inteligência Artificial (2001) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhdOVUCBflR;d-109;2026.12.29-d;inedito;sem título;;Star (2016) medium;não;sim;não;caption+ocr;sugeriu sem haver título
+Dhb0SCfR6qP;d-109;2026.12.29-d;inedito;sem título;;;não;não;sim;caption+ocr+speech;
+DhbhL5tBuVB;d-109;2026.12.29-d;inedito;sem título;;Pix (?) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhRAuWmMcb_;d-109;2026.12.29-d;inedito;um título;O Casamento do Meu Melhor Amigo;O Casamento do Meu Melhor Amigo (1997) high;sim;não;sim;caption+ocr;
+DhT3bj1hQF5;d-109;2026.12.29-d;inedito;um título;Zoma;ZOMA (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhTKVe6ijn_;d-109;2026.12.29-d;inedito;um título;Tudo Menos Fantasmas;Tudo Menos Fantasmas (2027) high;sim;não;sim;caption;
+DhWc2JjxdUu;d-109;2026.12.29-d;inedito;sem título;;Feliz Natal (2005) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhbT97tBao6;d-109;2026.12.29-d;inedito;um título;A Terra do Meu Pai;A Terra do Meu Pai (2026) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+Dhd1qiiMfrW;d-109;2026.12.29-d;inedito;um título;Duna: Parte Três;Duna: Parte Três (2026) high;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+DhghoDphuKl;d-109;2026.12.29-d;inedito;um título;Onwards and Sideways;Onwards and Sideways (2026) high;sim;não;sim;caption+ocr+speech;
+DhjGY8Vh54B;d-final;2026.12.29-d;final-video;lista;Zona Zero | Homem-Aranha: Um Novo Dia | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Godzilla Minus Zero | Tudo Pode Ser Visto | Minotauro | A Odisseia | Obsessão;Zona Zero | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Minotauro;não;sim;sim;caption+ocr+speech;lista incompleta
+DhbZfUShDQd;d-final;2026.12.29-d;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+Dhi_lMSh1tD;d-final;2026.12.29-d;final-video;vários títulos;Aftersun | Jogos Vorazes: Amanhecer na Colheita | Túmulo dos Vagalumes | Robô Selvagem | Eu Sou o Rocky | O Amor de Sua Vida | Em um Piscar de Olhos | Amor | No Ritmo do Coração | Bambi;Robô Selvagem;não;sim;parcial;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DheDzLsSAKK;d-final;2026.12.29-d;final-video;um título;Celeste e Jesse para Sempre;Celeste e Jesse para Sempre (2012) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhY1H1VyVjF;d-final;2026.12.29-d;final-video;um título;2AM: The Smiling Man;2AM: The Smiling Man (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhTkGV6kguN;d-final;2026.12.29-d;final-video;sem título;;Clint Eastwood (?) medium;não;sim;não;ocr;sugeriu sem haver título
+Dhc4OCxt3Uj;d-final;2026.12.29-d;final-video;um título;Vingadores: Doutor Destino;;não;não;não;caption+ocr;pistas: título não encontrado
+DhcxaYtlVCf;d-final;2026.12.29-d;final-video;sem título;;;não;não;sim;caption+ocr+speech;
+DhbYE_LBXTz;d-final;2026.12.29-d;final-video;um título;Duna: Parte Dois;Duna: Parte Dois (2024) high;sim;não;sim;caption;
+DhjATE7pAqU;d-final;2026.12.29-d;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DhgT23FpjVS;d-final;2026.12.29-d;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+DhYqDcahmqa;d-final;2026.12.29-d;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+DhYR7Iwh6m_;d-final;2026.12.29-d;final-capa;um título;Harry Potter;Harry Potter (2026) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+Dhi8zLih_N3;d-final;2026.12.29-d;final-video;um título;Menina de Ouro;Menina de Ouro (2004) high;sim;não;sim;caption;
+DhOmNgyh9hJ;d-final;2026.12.29-d;final-capa;um título;Longlegs: Vínculo Mortal;Longlegs - Vínculo Mortal (2024) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+C9kcYKgRriy;d-final;2026.12.29-d;final-video;sem título;;;não;não;sim;ocr+speech;
+DcJrZNTOpKO;d-final;2026.12.29-d;final-video;um título;IT: Bem-Vindos a Derry;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CPUp5JeFd2J;d-final;2026.12.29-d;final-video;um título;Invocação do Mal 3: A Ordem do Demônio;Sold (2014) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+B9SEDPwnMga;d-final;2026.12.29-d;final-video;um título;Um Lugar Silencioso: Parte II;Um Lugar Silencioso - Parte II (2020) high;sim;não;sim;caption;
+B4UxQYOH3Y0;d-final;2026.12.29-d;final-video;um título;A Maldição do Espelho;A Maldição do Espelho (2019) high;sim;não;sim;caption;
+COBPLT6D3CL;d-final;2026.12.29-d;final-video;um título;Invocação do Mal 3: A Ordem do Demônio;Invocação do Mal (2013) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+CNY4VJWDn2l;d-final;2026.12.29-d;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr+speech;inconclusivo
+DhjZpxXiC4I;d-final;2026.12.29-d;final-video;lista;Sequestro 1971 | Roubo pelos Mares | Verity | Ponto Sem Retorno | Noturno;Sequestro 1971 | Verity | Ponto Sem Retorno;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DhiZyZIBNt2;d-final;2026.12.29-d;final-video;um título;O Negociador;O Negociador (1997) high;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+Dhgj_XXi7eu;d-final;2026.12.29-d;final-video;lista;Anônimo | Uma Pitada de Açúcar | Em Nome de Outro | As Novas Desventuras de Cliff Booth | Ray Gunn | Top Gun: Maverick | Uma Vida de Esperança;Em Nome de Outro | Ray Gunn | Top Gun: Maverick | Uma Vida de Esperança;não;sim;sim;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+Dhd-j-AIVmb;d-final;2026.12.29-d;final-video;um título;O Gângster, o Policial e o Diabo;O Gângster, o Policial e o Diabo (2019) high;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhayViusarX;d-final;2026.12.29-d;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DhS1vRVscX1;d-final;2026.12.29-d;final-video;um título;Tudo Menos Fantasmas;Obsessão (2025) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+DRHwxrpDUkv;d-final;2026.12.29-d;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;caption+ocr;inconclusivo
+DQ-JiTaCRPE;d-final;2026.12.29-d;final-video;lista;Bom Apetite, Majestade | Amor e Batatas | Gênio dos Desejos | Uma Seul Desconhecida | Typhoon Family | Se a Vida Te Der Tangerinas | Gostinho de Amor | Amor Enrolado | Além do Direito | Heróis de Plantão;Bom Apetite, Majestade | Amor e Batatas | Uma Seul Desconhecida | Typhoon Family | Se a Vida Te Der Tangerinas | Heróis de Plantão;não;sim;sim;caption+ocr+speech;lista incompleta
+DQ7wUaniZ-x;d-final;2026.12.29-d;final-video;um título;Gênio dos Desejos;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+DQ5Irdsie3B;d-final;2026.12.29-d;final-capa;sem título;;;não;não;sim;caption+ocr;
+Dhi_7lEh1rn;d-final;2026.12.29-d;final-video;um título;Tár;Tár (2022) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+DhgydRJh3zF;d-final;2026.12.29-d;final-video;lista;Primeiro as Damas | O Fim da Rua | Hope: O Primeiro Impacto | Uma Segunda Chance | Infirmary | A Noiva! | O Sorveteiro | Corrida dos Bichos | Street Fighter | A Última Casa;Primeiro as Damas | O Fim da Rua | Hope: O Primeiro Impacto | Uma Segunda Chance | A Noiva! | O Sorveteiro | Corrida dos Bichos | Street Fighter;não;sim;sim;caption+ocr+speech;lista incompleta
+DheNf9ABj9H;d-final;2026.12.29-d;final-video;lista;Digger | O Bosque Selvagem | Dentro da Baleia | O Drama | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Tudo Pode Ser Visto | A Odisseia | Obsessão;Digger | O Bosque Selvagem | Dentro da Baleia | O Drama | Eu Sou o Rocky | Devoradores de Estrelas | O Convite | Tudo Pode Ser Visto | A Odisseia;não;sim;sim;caption+ocr+speech;lista incompleta
+DhTzh4_Rrvp;d-final;2026.12.29-d;final-video;lista;Alguém Avisa? | Vamos Nessa | Um Homem de Família | Feliz Natal | Os Rejeitados;Vamos Nessa | Um Homem de Família | Feliz Natal | Os Rejeitados;não;sim;sim;caption+ocr+speech;lista incompleta
+DhOWQidT2GD;d-final;2026.12.29-d;final-video;um título;Ted: A Série Animada;Ted 2 (2015) high;não;sim;parcial;caption+ocr;ordem: certo entre as opções
+Cq0X7l2rN6e;d-final;2026.12.29-d;final-video;vários títulos;John Wick: De Volta ao Jogo | John Wick 4: Baba Yaga;John Wick: De Volta ao Jogo;não;sim;parcial;caption+ocr+speech;lista incompleta
+DgvXQznhZSD;d-final;2026.12.29-d;final-capa;um título;Vingadores: Doutor Destino;;não;não;não;caption+ocr;pistas: título não encontrado
+DOyUGgFEcOx;d-final;2026.12.29-d;final-video;um título;Dois Caras Legais;Homem de Ferro 3 (2013) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DM0cZ6Gx4Rd;d-final;2026.12.29-d;final-inconclusivo;inconclusivo;;;não;não;inconclusivo;ocr+speech;inconclusivo
+Cqjo3KNAf8j;d-final;2026.12.29-d;final-capa;um título;Diários de um Vampiro;;não;não;não;caption+ocr;pistas: título não encontrado
+CqKBvyKAvK4;d-final;2026.12.29-d;final-capa;um título;Com Carinho, Kitty;Com Carinho, Kitty (2023) high;não;sim;sim;caption;confiança: certo em primeiro, pediu confirmação
+CptYAoOAnvh;d-final;2026.12.29-d;final-video;um título;O Auto da Compadecida 2;O Auto da Compadecida (2000) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+DU7SwWpjT3K;d-final;2026.12.29-d;final-video;um título;O Máskara;O Máskara (1994) high;sim;não;sim;caption;
+DU7R0PRjYjp;d-final;2026.12.29-d;final-video;um título;Corra que a Polícia Vem Aí! 2 1/2;Corra que a Polícia Vem Aí! 2½ (1991) high;sim;não;sim;caption;
+DU7RaKgDaXp;d-final;2026.12.29-d;final-capa;um título;Django Livre;Django Livre (2012) high;sim;não;sim;caption;
+CSpKXVUFJGi;d-final;2026.12.29-d;final-video;vários títulos;A Viagem de Chihiro | Sailor Moon | Digimon | Sakura Card Captors | InuYasha;;não;não;não;caption+ocr+speech;lista incompleta
+CSktrUXlrvA;d-final;2026.12.29-d;final-video;um título;D.Gray-man;;não;não;não;ocr+speech;pistas: título não encontrado
+CScXNyQlyCl;d-final;2026.12.29-d;final-video;um título;Akatsuki no Yona;;não;não;não;ocr;pistas: título não encontrado
+C-8s5Y5xFFn;d-final;2026.12.29-d;final-video;um título;Ataque dos Titãs;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CQToZVXJQPU;d-final;2026.12.29-d;final-capa;sem título;;Idas e Vindas do Amor (2010) medium;não;sim;não;caption+ocr;sugeriu sem haver título
+CPqfCODpWEg;d-final;2026.12.29-d;final-video;um título;Clannad;CLANNAD (2007) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhRNKBsSwFJ;d-final;2026.12.29-d;final-video;um título;Um Homem em Fuga;Prison Break (2005) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DhWIDj-J2lr;d-final;2026.12.29-d;final-capa;um título;Brooklin;Brooklin (2015) high;sim;não;sim;caption;
+DhbZvG-BY_e;d-final;2026.12.29-d;final-video;lista;Babilônia | Superman | Top Gun: Maverick | Homem Desconhecido;Top Gun: Maverick;não;sim;parcial;caption+ocr+speech;"lista incompleta; falta no catálogo de teste"
+DQ1tR2PAIvw;d-final;2026.12.29-d;final-capa;sem título;;;não;não;sim;caption+ocr;
+DhLRM8pMn_8;d-final;2026.12.29-d;final-video;lista;Ray Gunn | Resident Evil | Três Horas para Viver | The Mosquito Bowl | Ainda Estou Aqui | Operação Natal | Dia Ruim | Dia D | O Convite;Ray Gunn | Resident Evil | O Convite;não;sim;sim;caption+ocr+speech;lista incompleta
+DMtvrlvxfv8;d-final;2026.12.29-d;final-capa;um título;O Diabo Veste Prada 2;O Diabo Veste Prada 2 (2026) high;sim;não;sim;caption;
+DMRSFCUR6su;d-final;2026.12.29-d;final-capa;sem título;;;não;não;sim;caption+ocr;
+CptXyswgcSt;d-final;2026.12.29-d;final-video;um título;Diários de um Vampiro;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+CpkrZc2AGsr;d-final;2026.12.29-d;final-video;sem título;;;não;não;sim;caption+ocr+speech;
+DU7RB60jdL_;d-final;2026.12.29-d;final-capa;um título;The Chosen;The Chosen - Os Escolhidos (2017) high;sim;não;sim;caption;
+DU5mxPXDZgf;d-final;2026.12.29-d;final-video;um título;Better Call Saul;Better Call Saul (2015) high;sim;não;sim;caption;
+CScXPU3FaBV;d-final;2026.12.29-d;final-video;um título;Akatsuki no Yona;;não;não;não;ocr;pistas: título não encontrado
+CSauA_ND6co;d-final;2026.12.29-d;final-video;um título;Absolute Duo;;não;não;não;ocr+speech;pistas: título não encontrado
+CPk7CKqJ7tS;d-final;2026.12.29-d;final-video;sem título;;Uzumaki (2024) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhOqDcySfhi;grupo2-regras-antigas;2026.12.29-a;grupo2;vários títulos;Sr. Ninguém | Calibre | Os Bons Companheiros | Pequeno Peixe, Memórias de um Amor | Em Chamas | Bad Apples | Reviver | Crimes Temporais;Reviver;não;sim;sim;caption+ocr+speech;lista incompleta
+DhTlf0-SSUL;grupo2-regras-antigas;2026.12.29-a;grupo2;lista;Jogos Vorazes: Amanhecer na Colheita | O Drama | Amor Possível | Homem-Aranha: Um Novo Dia | Duna: Parte Três | O Aniversário | Obsessão | Devoradores de Estrelas | O Convite | A Odisseia;Jogos Vorazes: Amanhecer na Colheita | O Drama | Amor Possível | Homem-Aranha: Um Novo Dia | Duna: Parte Três | O Aniversário | Obsessão | Devoradores de Estrelas | O Convite | A Odisseia;não;sim;sim;caption+ocr;
+DMNL330xWS5;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Superman;Superman (2025) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+Cpklsn8g8Tg;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Pânico VI;Pânico VI (2023) high;sim;não;sim;caption;
+DU4xNxBjb2E;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Parker;Parker (2013) high;sim;não;sim;caption;
+Dhi1bLnigzO;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Vingadores: Doutor Destino;Vingadores: Doutor Destino (2026) high;sim;não;sim;caption;
+DhisZJaBkV1;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Cinco Júlias;Cinco Júlias (?) high;sim;não;sim;caption;
+DhjCOrIBnKo;grupo2-regras-antigas;2026.12.29-a;grupo2;sem título;;Lola (2007) high;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+Dhi7JMlhp60;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Democracia Corinthiana;quer (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dhi-_XOFEsS;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;O Urso;O Urso (2022) high;sim;não;sim;caption+ocr+speech;
+Cmy4vc_I-7d;grupo2-regras-antigas;2026.12.29-a;grupo2;lista;O Verão que Mudou Minha Vida | Emily em Paris | Casamento às Cegas;;não;não;não;caption+ocr+speech;lista incompleta
+DhbivBcofUd;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Harry Potter e a Pedra Filosofal;XII (?) high;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dhd2Am_T3Ti;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;As Novas Desventuras de Cliff Booth;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+Dhaw7g5PZyS;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Harry Potter;Harry Potter (2026) high;sim;não;sim;caption+ocr+speech;
+Dhjh87gnSfT;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Meu Aliado Fantasma;;não;não;não;caption+ocr+speech;catálogo de teste sem o título
+DhiyzlJpGyF;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Rauls;Rauls (?) high;sim;não;sim;caption;
+DhirEwZBV9P;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Emily em Paris;Emily em Paris (2020) high;sim;não;sim;caption;
+Dhg2Dg2BHEV;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Maxton Hall;Maxton Hall (2024) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhgzEw8Nbix;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;The Office;The Office (Estados Unidos) (2005) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhgjVAVSV5_;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Shameless;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+Dhf1m7IBvCN;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;The Office;The Office (Estados Unidos) (2005) high;sim;não;sim;caption;
+DhhF90kKzOQ;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Branca de Neve e os Sete Anões;Branca de Neve e os Sete Anões (1937) high;sim;não;sim;caption;
+DhiVlUYoA1i;grupo2-regras-antigas;2026.12.29-a;grupo2;sem título;;MVP (2008) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+DhgokBwpeS4;grupo2-regras-antigas;2026.12.29-a;grupo2;sem título;;The Kingdom (?) high;sim;não;não;caption;decisão: salvou errado
+Dhiq_oYRaTi;grupo2-regras-antigas;2026.12.29-a;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhfxoDxM8VD;grupo2-regras-antigas;2026.12.29-a;grupo2;vários títulos;Homem-Aranha: Além do Aranhaverso | Superman: Man of Tomorrow | O Exorcista | Shrek 5 | O Cavaleiro dos Sete Reinos | O Senhor dos Anéis: A Caçada por Gollum;O Exorcista;não;sim;parcial;caption+ocr+speech;lista incompleta
+DhYDM6TPfWU;grupo2-regras-antigas;2026.12.29-a;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhVeYN9Pl5R;grupo2-regras-antigas;2026.12.29-a;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhjUKKwN9f0;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Jumanji: Mundo Real;Jumanji: Mundo Real (2026) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhjGaJYzgpF;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Artificial;Artificial (2026) high;sim;não;sim;caption;
+Dhi8MR8sezI;grupo2-regras-antigas;2026.12.29-a;grupo2;lista;Vingadores: Guerras Secretas | Homem-Aranha: Além do Aranhaverso | O Senhor dos Anéis: A Caçada por Gollum | A Lenda de Zelda | Shrek 5;Vingadores: Guerras Secretas | A Lenda de Zelda;não;sim;sim;caption+ocr+speech;lista incompleta
+DhghpsMl1zt;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Vingadores: Doutor Destino;前男友不是人 (2018) high;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DhiItaHyY1W;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Tô Ryca!;Tô Ryca! (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+Dhfj4L5yqfl;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Cinquenta Tons Mais Escuros;Cinquenta Tons Mais Escuros (2017) high;sim;não;sim;caption;
+Dhd19EUyGvA;grupo2-regras-antigas;2026.12.29-a;grupo2;um título;Vai que Cola: O Filme;Vai Que Cola (?) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+DhOqDcySfhi;grupo2;2026.12.29-c;grupo2;vários títulos;Sr. Ninguém | Calibre | Os Bons Companheiros | Pequeno Peixe, Memórias de um Amor | Em Chamas | Bad Apples | Reviver | Crimes Temporais;Reviver;não;sim;sim;caption+ocr+speech;lista incompleta
+DhTlf0-SSUL;grupo2;2026.12.29-c;grupo2;lista;Jogos Vorazes: Amanhecer na Colheita | O Drama | Amor Possível | Homem-Aranha: Um Novo Dia | Duna: Parte Três | O Aniversário | Obsessão | Devoradores de Estrelas | O Convite | A Odisseia;Jogos Vorazes: Amanhecer na Colheita | O Drama | Amor Possível | Homem-Aranha: Um Novo Dia | Duna: Parte Três | O Aniversário | Obsessão | Devoradores de Estrelas | O Convite | A Odisseia;não;sim;sim;caption+ocr;
+DMNL330xWS5;grupo2;2026.12.29-c;grupo2;um título;Superman;Superman (2025) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+Cpklsn8g8Tg;grupo2;2026.12.29-c;grupo2;um título;Pânico VI;Pânico VI (2023) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DU4xNxBjb2E;grupo2;2026.12.29-c;grupo2;um título;Parker;Parker (2013) high;sim;não;sim;caption;
+Dhi1bLnigzO;grupo2;2026.12.29-c;grupo2;um título;Vingadores: Doutor Destino;Vingadores: Doutor Destino (2026) high;sim;não;sim;caption;
+DhisZJaBkV1;grupo2;2026.12.29-c;grupo2;um título;Cinco Júlias;Cinco Júlias (?) high;sim;não;sim;caption;
+DhjCOrIBnKo;grupo2;2026.12.29-c;grupo2;sem título;;Lola (2007) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+Dhi7JMlhp60;grupo2;2026.12.29-c;grupo2;um título;Democracia Corinthiana;quer (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dhi-_XOFEsS;grupo2;2026.12.29-c;grupo2;um título;O Urso;O Urso (2022) high;sim;não;sim;caption+ocr+speech;
+Cmy4vc_I-7d;grupo2;2026.12.29-c;grupo2;lista;O Verão que Mudou Minha Vida | Emily em Paris | Casamento às Cegas;Casamento às Cegas;não;sim;parcial;caption+ocr+speech;lista incompleta
+DhbivBcofUd;grupo2;2026.12.29-c;grupo2;um título;Harry Potter e a Pedra Filosofal;XII (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dhd2Am_T3Ti;grupo2;2026.12.29-c;grupo2;um título;As Novas Desventuras de Cliff Booth;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+Dhaw7g5PZyS;grupo2;2026.12.29-c;grupo2;um título;Harry Potter;Harry Potter (2026) high;sim;não;sim;caption+ocr+speech;
+Dhjh87gnSfT;grupo2;2026.12.29-c;grupo2;um título;Meu Aliado Fantasma;;não;não;não;caption+ocr+speech;catálogo de teste sem o título
+DhiyzlJpGyF;grupo2;2026.12.29-c;grupo2;um título;Rauls;Rauls (?) high;sim;não;sim;caption;
+DhirEwZBV9P;grupo2;2026.12.29-c;grupo2;um título;Emily em Paris;Emily em Paris (2020) high;sim;não;sim;caption;
+Dhg2Dg2BHEV;grupo2;2026.12.29-c;grupo2;um título;Maxton Hall;Maxton Hall (2024) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhgzEw8Nbix;grupo2;2026.12.29-c;grupo2;um título;The Office;The Office (Estados Unidos) (2005) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhgjVAVSV5_;grupo2;2026.12.29-c;grupo2;um título;Shameless;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+Dhf1m7IBvCN;grupo2;2026.12.29-c;grupo2;um título;The Office;The Office (Estados Unidos) (2005) high;sim;não;sim;caption;
+DhhF90kKzOQ;grupo2;2026.12.29-c;grupo2;um título;Branca de Neve e os Sete Anões;Branca de Neve e os Sete Anões (1937) high;sim;não;sim;caption;
+DhiVlUYoA1i;grupo2;2026.12.29-c;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhgokBwpeS4;grupo2;2026.12.29-c;grupo2;sem título;;The Kingdom (?) high;sim;não;não;caption;decisão: salvou errado
+Dhiq_oYRaTi;grupo2;2026.12.29-c;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhfxoDxM8VD;grupo2;2026.12.29-c;grupo2;vários títulos;Homem-Aranha: Além do Aranhaverso | Superman: Man of Tomorrow | O Exorcista | Shrek 5 | O Cavaleiro dos Sete Reinos | O Senhor dos Anéis: A Caçada por Gollum;O Exorcista;não;sim;sim;caption+ocr+speech;lista incompleta
+DhYDM6TPfWU;grupo2;2026.12.29-c;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhVeYN9Pl5R;grupo2;2026.12.29-c;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhjUKKwN9f0;grupo2;2026.12.29-c;grupo2;um título;Jumanji: Mundo Real;Jumanji: Mundo Real (2026) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhjGaJYzgpF;grupo2;2026.12.29-c;grupo2;um título;Artificial;Artificial (2026) high;sim;não;sim;caption;
+Dhi8MR8sezI;grupo2;2026.12.29-c;grupo2;lista;Vingadores: Guerras Secretas | Homem-Aranha: Além do Aranhaverso | O Senhor dos Anéis: A Caçada por Gollum | A Lenda de Zelda | Shrek 5;Vingadores: Guerras Secretas | A Lenda de Zelda;não;sim;sim;caption+ocr+speech;lista incompleta
+DhghpsMl1zt;grupo2;2026.12.29-c;grupo2;um título;Vingadores: Doutor Destino;前男友不是人 (2018) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DhiItaHyY1W;grupo2;2026.12.29-c;grupo2;um título;Tô Ryca!;Tô Ryca! (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+Dhfj4L5yqfl;grupo2;2026.12.29-c;grupo2;um título;Cinquenta Tons Mais Escuros;Cinquenta Tons Mais Escuros (2017) high;sim;não;sim;caption;
+Dhd19EUyGvA;grupo2;2026.12.29-c;grupo2;um título;Vai que Cola: O Filme;Querô (2007) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções
+DhOqDcySfhi;d-grupo2;2026.12.29-d;grupo2;vários títulos;Sr. Ninguém | Calibre | Os Bons Companheiros | Pequeno Peixe, Memórias de um Amor | Em Chamas | Bad Apples | Reviver | Crimes Temporais;Reviver;não;sim;sim;caption+ocr+speech;lista incompleta
+DhTlf0-SSUL;d-grupo2;2026.12.29-d;grupo2;lista;Jogos Vorazes: Amanhecer na Colheita | O Drama | Amor Possível | Homem-Aranha: Um Novo Dia | Duna: Parte Três | O Aniversário | Obsessão | Devoradores de Estrelas | O Convite | A Odisseia;Jogos Vorazes: Amanhecer na Colheita | O Drama | Amor Possível | Homem-Aranha: Um Novo Dia | Duna: Parte Três | O Aniversário | Obsessão | Devoradores de Estrelas | O Convite | A Odisseia;não;sim;sim;caption+ocr;
+DMNL330xWS5;d-grupo2;2026.12.29-d;grupo2;um título;Superman;Superman (2025) medium;não;sim;sim;caption+ocr;confiança: certo em primeiro, pediu confirmação
+Cpklsn8g8Tg;d-grupo2;2026.12.29-d;grupo2;um título;Pânico VI;Pânico VI (2023) high;sim;não;sim;caption;
+DU4xNxBjb2E;d-grupo2;2026.12.29-d;grupo2;um título;Parker;Parker (2013) high;sim;não;sim;caption;
+Dhi1bLnigzO;d-grupo2;2026.12.29-d;grupo2;um título;Vingadores: Doutor Destino;Vingadores: Doutor Destino (2026) high;sim;não;sim;caption;
+DhisZJaBkV1;d-grupo2;2026.12.29-d;grupo2;um título;Cinco Júlias;Cinco Júlias (?) high;sim;não;sim;caption;
+DhjCOrIBnKo;d-grupo2;2026.12.29-d;grupo2;sem título;;Lola (2007) medium;não;sim;não;caption+ocr+speech;sugeriu sem haver título
+Dhi7JMlhp60;d-grupo2;2026.12.29-d;grupo2;um título;Democracia Corinthiana;quer (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dhi-_XOFEsS;d-grupo2;2026.12.29-d;grupo2;um título;O Urso;O Urso (2022) high;sim;não;sim;caption+ocr+speech;
+Cmy4vc_I-7d;d-grupo2;2026.12.29-d;grupo2;lista;O Verão que Mudou Minha Vida | Emily em Paris | Casamento às Cegas;Casamento às Cegas;não;sim;parcial;caption+ocr+speech;lista incompleta
+DhbivBcofUd;d-grupo2;2026.12.29-d;grupo2;um título;Harry Potter e a Pedra Filosofal;XII (?) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+Dhd2Am_T3Ti;d-grupo2;2026.12.29-d;grupo2;um título;As Novas Desventuras de Cliff Booth;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+Dhaw7g5PZyS;d-grupo2;2026.12.29-d;grupo2;um título;Harry Potter;Harry Potter (2026) high;sim;não;sim;caption+ocr+speech;
+Dhjh87gnSfT;d-grupo2;2026.12.29-d;grupo2;um título;Meu Aliado Fantasma;;não;não;não;caption+ocr+speech;catálogo de teste sem o título
+DhiyzlJpGyF;d-grupo2;2026.12.29-d;grupo2;um título;Rauls;Rauls (?) high;sim;não;sim;caption;
+DhirEwZBV9P;d-grupo2;2026.12.29-d;grupo2;um título;Emily em Paris;Emily em Paris (2020) high;sim;não;sim;caption;
+Dhg2Dg2BHEV;d-grupo2;2026.12.29-d;grupo2;um título;Maxton Hall;Maxton Hall (2024) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhgzEw8Nbix;d-grupo2;2026.12.29-d;grupo2;um título;The Office;The Office (Estados Unidos) (2005) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhgjVAVSV5_;d-grupo2;2026.12.29-d;grupo2;um título;Shameless;;não;não;não;caption+ocr+speech;pistas: título não encontrado
+Dhf1m7IBvCN;d-grupo2;2026.12.29-d;grupo2;um título;The Office;The Office (Estados Unidos) (2005) high;sim;não;sim;caption;
+DhhF90kKzOQ;d-grupo2;2026.12.29-d;grupo2;um título;Branca de Neve e os Sete Anões;Branca de Neve e os Sete Anões (1937) high;sim;não;sim;caption;
+DhiVlUYoA1i;d-grupo2;2026.12.29-d;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhgokBwpeS4;d-grupo2;2026.12.29-d;grupo2;sem título;;The Kingdom (?) high;sim;não;não;caption;decisão: salvou errado
+Dhiq_oYRaTi;d-grupo2;2026.12.29-d;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhfxoDxM8VD;d-grupo2;2026.12.29-d;grupo2;vários títulos;Homem-Aranha: Além do Aranhaverso | Superman: Man of Tomorrow | O Exorcista | Shrek 5 | O Cavaleiro dos Sete Reinos | O Senhor dos Anéis: A Caçada por Gollum;O Exorcista;não;sim;sim;caption+ocr+speech;lista incompleta
+DhYDM6TPfWU;d-grupo2;2026.12.29-d;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhVeYN9Pl5R;d-grupo2;2026.12.29-d;grupo2;sem título;;;não;não;sim;caption+ocr+speech;
+DhjUKKwN9f0;d-grupo2;2026.12.29-d;grupo2;um título;Jumanji: Mundo Real;Jumanji: Mundo Real (2026) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+DhjGaJYzgpF;d-grupo2;2026.12.29-d;grupo2;um título;Artificial;Artificial (2026) high;sim;não;sim;caption;
+Dhi8MR8sezI;d-grupo2;2026.12.29-d;grupo2;lista;Vingadores: Guerras Secretas | Homem-Aranha: Além do Aranhaverso | O Senhor dos Anéis: A Caçada por Gollum | A Lenda de Zelda | Shrek 5;Vingadores: Guerras Secretas | A Lenda de Zelda;não;sim;sim;caption+ocr+speech;lista incompleta
+DhghpsMl1zt;d-grupo2;2026.12.29-d;grupo2;um título;Vingadores: Doutor Destino;前男友不是人 (2018) medium;não;sim;não;caption+ocr+speech;pistas: título não encontrado
+DhiItaHyY1W;d-grupo2;2026.12.29-d;grupo2;um título;Tô Ryca!;Tô Ryca! (?) medium;não;sim;sim;caption+ocr+speech;confiança: certo em primeiro, pediu confirmação
+Dhfj4L5yqfl;d-grupo2;2026.12.29-d;grupo2;um título;Cinquenta Tons Mais Escuros;Cinquenta Tons Mais Escuros (2017) high;sim;não;sim;caption;
+Dhd19EUyGvA;d-grupo2;2026.12.29-d;grupo2;um título;Vai que Cola: O Filme;Querô (2007) medium;não;sim;parcial;caption+ocr+speech;ordem: certo entre as opções

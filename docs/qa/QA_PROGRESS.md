@@ -1,6 +1,6 @@
 # Andamento do teste com Reels reais
 
-Operação de 29/12/2026. Resultado por Reel em [QA_RESULTS.csv](QA_RESULTS.csv) (abre no Excel) e [QA_RESULTS.json](QA_RESULTS.json). Conclusões em [QA_FINAL_REPORT.md](QA_FINAL_REPORT.md).
+Operação de 29/12/2026. Resultado por Reel em [QA_RESULTS_PRIMEIRA_RODADA.csv](QA_RESULTS_PRIMEIRA_RODADA.csv) (abre no Excel) e [QA_RESULTS.json](QA_RESULTS.json). Conclusões em [QA_FINAL_REPORT.md](QA_FINAL_REPORT.md).
 
 ## Conjuntos
 

@@ -114,14 +114,14 @@ O base levou cerca do dobro do tempo do tiny, e o small, cerca de quatro vezes o
 
 ## Teste com Reels reais
 
-Em 29/12/2026, 109 Reels públicos passaram pela fila do app no computador, com legenda, quadros e áudio reais.
+Em 29/12/2026, 211 Reels públicos passaram pela fila do app no computador, com legenda, quadros e áudio reais.
 
 | Reels sobre um título | Salvou sozinho o certo | Certo em primeiro | Salvou errado |
 | --- | --- | --- | --- |
-| Nunca vistos, código congelado (19) | 26% | 58% | 2 |
-| Todos, versão final (49) | 76% | 90% | 0 |
+| Nunca vistos (64) | 28% | 56% | 7, contando todos os tipos de Reel |
+| Antigos, usados para ajustar (49) | 67% | 84% | 0 |
 
-A segunda linha é otimista: esses Reels serviram para ajustar as regras. O teste usou o OCR do Windows e um catálogo do Wikidata no lugar do TMDB. Detalhes, ressalvas e resultado de cada Reel em [qa/QA_FINAL_REPORT.md](qa/QA_FINAL_REPORT.md).
+A segunda linha é otimista. O teste usou o OCR do Windows e um catálogo do Wikidata no lugar do TMDB. Detalhes e ressalvas em [qa/QA_FINAL_REPORT.md](qa/QA_FINAL_REPORT.md).
 
 Limites conhecidos: nomes só falados que a transcrição escreve errado, e montagens rápidas com muitos pôsteres.
 

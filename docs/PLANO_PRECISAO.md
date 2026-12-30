@@ -1,6 +1,24 @@
 # Plano para melhorar a identificação
 
-Escrito em 29/12/2026. Explica como o CineShelf está hoje e o que pode aumentar os acertos **sem custo**. Nada deste plano foi implementado ainda.
+Escrito em 29/12/2026 e executado na mesma noite. As seções 1 a 7 são o plano original, com os números daquele momento.
+
+## Situação depois da execução
+
+| Ideia | Situação |
+| --- | --- |
+| 1. TMDB real e diagnóstico | Diagnóstico pronto. **Falta a chave do TMDB** |
+| 2. IA do iPhone | Pronta para comparar em **Ajustes → Teste da IA do iPhone**. Sem resultado até rodar no aparelho. Não participa de nenhuma decisão |
+| 3. Transcrição | Som entrou, só para sugerir. Modelo maior e português fixo foram medidos e não entraram. A da Apple depende do iPhone |
+| 4. Salvar com segurança | Entrou: salvar sozinho agora exige confirmação |
+| 5. Aprender com o uso | Entrou: cada correção registra o tipo de erro no aparelho |
+
+| Medida, em 96 Reels nunca vistos | Resultado | Meta |
+| --- | --- | --- |
+| Certo em primeiro, um título (64) | 56% | 90% |
+| Certo quando salva sozinho | 18 de 25 (72%) | 98% |
+| Salva o certo sozinho, um título | 28% | |
+
+**As metas não foram atingidas.** O caminho mais promissor continua sendo a IA do iPhone, porque a maioria dos erros está nos Reels em que o nome só aparece no vídeo. Detalhes no [relatório final](qa/QA_FINAL_REPORT.md).
 
 ## Resumo
 
@@ -9,7 +27,7 @@ Escrito em 29/12/2026. Explica como o CineShelf está hoje e o que pode aumentar
 - A principal aposta é usar a **IA que já vem no iPhone**, grátis e sem enviar dados. O TMDB continua conferindo tudo.
 - Antes disso, é preciso medir com o TMDB real. O teste atual usou um catálogo improvisado.
 
-**Decisão pendente:** o projeto hoje não usa IA generativa. A ideia 2 só começa se isso for aceito.
+**Decisão tomada em 29/12/2026:** a IA do iPhone foi aceita, desde que rode só no aparelho.
 
 ## 1. Situação atual
 

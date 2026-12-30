@@ -1,0 +1,18 @@
+# Verifica se a IA local da Apple (Foundation Models) e a transcrição nativa existem no Mac do GitHub.
+name: IA da Apple (verificação)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/precisao]
+    paths: ['.github/workflows/ia-apple.yml', 'scripts/qa/apple/**']
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sw_vers; xcodebuild -version; swift --version; sysctl -n machdep.cpu.brand_string hw.memsize kern.hv_vmm_present
+      - name: Disponibilidade no Mac
+        run: swiftc -parse-as-library -O scripts/qa/apple/disponibilidade.swift -o /tmp/disp && /tmp/disp

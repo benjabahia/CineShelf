@@ -48,3 +48,8 @@ yarn-error.*
 *.apk
 *.aab
 artifacts/
+
+# Reels, transcrições, catálogo e diagnósticos dos testes: nunca vão para o GitHub
+/qa-local/
+*.diagnostico.json
+cineshelf-diagnostico*

@@ -105,7 +105,9 @@ export default function Home() {
       </ScrollView>
 
       <View pointerEvents="box-none" style={[styles.bar, { top: top + 8 }]}>
-        <Text style={styles.wordmark}>CineShelf</Text>
+        <View style={styles.brand} accessible accessibilityRole="image" accessibilityLabel="acervo">
+          <Image source={require('../../../assets/images/acervo-wordmark.svg')} style={styles.wordmark} contentFit="contain" />
+        </View>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <IconButton icon="add" label="Adicionar título" onPress={() => router.push('/add')} />
           <IconButton icon="settings-outline" label="Ajustes" onPress={() => router.push('/settings')} />
@@ -179,7 +181,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  wordmark: { ...type.h2, fontFamily: 'Bricolage_800' },
+  brand: { backgroundColor: color.brand, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 10 },
+  wordmark: { width: 112, height: 12.8 },
   notice: {
     marginHorizontal: GUTTER,
     marginTop: space.md,

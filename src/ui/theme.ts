@@ -12,6 +12,8 @@ export const color = {
   /** Coral: usado só para o que é afetivo (favorito, nota, destaque). */
   accent: '#FF6242',
   onLight: '#17150F',
+  /** Amarelo do logotipo: só atrás da marca. */
+  brand: '#FFD93B',
 } as const;
 
 export const space = { xs: 6, sm: 10, md: 16, lg: 24, xl: 36 } as const;

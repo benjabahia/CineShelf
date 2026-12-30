@@ -1,4 +1,4 @@
-<img src="assets/images/icon.png" width="88" alt="Ícone do CineShelf">
+<img src="assets/brand/acervo-logo.svg" width="240" alt="acervo: o seu repertório de filmes">
 
 # CineShelf
 

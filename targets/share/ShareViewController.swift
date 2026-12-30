@@ -1,7 +1,7 @@
 import UIKit
 import UniformTypeIdentifiers
 
-/// Recebe o link do Instagram, guarda uma cópia e abre o CineShelf.
+/// Recebe o link do Instagram, guarda uma cópia e abre o Acervo.
 final class ShareViewController: UIViewController {
   private let card = UIView()
   private let message = UILabel()
@@ -31,9 +31,9 @@ final class ShareViewController: UIViewController {
     if let link = payload.deepLink(), await openHostApp(link) {
       await finish(nil, after: 0.3)
     } else if stored {
-      await finish("Reel guardado. Abra o CineShelf para concluir.", after: 1.8)
+      await finish("Reel guardado. Abra o Acervo para concluir.", after: 1.8)
     } else {
-      await finish("Não foi possível abrir o CineShelf. Copie o link do Reel e cole no app.", after: 3)
+      await finish("Não foi possível abrir o Acervo. Copie o link do Reel e cole no app.", after: 3)
     }
   }
 
@@ -178,7 +178,7 @@ final class ShareViewController: UIViewController {
     card.layer.cornerRadius = 22
     card.layer.cornerCurve = .continuous
 
-    message.text = "Enviando para o CineShelf…"
+    message.text = "Enviando para o Acervo…"
     message.font = .preferredFont(forTextStyle: .headline)
     message.adjustsFontForContentSizeCategory = true
     message.textColor = UIColor(red: 0.96, green: 0.94, blue: 0.90, alpha: 1)

@@ -1,10 +1,10 @@
 <img src="assets/brand/acervo-logo.svg" width="240" alt="acervo: o seu repertório de filmes">
 
-# CineShelf
+# Acervo
 
 Uma biblioteca pessoal e gratuita de filmes e séries, alimentada pelo compartilhamento nativo do celular.
 
-**Viu um Reel → Compartilhar → CineShelf → está na estante.**
+**Viu um Reel → Compartilhar → Acervo → está na estante.**
 
 - **Compartilhamento nativo**: Share Extension em Swift no iPhone, Sharesheet no Android.
 - **Identificação no aparelho**: lê texto, prints e vídeos, ouve o áudio e confere no TMDB. Na dúvida, pergunta.
@@ -16,7 +16,7 @@ Uma biblioteca pessoal e gratuita de filmes e séries, alimentada pelo compartil
 
 ## O que esperar da identificação automática
 
-Compartilhe o Reel: basta o link. O CineShelf abre a página pública do Reel, lê a legenda e, se ela não bastar, baixa o vídeo, lê a tela e transcreve o áudio no próprio aparelho. O vídeo é apagado no fim.
+Compartilhe o Reel: basta o link. O Acervo abre a página pública do Reel, lê a legenda e, se ela não bastar, baixa o vídeo, lê a tela e transcreve o áudio no próprio aparelho. O vídeo é apagado no fim.
 
 | O que chegou | O que acontece |
 | --- | --- |
@@ -64,10 +64,14 @@ Você vai precisar de uma chave gratuita do [TMDB](https://www.themoviedb.org/se
 | `npm run bench:speech -- modelo.bin pasta` | Compara modelos do Whisper em arquivos WAV |
 | `npm start` | Servidor de desenvolvimento |
 
+## Nome
+
+O app nasceu como CineShelf. O repositório, o identificador `com.cineshelf.app` e o endereço `cineshelf://` continuam com esse nome para não perder a estante de quem já instalou.
+
 ## Licença e créditos
 
 Código sob licença [MIT](LICENSE).
 
 <img src="assets/images/tmdb.svg" width="160" alt="TMDB">
 
-Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Dados de streaming fornecidos pelo JustWatch. CineShelf não tem vínculo com Instagram, Meta ou qualquer serviço de streaming.
+Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Dados de streaming fornecidos pelo JustWatch. Acervo não tem vínculo com Instagram, Meta ou qualquer serviço de streaming.

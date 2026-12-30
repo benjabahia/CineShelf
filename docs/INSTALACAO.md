@@ -8,18 +8,18 @@ A Apple só permite compilar apps de iPhone no macOS. Este projeto usa um Mac gr
 
 1. Publique o projeto em um repositório **público** no GitHub. Em repositórios privados, os minutos de macOS consomem a cota gratuita mais rápido.
 2. No GitHub: **Actions → iPhone (.ipa) → Run workflow**.
-3. Quando terminar, abra a execução, baixe **CineShelf-ipa** e extraia o `CineShelf.ipa`.
+3. Quando terminar, abra a execução, baixe **Acervo-ipa** e extraia o `Acervo.ipa`.
 
 ### Instalar pelo Windows
 
 1. Instale o [Sideloadly](https://sideloadly.io). Ele pede as versões do **iTunes** e do **iCloud** baixadas do site da Apple, não as da Microsoft Store.
 2. Conecte o iPhone por cabo e toque em **Confiar**.
-3. Arraste o `CineShelf.ipa`, informe o Apple ID e clique em **Start**.
-   - **Não marque a remoção de extensões (PlugIns)**: sem ela o CineShelf não aparece no Instagram.
+3. Arraste o `Acervo.ipa`, informe o Apple ID e clique em **Start**.
+   - **Não marque a remoção de extensões (PlugIns)**: sem ela o Acervo não aparece no Instagram.
    - Você pode usar um Apple ID secundário.
 4. No iPhone: **Ajustes → Geral → VPN e Gerenciamento de Dispositivo** → confie no seu Apple ID.
 5. No iPhone: **Ajustes → Privacidade e Segurança → Modo de Desenvolvedor** → ative e reinicie.
-6. Abra o CineShelf e salve a chave do TMDB em **Ajustes**. Crie-a de graça em https://www.themoviedb.org/settings/api.
+6. Abra o Acervo e salve a chave do TMDB em **Ajustes**. Crie-a de graça em https://www.themoviedb.org/settings/api.
 7. Opcional: em **Ajustes → Ouvir os vídeos**, baixe o modelo de voz (60 MB) no Wi-Fi. Sem isso, ele é baixado no primeiro Reel que precisar do áudio.
 8. Ao receber o primeiro Reel, o app pede permissão para avisos. Ela é opcional: sem ela, os resultados aparecem dentro do app.
 
@@ -27,18 +27,18 @@ A Apple só permite compilar apps de iPhone no macOS. Este projeto usa um Mac gr
 
 1. Em um Reel, toque em **Compartilhar** e depois em **Compartilhar em…** (ou **Mais**), para abrir a folha do iOS.
 2. Deslize a fileira de apps até o fim e toque em **Mais**.
-3. Em **Editar**, adicione o **CineShelf** aos favoritos. É só na primeira vez.
+3. Em **Editar**, adicione o **Acervo** aos favoritos. É só na primeira vez.
 
 ### Usar no dia a dia
 
-Em um Reel, toque em **Compartilhar → CineShelf** e deixe o app aberto até terminar. Pela legenda leva segundos; se precisar do áudio, pode levar alguns minutos.
+Em um Reel, toque em **Compartilhar → Acervo** e deixe o app aberto até terminar. Pela legenda leva segundos; se precisar do áudio, pode levar alguns minutos.
 
 Se o Instagram não liberar aquele Reel, use **Print ou vídeo** ou a busca, na mesma tela.
 
 ### Limites do Apple ID gratuito
 
 - O app **expira em 7 dias**. Reinstale com o mesmo Apple ID **por cima**, sem apagar: os dados continuam. O Sideloadly tem renovação automática com o PC ligado.
-- Até 3 apps instalados desse modo por aparelho, e até 10 identificadores a cada 7 dias. O CineShelf usa dois: app e extensão.
+- Até 3 apps instalados desse modo por aparelho, e até 10 identificadores a cada 7 dias. O Acervo usa dois: app e extensão.
 - Exporte um backup de vez em quando, em **Ajustes → Exportar**.
 
 ### Instalar no iPhone de outra pessoa
@@ -60,14 +60,14 @@ Repita a instalação conectando o iPhone dela, de preferência com o Apple ID d
 | --- | --- |
 | "Desenvolvedor não confiável" | Passo 4 da instalação |
 | O app fecha ao abrir, ou "não está mais disponível" | Os 7 dias acabaram. Instale de novo por cima, com o mesmo Apple ID |
-| CineShelf não aparece ao compartilhar | Toque em **Mais** no fim da fileira. Se não estiver lá, a extensão foi removida ao instalar: refaça o passo 3 |
+| Acervo não aparece ao compartilhar | Toque em **Mais** no fim da fileira. Se não estiver lá, a extensão foi removida ao instalar: refaça o passo 3 |
 | O Sideloadly fala em App Group ou em permissões | Continue. Link e print não dependem do App Group; o vídeo compartilhado perde só a transcrição. Nesse caso, escolha o vídeo por **Print ou vídeo** |
 | "O Instagram não mostra este Reel sem login" em todos os Reels | A página do Instagram mudou ou o acesso foi bloqueado. Espere algumas horas; se continuar, use print |
 | O áudio não é ouvido | Confira em **Ajustes** se o modelo de voz foi baixado |
-| Nenhum aviso | iPhone: **Ajustes → Notificações → CineShelf**. Com o app na tela, o resultado aparece nele, sem aviso |
+| Nenhum aviso | iPhone: **Ajustes → Notificações → Acervo**. Com o app na tela, o resultado aparece nele, sem aviso |
 | Fica em "Aguardando processamento" | Sem internet ou sem chave do TMDB. O motivo aparece em **Recebidos** |
 
-**Registros.** Dentro do app, **Ajustes → Ver pendentes e histórico** mostra etapas, métodos e erros de cada Reel. Se o app fecha sozinho: **Ajustes do iPhone → Privacidade e Segurança → Análise e Melhorias → Dados de Análise**, arquivos que começam com `CineShelf`. Com um Mac, use o app **Console**. Se a compilação falhar no GitHub, baixe **log-xcodebuild** na página da execução.
+**Registros.** Dentro do app, **Ajustes → Ver pendentes e histórico** mostra etapas, métodos e erros de cada Reel. Se o app fecha sozinho: **Ajustes do iPhone → Privacidade e Segurança → Análise e Melhorias → Dados de Análise**, arquivos que começam com `Acervo`. Com um Mac, use o app **Console**. Se a compilação falhar no GitHub, baixe **log-xcodebuild** na página da execução.
 
 ### Caminhos pagos
 

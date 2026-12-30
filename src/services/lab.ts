@@ -19,8 +19,8 @@ export const phoneAi: AiReader = {
 
 export const AI_STATUS: Record<AiStatus, string> = {
   available: 'A IA da Apple está pronta neste iPhone.',
-  'old-system': 'Este aparelho não tem a IA da Apple. O CineShelf funciona normalmente sem ela.',
-  'not-eligible': 'Este modelo não tem a IA da Apple. O CineShelf funciona normalmente sem ela.',
+  'old-system': 'Este aparelho não tem a IA da Apple. O Acervo funciona normalmente sem ela.',
+  'not-eligible': 'Este modelo não tem a IA da Apple. O Acervo funciona normalmente sem ela.',
   'turned-off': 'A Apple Intelligence está desligada. Abra Ajustes do iPhone, toque em Apple Intelligence e Siri e ligue.',
   'not-ready': 'A IA ainda está sendo baixada pelo iPhone. Deixe no Wi-Fi e tente mais tarde.',
   'no-portuguese': 'A IA deste iPhone não está disponível em português.',

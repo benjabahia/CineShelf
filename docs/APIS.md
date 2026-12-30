@@ -38,7 +38,7 @@ Vision, no iPhone, e [ML Kit](https://developers.google.com/ml-kit/vision/text-r
 
 ## Instagram
 
-O CineShelf lê a página pública de incorporação do Reel que você compartilhou. Não há API oficial, chave, login nem cookies.
+O Acervo lê a página pública de incorporação do Reel que você compartilhou. Não há API oficial, chave, login nem cookies.
 
 **Isso contraria as regras da Meta sobre coleta automática.** Foi incluído para uso pessoal, por decisão de quem usa o app; não publique o app em lojas com esse recurso. Se a página mudar ou o acesso for bloqueado, a identificação pelo link para, e print, vídeo e texto continuam funcionando.
 

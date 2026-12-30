@@ -8,7 +8,8 @@ const appGroup = `group.${bundleId}`;
 const brandYellow = '#FFD93B';
 
 const config: ExpoConfig = {
-  name: 'CineShelf',
+  name: 'Acervo',
+  // O app nasceu como CineShelf. Estes nomes internos não mudam: trocá-los perderia a estante instalada.
   slug: 'cineshelf',
   version: '1.0.0',
   scheme: 'cineshelf',

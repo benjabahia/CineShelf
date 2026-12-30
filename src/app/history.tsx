@@ -43,7 +43,7 @@ export default function History() {
 
   return (
     <FormScreen title="Recebidos">
-      {!links.length && <Empty title="Nenhum Reel ainda" text="Tudo o que você compartilhar com o CineShelf aparece aqui." />}
+      {!links.length && <Empty title="Nenhum Reel ainda" text="Tudo o que você compartilhar com o Acervo aparece aqui." />}
       {[...working, ...pending].map((l) => (
         <Waiting key={l.id} link={l} onReview={() => review(l.id)} onOpen={open} />
       ))}

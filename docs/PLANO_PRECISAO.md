@@ -33,7 +33,7 @@ Escrito em 29/12/2026 e executado na mesma noite. As seções 1 a 7 são o plano
 
 ### O que o app faz
 
-O CineShelf guarda filmes e séries recomendados em Reels do Instagram. A pessoa compartilha o link, e o app procura o título nesta ordem:
+O Acervo guarda filmes e séries recomendados em Reels do Instagram. A pessoa compartilha o link, e o app procura o título nesta ordem:
 
 1. **Legenda** do Reel.
 2. **Tela**: texto de até 40 quadros do vídeo.

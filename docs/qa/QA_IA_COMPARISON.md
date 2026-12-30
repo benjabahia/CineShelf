@@ -37,7 +37,7 @@ A tela de teste continua no app, e a IA continua sem participar de nenhuma decis
 
 1. Instale o `.ipa` novo ([INSTALACAO.md](../INSTALACAO.md)).
 2. No iPhone, abra **Ajustes → Apple Intelligence e Siri** e ligue o Apple Intelligence. Espere o download do modelo.
-3. No CineShelf, confira se há Reels em **Recebidos**. O teste usa até 20 deles.
+3. No Acervo, confira se há Reels em **Recebidos**. O teste usa até 20 deles.
 4. Abra **Ajustes → Teste da IA do iPhone** e toque em **Comparar … Reels com a IA**. Deixe a tela aberta.
 5. Se quiser, toque também em **Comparar também a transcrição da Apple**.
 6. No fim, toque em **Exportar comparação** para guardar o resultado.

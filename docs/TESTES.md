@@ -57,15 +57,15 @@ Não havia Mac, iPhone nem celular Android no ambiente de desenvolvimento.
 
 Instale conforme [INSTALACAO.md](INSTALACAO.md) e salve a chave do TMDB em Ajustes.
 
-1. **App fechado.** Feche o CineShelf no seletor de apps. No Instagram, abra um Reel → Compartilhar → Compartilhar em… → CineShelf. O app deve abrir com o Reel recebido.
+1. **App fechado.** Feche o Acervo no seletor de apps. No Instagram, abra um Reel → Compartilhar → Compartilhar em… → Acervo. O app deve abrir com o Reel recebido.
 2. **Só o link.** A tela deve passar por "Abrindo o Reel" e identificar sozinha, ou mostrar opções. Teste um Reel com o título na legenda e outro em que ele só é falado.
-3. **Se o app não abrir sozinho**, a extensão avisa que o Reel ficou guardado. Abra o CineShelf: o Reel deve aparecer. Se não aparecer, o App Group não foi aceito nessa assinatura.
-4. **App em segundo plano.** Repita com o CineShelf aberto por trás.
+3. **Se o app não abrir sozinho**, a extensão avisa que o Reel ficou guardado. Abra o Acervo: o Reel deve aparecer. Se não aparecer, o App Group não foi aceito nessa assinatura.
+4. **App em segundo plano.** Repita com o Acervo aberto por trás.
 5. **Mesmo Reel de novo.** Deve reconhecer o título, sem duplicar.
-6. **Texto com título.** No app Notas, escreva `Filme: Interestelar (2014)`, selecione e compartilhe com o CineShelf. Deve adicionar sozinho.
+6. **Texto com título.** No app Notas, escreva `Filme: Interestelar (2014)`, selecione e compartilhe com o Acervo. Deve adicionar sozinho.
 7. **Sem internet.** No modo avião, compartilhe um Reel. Ele deve ficar em "Aguardando processamento" e seguir ao voltar a conexão com o app aberto.
 8. **Persistência.** Feche e abra o app. Tudo continua lá.
-9. **Print.** Tire um print de um Reel com o nome do filme visível e compartilhe com o CineShelf. Deve adicionar sozinho ou mostrar opções.
+9. **Print.** Tire um print de um Reel com o nome do filme visível e compartilhe com o Acervo. Deve adicionar sozinho ou mostrar opções.
 10. **Print depois do link.** Compartilhe o Reel, toque em **Print ou vídeo** e escolha o print. O título salvo deve ter "Abrir Reel".
 11. **Vídeo.** Baixe o modelo em Ajustes. Grave a tela com som em um Reel que diga o nome do filme e escolha o vídeo do mesmo modo. Anote quanto tempo leva.
 12. **Aviso.** Durante a análise de um vídeo, vá para a tela de início. O aviso deve chegar em até 30 segundos; se não der tempo, a análise continua ao reabrir.
@@ -107,7 +107,7 @@ npm run qa:diagnosticos
 ### Parte 3: Apple Intelligence
 
 1. No iPhone, abra **Ajustes → Apple Intelligence e Siri** e ligue. O modelo pode levar um tempo para baixar.
-2. No CineShelf, abra **Ajustes → Teste da IA do iPhone**. A tela diz se a IA está disponível.
+2. No Acervo, abra **Ajustes → Teste da IA do iPhone**. A tela diz se a IA está disponível.
 3. Toque em **Comparar … Reels com a IA** e espere.
 4. Repita com o **modo avião ligado**. A leitura da IA deve funcionar sem internet, mas a conferência no TMDB precisa dela.
 5. Toque em **Exportar comparação** e guarde o arquivo.
@@ -123,7 +123,7 @@ npm run qa:diagnosticos
 
 ## Roteiro do Android
 
-Os mesmos passos valem, com Compartilhar → Mais opções → CineShelf. Com o celular no `adb`, dá para simular o compartilhamento:
+Os mesmos passos valem, com Compartilhar → Mais opções → Acervo. Com o celular no `adb`, dá para simular o compartilhamento:
 
 ```powershell
 adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'https://www.instagram.com/reel/ABC123/' com.cineshelf.app"

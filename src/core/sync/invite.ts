@@ -18,11 +18,11 @@ export function buildInviteLink(invite: Invite): string {
 
 export function inviteMessage(libraryName: string, invite: Invite): string {
   return [
-    `Entre na nossa biblioteca "${libraryName}" no CineShelf.`,
+    `Entre na nossa biblioteca "${libraryName}" no Acervo.`,
     '',
     `Código: ${formatCode(invite.code)}`,
     '',
-    'No CineShelf, abra Juntos, toque em "Tenho um convite" e cole esta mensagem inteira:',
+    'No Acervo, abra Juntos, toque em "Tenho um convite" e cole esta mensagem inteira:',
     buildInviteLink(invite),
   ].join('\n');
 }

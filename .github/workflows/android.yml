@@ -18,4 +18,4 @@ jobs:
       - run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
         working-directory: android
       - uses: actions/upload-artifact@v4
-        with: { name: CineShelf-apk, path: android/app/build/outputs/apk/release/app-release.apk, retention-days: 14 }
+        with: { name: Acervo-apk, path: android/app/build/outputs/apk/release/app-release.apk, retention-days: 14 }

@@ -163,8 +163,8 @@ function Welcome() {
     <View style={styles.welcome}>
       <Text style={type.hero}>Sua estante{'\n'}começa em um Reel.</Text>
       <Text style={[type.body, { color: color.dim }]}>
-        Viu um filme no Instagram? Toque em compartilhar, escolha CineShelf e pronto. Se o app não aparecer na lista,
-        deslize até o fim, toque em Mais e ative o CineShelf.
+        Viu um filme no Instagram? Toque em compartilhar, escolha Acervo e pronto. Se o app não aparecer na lista,
+        deslize até o fim, toque em Mais e ative o Acervo.
       </Text>
       <LibrarySwitch inset={0} />
       <Button label="Buscar um título" icon="search" onPress={() => router.push('/add')} style={{ alignSelf: 'flex-start' }} />

@@ -20,7 +20,7 @@ export async function notify(body: string, linkId: string): Promise<boolean> {
   await Notifications.scheduleNotificationAsync({
     // O mesmo id substitui um aviso anterior sobre o mesmo Reel.
     identifier: linkId,
-    content: { title: 'CineShelf', body, data: { linkId } },
+    content: { title: 'Acervo', body, data: { linkId } },
     trigger: Platform.OS === 'android' ? { channelId: CHANNEL } : null,
   });
   return true;

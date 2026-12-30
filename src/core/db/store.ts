@@ -569,7 +569,7 @@ export class Store {
       b.version !== 1 ||
       ![b.titles, b.items, b.states, b.links].every(Array.isArray)
     ) {
-      throw new Error('Este arquivo não é um backup do CineShelf.');
+      throw new Error('Este arquivo não é um backup do Acervo.');
     }
     const { titles, items, states, links } = b as Backup;
     const byKey = new Map(titles.filter(isTitle).map((t) => [t.key, t]));

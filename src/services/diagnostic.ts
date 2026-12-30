@@ -14,5 +14,5 @@ export async function shareDiagnostic(store: Store, linkId: string): Promise<voi
   for (const old of Paths.cache.list()) if (old instanceof File && old.name.startsWith(PREFIX)) await old.delete();
   const file = new File(Paths.cache, `${PREFIX}${new Date().toISOString().slice(0, 16).replace(/\D/g, '')}.json`);
   await file.write(JSON.stringify(buildDiagnostic(link, await store.trace(linkId), correction), null, 1));
-  await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Diagnóstico do CineShelf' });
+  await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Diagnóstico do Acervo' });
 }

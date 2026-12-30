@@ -168,7 +168,7 @@ function Unknown({
   const [picked, setPicked] = useState<TitleKey | null>(null);
   const message =
     replaced
-      ? `Certo, não é ${replaced.title}. Busque o título correto e o CineShelf aprende com a troca.`
+      ? `Certo, não é ${replaced.title}. Busque o título correto e o Acervo aprende com a troca.`
       : link.phase === 'failed'
       ? (link.error ?? 'A análise falhou.')
       : (link.error ??

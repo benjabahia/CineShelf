@@ -128,7 +128,7 @@ export default function Collection() {
             />
           </Empty>
         ) : (
-          <Empty title="Estante vazia" text="Compartilhe um Reel com o CineShelf ou busque um título.">
+          <Empty title="Estante vazia" text="Compartilhe um Reel com o Acervo ou busque um título.">
             <Button label="Buscar um título" icon="search" onPress={() => router.push('/add')} />
           </Empty>
         )
